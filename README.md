@@ -24,18 +24,6 @@ repo đó.
 Xem [Code/README.md](Code/README.md): `make setup`, `make test`, hướng dẫn cài GitHub App và Jenkins.
 Bản mới nhất và lịch sử phát triển ở repo phát triển.
 
-## Thành viên
-
-| Thành viên | GitHub | Phụ trách chính |
-|---|---|---|
-| | @QuangHa0110 | |
-| | @KienTranDSAI | |
-| | @Trinq2003 | |
-| | @hotamago | |
-
-Phân công chi tiết theo thư mục mã nguồn: file `.github/CODEOWNERS` của repo phát triển. Đóng góp của từng người xem qua lịch sử commit và
-pull request của repo phát triển.
-
 ## Lưu ý về dữ liệu
 
 Repo không chứa tên công ty Z, mã nguồn hay kết quả quét thô của công ty. Số liệu công bố chỉ ở dạng tổng hợp, ẩn danh.
