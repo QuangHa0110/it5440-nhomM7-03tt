@@ -1,9 +1,3 @@
-> **Bản chụp mã nguồn để nộp bài.** Thư mục này chép từ nhánh `main` của repo phát triển
-> [QuangHa0110/it5440-nhom7-3tt](https://github.com/QuangHa0110/it5440-nhom7-3tt), commit
-> [`81929df`](https://github.com/QuangHa0110/it5440-nhom7-3tt/commit/81929df) (24/11/2026), bằng `git archive`.
-> Lịch sử commit, pull request và phân công (CODEOWNERS) xem ở repo phát triển. Một số đường dẫn trong tài liệu trỏ tới
-> file chỉ có ở repo phát triển (`CLAUDE.md`, `.github/`, `reports/`).
-
 # IT5440 – Nhóm 7 – Đề tài 3TT
 
 **Phân tích chương trình hướng bảo mật (Chương 11) – Hướng đánh giá triển khai thực tế**
