@@ -42,7 +42,7 @@ This area is crowded and moving fast. Benchmark papers (ZeroFalse, LLM4FPM, IRIS
 - **Sifting the Noise: A Comparative Study of LLM Agents in Vulnerability False Positive Filtering**. Yunpeng Xiong, Ting Zhang. arXiv:2601.22952, v3 Jul 2026, "to appear in ISSTA 2026".
   - Compares the agent frameworks Aider, OpenHands and SWE-agent with Claude Sonnet 4, GPT-5 and weaker backbones.
   - Datasets: OWASP Benchmark, real-world Java projects with CodeQL alerts, and a post-cutoff OSS-Fuzz C/C++ set.
-  - OWASP: the FP rate falls from over 92% to as low as 6.3%.
+  - OWASP: FPR over non-vulnerable cases falls from 98.3% (1,303/1,325) to as low as 6.3%.
   - Real-world Java (CodeQL): FP identification up to 93.3%.
   - OSS-Fuzz: SWE-agent + Claude Sonnet 4 identifies 95.5% of FPs at 95.5% precision, against 36.4% for vanilla prompting.
   - Agents help with strong models, but gains are limited or inconsistent with weak backbones. Results vary by CWE, and cost differs widely between frameworks. The authors warn that aggressive FP reduction can suppress true vulnerabilities.
@@ -92,7 +92,7 @@ This area is crowded and moving fast. Benchmark papers (ZeroFalse, LLM4FPM, IRIS
 - **CWE dependence.** Generic prompts underperform; CWE-specific prompts help ([ZeroFalse](https://arxiv.org/abs/2510.02534); [Sifting the Noise](https://arxiv.org/abs/2601.22952)).
 
 ### Inferences
-- High numbers like 93–98% FP removal mostly come from OWASP Benchmark, Juliet, or curated alarm sets with about 76–92% FP base rates. On real company code, with the seed paper's 22.2% FP rate, a filter that drops even 5–10% of TPs may cost more than it saves. That base-rate effect has barely been studied and is a usable angle.
+- High numbers like 93–98% FP removal mostly come from OWASP Benchmark, Juliet, or curated alarm sets with very high FP base rates (76% of alarms at Tencent; 98.3% FPR over non-vulnerable OWASP cases, a different quantity). On real company code, with the seed paper's 22.2% FP rate, a filter that drops even 5–10% of TPs may cost more than it saves. That base-rate effect has barely been studied and is a usable angle.
 - To be publishable today, method B needs either (a) a new setting (real company, new language or framework mix, Vietnamese SME), (b) an explicit TP-loss / cost-of-miss analysis, or (c) an open-weight local model. B alone on OWASP or Vul4J is already done.
 
 ### Gaps
@@ -317,7 +317,7 @@ The best openings are not new detection algorithms. They are **deployment-and-me
    - Report accuracy, TP-drop and cost per alert, and whether it runs on a single GPU.
    - This directly fills a gap no source covered.
 3. **Base-rate-aware evaluation.**
-   - Re-measure FP-filter value at a realistic FP prevalence: the seed paper's 22.2%, against 76–92% in benchmarks.
+   - Re-measure FP-filter value at a realistic FP prevalence: the seed paper's 22.2%, against the 76% share of false alarms at Tencent.
    - Report the expected cost of TP suppression. Analytically and empirically small, but reviewers value it.
 4. **Org-context ablation.**
    - Generic prompt, then CWE-specific prompt (ZeroFalse-style), then prompt + company sanitizer/framework notes, then prompt + past triage decisions (Semgrep-memory-style).

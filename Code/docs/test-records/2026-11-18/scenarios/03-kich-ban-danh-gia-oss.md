@@ -282,7 +282,7 @@ Chỉ trên `dev`, theo thứ tự:
 | RQ1 | Tỉ lệ cảnh báo sai | `false / (true + false)` kèm Wilson; thêm biên khi mọi `uncertain` là true / là false |
 | RQ1 | Mật độ | Cảnh báo mới / PR, theo luật và CWE |
 | RQ2 | FP-removal, TP-loss | `F_c/F`, `T_c/T` cho B và C |
-| RQ2 | Lượt đọc tiết kiệm / lỗi thật bị mất | `F_c/T_c`; thêm ngoại suy theo tỉ lệ nền 22%, 76%, 92% |
+| RQ2 | Lượt đọc tiết kiệm / lỗi thật bị mất | `F_c/T_c`; thêm ngoại suy theo tỉ lệ nền 22%, 76% (đính chính 10/12/2026: bỏ 92%, trích nhầm từ [5]) |
 | RQ2 | B so với C | Bảng 2×2 theo cặp, McNemar, **báo số ca bất đồng** |
 | RQ2 | Ổn định, `unknown`, chi phí, độ trễ | Như 5.5 |
 | Độ nhạy | Bootstrap theo PR | Chỉ khi ≥ 10 PR có cảnh báo |

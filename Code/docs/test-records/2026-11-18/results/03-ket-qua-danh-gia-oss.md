@@ -46,7 +46,7 @@ Kịch bản: `docs/test-records/2026-11-18/scenarios/03-kich-ban-danh-gia-oss.m
 
 - Tỉ lệ cảnh báo sai nền của mẫu: 74/163 = 45%.
 - McNemar: chỉ B đúng 8, chỉ C đúng 38, **p ≈ 9e-06 — C tốt hơn rõ rệt.**
-- Ngoại suy lượt đọc tiết kiệm / lỗi thật bị mất theo tỉ lệ nền: 22% → B 17, C 7,7; 76% → B 194, C 86; 92% → B 705, C 314. Ví dụ ở proposal mục 2 cho thấy giá trị phụ thuộc mạnh vào tỉ lệ nền; ở đây C loại nhiều hơn nhưng cũng mất nhiều lỗi thật hơn nên tỉ số thấp hơn B.
+- Ngoại suy lượt đọc tiết kiệm / lỗi thật bị mất theo tỉ lệ nền: 22% → B 17, C 7,7; 76% → B 194, C 86. Đính chính 10/12/2026: bản trước có thêm mức 92%, lấy nhầm từ [5] (92,1% là mức giảm; tỉ lệ nền của [5] là 98,3% theo ca âm, không cùng đại lượng với 22% và 76%) nên đã bỏ. Ví dụ ở proposal mục 2 cho thấy giá trị phụ thuộc mạnh vào tỉ lệ nền; ở đây C loại nhiều hơn nhưng cũng mất nhiều lỗi thật hơn nên tỉ số thấp hơn B.
 
 **So D2 với `eval`:** C vượt B rất xa trên BenchmarkJava (test case được thiết kế với luồng dữ liệu qua hàm phụ, điều kiện hằng, collection) nhưng **không vượt trên mã thật**. Hai giải thích chưa tách được: (1) mã thật trong mẫu ít dạng "qua hàm phụ" mà bộ trích C xử lý tốt; (2) mô hình có thể đã thấy BenchmarkJava khi huấn luyện. Chưa chạy câu thăm dò "đây là test case nào".
 

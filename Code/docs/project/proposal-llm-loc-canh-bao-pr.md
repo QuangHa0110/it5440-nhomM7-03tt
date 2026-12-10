@@ -61,7 +61,7 @@ Cùng một bộ lọc, giá trị chênh khoảng 30 lần. Muốn biết bộ 
 
 | Nghiên cứu | Đã làm | Chưa trả lời |
 |---|---|---|
-| Sifting the Noise [5] | So sánh agent LLM lọc cảnh báo. Trên OWASP Benchmark, tỉ lệ cảnh báo sai ban đầu trên 92%. Trên dự án Java với CodeQL, nhận ra tới 93,3% cảnh báo sai | Không đo tại doanh nghiệp, không đo hành động của lập trình viên |
+| Sifting the Noise [5] | So sánh agent LLM lọc cảnh báo. Trên OWASP Benchmark, 98,3% ca không có lỗi bị công cụ báo (FPR theo ca âm, 1.303/1.325), cấu hình tốt nhất hạ còn 6,3%. Trên dự án Java với CodeQL, nhận ra tới 93,3% cảnh báo sai | Không đo tại doanh nghiệp, không đo hành động của lập trình viên |
 | Nghiên cứu tại Tencent [6] | 433 cảnh báo công nghiệp, 76% là sai, loại được 94–98% cảnh báo sai với 0,0011–0,12 USD mỗi cảnh báo | Ba loại lỗi phổ biến, không nhắm vào lỗ hổng bảo mật. Không đo trên PR |
 | IRIS [7], ZeroFalse [8], LLM4FPM [9] | Dùng LLM và ngữ cảnh mã để giảm cảnh báo sai trên bộ dữ liệu chuẩn | Dữ liệu có đáp án sẵn, không có lập trình viên |
 | AgenticSCR [10] | Agent review bảo mật trên PR. Chạy ngầm trong công nghiệp, kỹ sư bảo mật xác nhận 54% comment | Là agent tự review, không lọc cảnh báo của công cụ. Do kỹ sư bảo mật đánh giá, chưa đo lập trình viên sửa lỗi |
@@ -78,7 +78,7 @@ Theo những gì nhóm tìm được, chưa có báo cáo kết hợp đủ ba y
 
 | RQ | Câu hỏi | Giả thuyết bác bỏ được |
 |---|---|---|
-| **RQ1. Hiện trạng** | Trên mã của Z, công cụ quét báo bao nhiêu cảnh báo, bao nhiêu là sai, và lập trình viên hiện xử lý ra sao? | H1: Tỉ lệ cảnh báo sai của Z thấp hơn 76%, mức thấp nhất trong các nghiên cứu [5], [6] |
+| **RQ1. Hiện trạng** | Trên mã của Z, công cụ quét báo bao nhiêu cảnh báo, bao nhiêu là sai, và lập trình viên hiện xử lý ra sao? | H1: Tỉ lệ cảnh báo sai của Z thấp hơn 76%, tỉ lệ đo trên cảnh báo công nghiệp ở Tencent [6] |
 | **RQ2. Lọc và ngữ cảnh** | LLM loại được bao nhiêu cảnh báo sai, loại nhầm bao nhiêu lỗi thật? Ngữ cảnh luồng dữ liệu có giúp không? Mô hình chạy trên máy khác mô hình cloud thế nào? | H2a: C loại nhầm ít lỗi thật hơn B. H2b: C loại cảnh báo sai không kém B. H2c: Mức loại nhầm lỗi thật của mô hình chạy trên máy cao hơn mô hình cloud không quá 10 điểm phần trăm |
 | **RQ3. Lập trình viên** | Cảnh báo trên PR có được sửa không? Lập trình viên đánh giá ra sao? CI chậm thêm bao lâu, tốn bao nhiêu tiền? | H3: Tỉ lệ cảnh báo được sửa khi có bot cao hơn tỉ lệ cảnh báo tự biến mất trên các PR trước khi có bot |
 | **RQ4. Hiệu chuẩn (phụ)** | Trên 30 cặp CVE, thứ tự các cách có giống trên mã của Z không? Mô hình có thuộc sẵn CVE cũ không? | H4: Kết quả trên CVE cũ tốt hơn CVE năm 2026 |
@@ -255,7 +255,7 @@ Mục tiêu là 300 cảnh báo duy nhất, gồm 100 cho `dev` và 200 cho `eva
 | RQ1 | Mật độ cảnh báo | Số cảnh báo mới trên mỗi PR, theo luật và CWE |
 | RQ2 | Tỉ lệ loại cảnh báo sai | Số cảnh báo Sai bị đánh `likely_false` trên tổng số cảnh báo Sai |
 | RQ2 | Tỉ lệ loại nhầm lỗi thật | Số cảnh báo Thật bị đánh `likely_false` trên tổng số cảnh báo Thật |
-| RQ2 | **Lượt đọc tiết kiệm trên mỗi lỗi thật bị mất** | Số đo chính của RQ2, tính cả theo tỉ lệ nền của Z và theo các tỉ lệ nền 22%, 76%, 92% |
+| RQ2 | **Lượt đọc tiết kiệm trên mỗi lỗi thật bị mất** | Số đo chính của RQ2, tính cả theo tỉ lệ nền của Z và theo các tỉ lệ nền 22% và 76% |
 | RQ2 | Tỉ lệ `unknown`, độ ổn định | Chạy lại 3 lần trên 50 cảnh báo để đo mức dao động |
 | RQ3 | Tỉ lệ được sửa | Commit sau đó sửa hàm chứa cảnh báo và lần quét lại không còn cảnh báo |
 | RQ3 | Mốc khi chưa có bot | Tỉ lệ cảnh báo có ở commit đầu nhưng biến mất ở bản merge, trên PR lịch sử |
