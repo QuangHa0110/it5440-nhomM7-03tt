@@ -13,7 +13,7 @@ Repo này là **kho nộp bài** theo cấu trúc giảng viên đề nghị.
 |---|---|
 | [Reference/](Reference/) | Tài liệu tham khảo: PDF đã tải và danh sách đầy đủ kèm link |
 | [Code/](Code/) | Mã nguồn bot `pr_triage`, test, cấu hình triển khai và tài liệu thiết kế |
-| [Paper/](Paper/) | Proposal hiện hành, tóm tắt bài báo; bản thảo bài báo arXiv sẽ đặt ở đây |
+| [Paper/](Paper/) | Báo cáo tiểu luận, bản thảo bài báo arXiv, proposal hiện hành và tóm tắt bài báo |
 | [Presentation/](Presentation/) | Slide các lần báo cáo |
 
 ## Chạy thử mã nguồn
