@@ -55,3 +55,6 @@ uv.lock.bak
 data/*
 !data/README.md
 !.env.example
+
+# Kết quả chạy và nhận định đã lưu: có thể chứa mã, đường dẫn nội bộ
+/out/

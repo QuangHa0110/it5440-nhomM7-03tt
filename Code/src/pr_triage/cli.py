@@ -18,7 +18,7 @@ from pr_triage.core.errors import ScanError, ScmError
 from pr_triage.core.models import HumanLabel, PrRef, RunMode, TriageResult, Variant
 from pr_triage.core.ports import ScmPort, StorePort
 from pr_triage.pipeline import result_io
-from pr_triage.pipeline.build import BuildOptions, build_pipeline
+from pr_triage.pipeline.build import BuildOptions, LlmCacheError, build_pipeline
 from pr_triage.pipeline.replay import plan_replay
 
 
@@ -62,6 +62,12 @@ def _common(p: argparse.ArgumentParser) -> None:
         choices=["B,C", "B", "C", "none"],
         default="B,C",
         help="cách gọi LLM; none = chỉ quét (cách A)",
+    )
+    p.add_argument("--llm-cache", help="thư mục lưu nhận định của mô hình để chạy lại")
+    p.add_argument(
+        "--llm-replay",
+        action="store_true",
+        help="chỉ dùng nhận định đã lưu trong --llm-cache, không gọi mô hình",
     )
 
 
@@ -175,6 +181,8 @@ def _opts(args: argparse.Namespace, mode: RunMode) -> BuildOptions:
         "snippet_radius": args.snippet_radius,
         "secrets": not args.no_secrets,
         "budget_pr_tokens": args.budget_pr_tokens,
+        "llm_cache": args.llm_cache,
+        "llm_replay": args.llm_replay,
         "variants": ()
         if args.variants == "none"
         else tuple(Variant(v) for v in args.variants.split(",")),
@@ -467,7 +475,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
         return _dispatch(args)
-    except (ScanError, ScmError) as exc:
+    except (ScanError, ScmError, LlmCacheError) as exc:
         print(f"LỖI: {exc}", file=sys.stderr)
         return 2
 
