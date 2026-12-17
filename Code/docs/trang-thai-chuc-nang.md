@@ -1,0 +1,36 @@
+# Trạng thái chức năng (17/12/2026)
+
+## Đã hoàn thành
+
+Có mã và có kiểm thử tự động.
+
+| Chức năng | Đã chạy ngoài kiểm thử tự động |
+|---|---|
+| Quét Semgrep và quét secret, chỉ giữ cảnh báo mới (cách A) | Đợt thử ở công ty Z |
+| Nhận định với cửa sổ mã (cách B) | Đợt thử ở công ty Z, BenchmarkJava, mã nguồn mở |
+| Ngữ cảnh luồng dữ liệu (cách C), chỉ cho Java | Quét ghép cặp ở công ty Z, BenchmarkJava, mã nguồn mở |
+| Một bình luận tổng hợp trên PR, cập nhật tại chỗ | Đợt thử ở công ty Z (qua Jenkins) |
+| Thu phản hồi `fp`/`tp` và trạng thái PR | [Lần chạy 23/11](test-records/2026-11-23/results/e2e-scm-and-jenkins.md) |
+| Kích hoạt bằng Jenkins | Đợt thử ở công ty Z |
+| Gitea và GitLab tự lưu trữ | Máy chủ thật trong Docker, [lần chạy 23/11](test-records/2026-11-23/results/e2e-scm-and-jenkins.md) |
+| Chạy lại lịch sử commit đã merge (`pr-triage replay`) | Chưa dùng trong đợt thử |
+| Lưu và dùng lại nhận định (`--llm-cache`, `--llm-replay`), thêm ngày 17/12 | Chạy thử một lần với máy chủ mô hình giả |
+
+## Thử nghiệm
+
+| Chức năng | Lý do |
+|---|---|
+| GitHub App | Dùng cho minh họa công khai, không dùng ở công ty |
+| Bitbucket Server | Mới chạy với máy chủ giả viết theo tài liệu API |
+| Chương trình đánh giá trong `pr_triage.evaluation` | Công cụ nghiên cứu, không phải chức năng cho người dùng |
+
+## Mô phỏng
+
+Kiểm thử dùng máy chủ GitHub/GitLab giả và mô hình trả lời theo kịch bản. Repo demo (`scripts/demo_repo.py`) là mã viết riêng để minh họa, không phải mã doanh nghiệp.
+
+## Chưa có, dự kiến
+
+- Hiệu chuẩn bằng cặp phiên bản theo CVE (RQ4).
+- Ngữ cảnh luồng dữ liệu cho ngôn ngữ ngoài Java và luồng qua nhiều tệp.
+- Đường gọi mô hình bằng `claude -p` đã dùng khi quét ghép cặp ở công ty: **không có trong kho**.
+- Đo chi phí tiền trên mỗi PR.

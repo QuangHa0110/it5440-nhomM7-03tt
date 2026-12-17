@@ -1,0 +1,84 @@
+# Sử dụng và chạy thử
+
+## Đầu vào và đầu ra
+
+- Đầu vào: một repo Git cục bộ, nhánh đích (`--base`), đầu PR (`--head`), số PR (`--pr`).
+- Đầu ra: `<--out>/triage-result.json` và một dòng tóm tắt JSON (`status`, `new_findings`, `verdicts`, `tokens_in`, `tokens_out`, `errors`, `duration_s`).
+- Nhãn của mô hình: `likely_true` (giữ), `likely_false` (thu gọn), `unknown` (giữ). Ở chế độ chỉ quét (cách A) mọi cảnh báo được giữ.
+
+## Dựng dữ liệu mẫu
+
+Chạy trong `Code/`, sau khi làm theo [INSTALL.md](INSTALL.md):
+
+```bash
+uv run python scripts/demo_repo.py --workdir ../../pr-triage-demo --dry-run
+```
+
+Lệnh tạo một repo có nhánh `main` sạch và sáu nhánh `demo/...`.
+
+## Ba kịch bản
+
+Ba lệnh dưới dùng bộ luật tự viết có sẵn trong kho, nên chạy được ngay, không phải tải luật.
+
+```bash
+uv run pr-triage run --repo ../../pr-triage-demo --base main --head demo/01-sql-injection --pr 1 --variants none --out out/s1 --rules configs/semgrep/java-injection.yml
+uv run pr-triage run --repo ../../pr-triage-demo --base main --head demo/02-safe-parameterized --pr 2 --variants none --out out/s2 --rules configs/semgrep/java-injection.yml
+uv run pr-triage run --repo ../../pr-triage-demo --base main --head demo/04-hardcoded-secret --pr 3 --variants none --out out/s3 --rules configs/semgrep/java-injection.yml
+```
+
+| Kịch bản | Loại | `new_findings` | Kỳ vọng |
+|---|---|---|---|
+| 01 SQL injection | Thông thường | 1 | CWE-89 ở `UserDao.java` |
+| 02 Truy vấn có tham số | Biên: mã giống 01 nhưng an toàn | 0 | Không còn cảnh báo |
+| 04 Secret trong mã | Dữ liệu nhạy cảm | 2 | Hai CWE-798 ở `Config.java`, giá trị được che |
+
+Cả ba cho đúng số cảnh báo trên ngày 17/12/2026. Công cụ hoạt động đúng khi `status` là `ok`, `errors` là 0 và số cảnh báo khớp bảng. Với bộ luật `p/default` (bỏ `--rules`, xem lưu ý trong [INSTALL.md](INSTALL.md)), số cảnh báo khác vì bộ này rộng hơn.
+
+## Mẫu đầu ra và cách đọc
+
+Dòng tóm tắt của kịch bản 01 (`run_id` và thời gian thay đổi theo lượt):
+
+```json
+{"run_id": "e9fe2889c701", "status": "ok", "new_findings": 1, "verdicts": {"A:likely_true": 1}, "tokens_in": 0, "tokens_out": 0, "errors": 0, "duration_s": 17.6}
+```
+
+Trích `out/s1/triage-result.json` (nằm trong khóa `result`, gồm `run`, `findings`, `verdicts`, `displayed`, `errors`):
+
+```json
+{"findings": [{"rule_ids": ["java-sql-concat-flow"], "severity": "medium", "cwe": "CWE-89",
+   "file": "src/demo/UserDao.java", "line_start": 28, "symbol": "UserDao.searchByName",
+   "snippet": "        ResultSet rs = st.executeQuery(sql);"}],
+ "verdicts": [{"variant": "A", "label": "likely_true", "evidence": [], "cached": false, "error": null}]}
+```
+
+- `findings`: cảnh báo **mới** so với nhánh đích, kèm luật, CWE, tệp và dòng.
+- `verdicts`: mỗi cảnh báo có một nhận định cho mỗi cách. `variant` A là chỉ quét, luôn `likely_true`. Với B và C, đọc thêm `explanation`, `evidence` (tệp, dòng mô hình viện dẫn) và `missing_context`.
+- `label`: `likely_false` bị thu gọn trong bình luận; `likely_true` và `unknown` vẫn hiển thị. `error` khác `null` nghĩa là chưa kết luận được.
+
+Bỏ `--variants none` (và cấu hình mô hình) để chạy cách B và C.
+
+## Live mode và replay mode
+
+**Live** gọi mô hình thật. Thêm `--llm-cache <thư mục>` để lưu nhận định và cấu hình mô hình:
+
+```bash
+uv run pr-triage run --repo ../../pr-triage-demo --base main --head demo/01-sql-injection --pr 1 --llm-cache out/llm-cache --out out/live --rules configs/semgrep/java-injection.yml
+```
+
+**Replay** chạy lại cùng lệnh mà không cần khóa hay mạng tới mô hình, thêm `--llm-replay`:
+
+```bash
+uv run pr-triage run --repo ../../pr-triage-demo --base main --head demo/01-sql-injection --pr 1 --llm-cache out/llm-cache --llm-replay --out out/replay --rules configs/semgrep/java-injection.yml
+```
+
+Nhận định hợp lệ được lấy lại đúng như lượt live, `tokens_in` và `tokens_out` bằng 0. Câu trả lời bị lỗi hoặc sai cấu trúc không được lưu, nên khi replay cảnh báo đó là `unknown` với lỗi `replay` (ghi ở trường `error` của nhận định). Cảnh báo chưa từng lưu (mã, ngữ cảnh hoặc prompt đã đổi) cũng vậy. Một thư mục lưu chỉ dùng cho một cấu hình mô hình.
+
+Kho **chưa kèm** thư mục nhận định đã lưu, và các đợt thực nghiệm đã công bố không được ghi bằng cơ chế này.
+
+## Trường hợp công cụ không xử lý được
+
+- Lỗi mà bộ luật Semgrep không định nghĩa thì không được báo (kể cả backdoor có chủ đích).
+- Ngữ cảnh luồng dữ liệu chỉ dựng cho Java; loại cảnh báo khác dùng cửa sổ mã.
+- Khi mô hình quá thời gian, hết ngân sách token hoặc trả sai cấu trúc, cảnh báo được giữ với nhãn `unknown` hoặc không hợp lệ.
+
+Kịch bản demo đầy đủ trên GitHub: [Code/docs/demo.md](Code/docs/demo.md).

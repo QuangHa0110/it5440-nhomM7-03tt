@@ -1,0 +1,39 @@
+# Thực nghiệm
+
+| Phần | Nơi lưu |
+|---|---|
+| Dữ liệu thô đã ẩn danh | [raw_results/2026-12-13/](raw_results/2026-12-13/) |
+| Giao thức và cấu hình | Chương 4 [báo cáo](../Report/Bao_cao_tieu_luan.pdf), `Code/configs/eval/` |
+| Chương trình đánh giá | `Code/src/pr_triage/evaluation/` |
+| Dựng lại bảng đợt 13/12 | [evaluation_scripts/](evaluation_scripts/) |
+| Hồ sơ kiểm thử | `Code/docs/test-records/` |
+
+## Đối chiếu kết luận với minh chứng
+
+Trạng thái:
+
+- **Kiểm chứng được:** chạy lại được từ kho này.
+- **Chỉ nhóm kiểm được:** cần dữ liệu công ty, không công khai.
+- **Thăm dò:** đếm tay, mẫu nhỏ hoặc nhãn không do người gán.
+- **Chưa tái lập được:** đầu ra gốc không còn.
+- **Dự kiến:** chưa thực hiện.
+
+| Kết luận | Bảng trong bài báo | Dữ liệu nguồn | Lệnh hoặc tệp kiểm chứng | Trạng thái |
+|---|---|---|---|---|
+| Đợt 13/12: B và C trùng nhãn 72/99, kappa 0,494; khác biệt theo ngữ cảnh và nhóm luật | Bảng chéo, ngữ cảnh, nhóm luật | [canh-bao-an-danh.tsv](raw_results/2026-12-13/canh-bao-an-danh.tsv) | `python Experiments/evaluation_scripts/bang_dot_13_12.py` | Kiểm chứng được |
+| Công cụ cho đúng cảnh báo ở ba kịch bản | — | `Code/demo/scenarios` | [USAGE.md](../USAGE.md) | Kiểm chứng được |
+| Mã công cụ qua bộ kiểm thử | — | `Code/tests` | `uv run pytest` | Kiểm chứng được |
+| Gitea, GitLab chạy đầu cuối | — | [Hồ sơ 23/11](../Code/docs/test-records/2026-11-23/results/e2e-scm-and-jenkins.md) | Ảnh chụp và biên bản | Chỉ có biên bản |
+| B loại 42,1%, C 33,2% cảnh báo sai; loại nhầm 1,0% và 0,5% | Bảng nhãn người | Phiếu nhãn 200 ca | `python -m pr_triage.evaluation.model_vs_human --dir <đợt>` | Chỉ nhóm kiểm được |
+| Hai người gán nhãn nhất trí: kappa 0,90 và 0,88 | Đoạn "Human labels" | Phiếu nhãn | `python -m pr_triage.evaluation.sheet_kappa` | Chỉ nhóm kiểm được |
+| BenchmarkJava: C đúng 152/163, B 122/163 | Bảng BenchmarkJava | Không còn đầu ra; còn [bản tổng hợp 18/11](../Code/docs/test-records/2026-11-18/results/03-ket-qua-danh-gia-oss.md) | Không có | Chưa tái lập được |
+| Mã nguồn mở: B và C cùng thu gọn 73/99 cảnh báo sai, không mất 13 cảnh báo thật | Bảng mã nguồn mở | Như trên; nhãn do mô hình gán | Không có | Chưa tái lập được, thăm dò |
+| Chạy ba lần: B đổi nhãn 11/90, C 20/90 | Đoạn mã nguồn mở | Như trên | Không có | Chưa tái lập được, thăm dò |
+| Đợt thử: 22 PR, 17 cảnh báo mới, 14 biến mất trước merge, 18% cảnh báo sai hiệu dụng | Bảng hành vi | Ghi chép đếm tay | Không có | Thăm dò |
+| Jenkins tối đa 14 phút, 10.000–20.000 token mỗi PR | Bảng hành vi | Ghi chép của nhóm | Không có | Thăm dò |
+| Công cụ hữu ích với lập trình viên ở công ty | — | Chưa có khảo sát | — | Chưa có bằng chứng |
+| Hiệu chuẩn bằng cặp phiên bản CVE (RQ4) | — | — | — | Dự kiến |
+
+## Thư mục
+
+[datasets/](datasets/), [protocols/](protocols/), [raw_results/](raw_results/), [analysis/](analysis/), [tables/](tables/), [figures/](figures/).

@@ -1,0 +1,40 @@
+# Giải trình góp ý
+
+Nguồn: bản "Đánh giá lần 2" của giảng viên ngày 15/12/2026 (gồm cả các góp ý lần 1 còn lại). Cập nhật ngày 17/12/2026; các thay đổi chưa được commit nên cột minh chứng ghi tệp hoặc mục.
+
+| Nhận xét | Nội dung đã xử lý | Minh chứng hoặc commit | Trạng thái |
+|---|---|---|---|
+| Chưa có nhãn người cho cảnh báo của công ty, kể cả 17 cảnh báo đợt thử | Hai người gán 200 cảnh báo của hai đợt quét kho, kappa 0,90 và 0,88. 17 cảnh báo đợt thử chưa gán | Chương 6 báo cáo; `Code/src/pr_triage/evaluation/model_vs_human.py` | Một phần |
+| Bỏ chạy lại PR cũ nên H3 mất mốc, 82% không có gì để so | Nêu là giới hạn | Bảng giai đoạn triển khai, chương 5 | Chưa xử lý |
+| Chưa phỏng vấn, khảo sát; thiếu cách lập trình viên đang xử lý | Có bảng hỏi, chưa có câu trả lời | Phụ lục C; `Industrial_Evaluation/Survey/` | Chưa xử lý |
+| Client `claude -p` không có trong kho | Báo cáo ghi đã dùng `claude -p`; bài báo ghi mã này không phát hành | Mục 4 báo cáo; phần Availability của bài báo | Chưa xử lý |
+| Chưa có tag `eval-freeze-2` cho cấu hình ở công ty | — | — | Chưa xử lý |
+| TD-5 còn mở: một container giữ token ghi, khóa LLM và chạy mã PR | — | — | Chưa xử lý |
+| ADR 0015–0017 và runbook nằm ngoài kho | Đưa ba ADR vào kho (khôi phục từ lịch sử git); runbook vẫn ngoài kho | `Code/docs/adr/0015`–`0017` | Một phần |
+| Kho không có tệp tổng hợp của đợt thử và đợt quét 13/12 | Thêm dữ liệu ẩn danh đợt 13/12 và chương trình tính lại. Đợt thử và đợt 14/12 chưa có | `Experiments/raw_results/`, `Experiments/evaluation_scripts/` | Một phần |
+| Đợt 13/12 không rõ tên mô hình, bán kính B, thời hạn trích của C, R05 và R07 | Ghi rõ là chưa được xác nhận | `Experiments/raw_results/2026-12-13/README.md` | Chưa xử lý |
+| Chưa nói gói Claude có cam kết không dùng dữ liệu để huấn luyện (ADR 0020 D3) | — | — | Chưa xử lý |
+| Ngưỡng 50%, 10%, 15 phút chưa có căn cứ từ công ty | Ghi là đề cương đề xuất | Chương 4 | Chưa xử lý |
+| Chưa tính cỡ mẫu cần cho TP-loss ≤ 10% | Với nhãn mới, loại nhầm 1/107, khoảng Wilson 0,2–5,1% (chưa tính cụm kho). Giao thức dự kiến chưa sửa | Chương 6, đoạn Mức loại nhầm | Một phần |
+| Khai báo AI và phân công chỉ một câu chung | Thêm khai báo, bảng phân công theo họ tên. Còn một dòng công cụ chưa ghi tên | `AI_USAGE.md`, `CONTRIBUTIONS.md`, phụ lục phân công | Một phần |
+| Cách tìm tài liệu chưa có hệ thống (chuỗi truy vấn, cơ sở dữ liệu, số bài qua từng bước) | Ghi ngày, hướng tìm, từ khóa và tự nhận không phải tổng quan có hệ thống | Mục 2.2.4 | Một phần |
+| Danh mục tham khảo ít; [1], [2], [18] chưa có bản đọc | Bổ sung tài liệu lý thuyết và tài liệu sản phẩm; chưa bổ sung bản đọc còn thiếu | `Reference/references.bib` | Một phần |
+| Công cụ thương mại mới có hai sản phẩm; chưa trả lời vì sao công ty không mua sẵn | Thêm Copilot Autofix, Snyk Agent Fix và lý do tự xây; chưa chạy thử hay so chi phí | Mục 2.2.3 | Một phần |
+| Hiện trạng ở RQ1 còn ngắn, không có số liệu về cách công ty rà soát | Thêm đoạn hạn chế cần giải quyết và nhu cầu ứng dụng; chưa có số liệu khảo sát | Mục 5.1 | Một phần |
+| Không nêu cách chọn 3 kho đợt thử và 10 kho đợt quét | — | — | Chưa xử lý |
+| AS-IS/TO-BE chưa theo vai trò | Thêm bảng theo bốn vai trò; vai trò trưởng nhóm trước đợt thử chưa khảo sát | Chương 5; `Industrial_Evaluation/AS-IS/`, `TO-BE/` | Một phần |
+| Báo sai hiệu dụng gộp “bị nói báo nhầm” với “bị bỏ qua” | Ghi riêng hai thành phần kèm khoảng tin cậy (12% và 6%), nêu rõ chỉ số gộp | Bảng RQ3 chương 6 | Đã xử lý |
+| Slide lần 3 ghi “không dùng AI” không nêu ngoại lệ; còn chữ “được sửa” | Giữ slide tiến độ để đối chiếu; sẽ sửa trong slide bảo vệ | `Presentation/Final/` | Chưa xử lý |
+| Chi phí tiền mỗi PR chưa đo (nên dùng API có đếm token) | Ghi là chưa tách được khỏi gói thuê bao | Chương 6 | Chưa xử lý |
+| Cần đánh giá bằng văn bản của công ty về hiệu quả | Chưa có xác nhận cập nhật | `Industrial_Evaluation/Confirmation/` | Chưa xử lý |
+| Giấy xác nhận 26/11 ký trước khi có số liệu, không có trong kho | Như trên; văn bản mật sẽ không đưa lên kho công khai | `Industrial_Evaluation/Confirmation/` | Chưa xử lý |
+| Không nhắc riêng ca demo 06 (mô hình giữ cảnh báo sai) | Thêm đoạn về mô hình nhỏ và ca ép kiểu số nguyên | Chương 6, phần nguy cơ | Đã xử lý |
+| 45 PR tổng hợp được tạo ở đâu, công ty có cho phép không | — | — | Chưa xử lý |
+| Secret và cảnh báo mức cao đã bàn giao cho công ty chưa | — | — | Chưa xử lý |
+| Che secret có thể làm tăng tỉ lệ “chưa rõ” | Đối chiếu nhóm secret với nhóm khác (B 27/38 và 31/61); sửa câu khẳng định quá; chưa đọc được trường `missing` | Chương 6, đoạn nhãn “chưa rõ”; bài báo | Một phần |
+| Ba tên luật còn thiếu; chưa đối chiếu 14 bản sửa | Giữ chữ “biến mất” và nêu chưa đối chiếu | Chương 6 | Chưa xử lý |
+
+| Sản phẩm | Đường dẫn |
+|---|---|
+| Báo cáo tiểu luận và slide | `Report/`, `Presentation/` |
+| Giải trình và đề xuất nghiên cứu | `REVIEW_RESPONSE.md`, `Research/` |

@@ -1,0 +1,100 @@
+ma_kho	pr_tong_hop	luat	muc_do	cwe	ma_tep	nhan_dinh_B	nhan_dinh_C	ngu_canh_C
+R01	1	missing-user-entrypoint	high	CWE-269	F001	giữ	giữ	du_phong_pm10_dong
+R01	2	detected-private-key	high	CWE-798	F002	chưa rõ	giữ	du_phong_pm10_dong
+R01	3	detected-private-key	high	CWE-798	F003	chưa rõ	chưa rõ	du_phong_pm10_dong
+R01	4	detected-private-key	high	CWE-798	F004	chưa rõ	chưa rõ	du_phong_pm10_dong
+R01	5	detected-private-key	high	CWE-798	F005	chưa rõ	chưa rõ	du_phong_pm10_dong
+R01	6	detected-private-key	high	CWE-798	F006	chưa rõ	giữ	du_phong_pm10_dong
+R01	7	detected-private-key	high	CWE-798	F007	chưa rõ	giữ	du_phong_pm10_dong
+R02	1	missing-user-entrypoint	high	CWE-269	F008	giữ	giữ	du_phong_pm10_dong
+R02	2	detected-sonarqube-docs-api-key	high	CWE-798	F009	giữ	giữ	du_phong_pm10_dong
+R02	3	use-of-md5	medium	CWE-328	F010	chưa rõ	chưa rõ	cap_ham,khong_ap_dung_luong_du_lieu
+R02	3	bad-hexa-conversion	medium	CWE-704	F010	loại	loại	cap_ham,khong_ap_dung_luong_du_lieu
+R02	3	use-of-md5	medium	CWE-328	F010	giữ	giữ	cap_ham,khong_ap_dung_luong_du_lieu
+R02	4	spring-actuator-fully-enabled	high	CWE-200	F011	chưa rõ	chưa rõ	du_phong_pm10_dong
+R03	1	missing-user-entrypoint	high	CWE-269	F012	giữ	giữ	du_phong_pm10_dong
+R03	2	detected-jwt-token	high	CWE-321	F013	giữ	giữ	cap_ham,het_thoi_gian
+R03	2	detected-jwt-token	high	CWE-321	F013	giữ	chưa rõ	cap_ham,het_thoi_gian
+R03	3	detected-jwt-token	high	CWE-321	F014	chưa rõ	chưa rõ	du_phong_pm10_dong
+R03	3	detected-jwt-token	high	CWE-321	F014	giữ	giữ	cap_ham,het_thoi_gian
+R03	3	detected-jwt-token	high	CWE-321	F014	chưa rõ	chưa rõ	cap_ham,het_thoi_gian
+R03	4	detected-jwt-token	high	CWE-321	F015	chưa rõ	chưa rõ	cap_ham,het_thoi_gian
+R03	4	detected-jwt-token	high	CWE-321	F015	giữ	chưa rõ	cap_ham,het_thoi_gian
+R03	4	detected-jwt-token	high	CWE-321	F015	giữ	giữ	cap_ham,het_thoi_gian
+R03	5	detected-jwt-token	high	CWE-321	F016	chưa rõ	giữ	cap_ham,het_thoi_gian
+R03	5	detected-jwt-token	high	CWE-321	F016	chưa rõ	giữ	cap_ham,het_thoi_gian
+R03	5	detected-jwt-token	high	CWE-321	F016	loại	chưa rõ	du_phong_pm10_dong
+R03	6	detected-jwt-token	high	CWE-321	F017	chưa rõ	chưa rõ	cap_ham,het_thoi_gian
+R03	6	detected-jwt-token	high	CWE-321	F017	chưa rõ	giữ	cap_ham,het_thoi_gian
+R03	6	detected-jwt-token	high	CWE-321	F017	chưa rõ	giữ	cap_ham,het_thoi_gian
+R03	7	detected-jwt-token	high	CWE-321	F018	chưa rõ	chưa rõ	cap_ham,het_thoi_gian
+R03	7	detected-jwt-token	high	CWE-321	F018	chưa rõ	chưa rõ	cap_ham,het_thoi_gian
+R03	7	detected-jwt-token	high	CWE-321	F018	giữ	chưa rõ	cap_ham,het_thoi_gian
+R03	7	detected-jwt-token	high	CWE-321	F018	chưa rõ	chưa rõ	cap_ham,het_thoi_gian
+R03	8	detected-jwt-token	high	CWE-321	F019	chưa rõ	chưa rõ	cap_ham,het_thoi_gian
+R03	8	detected-jwt-token	high	CWE-321	F019	chưa rõ	giữ	cap_ham,het_thoi_gian
+R03	8	detected-jwt-token	high	CWE-321	F019	chưa rõ	giữ	cap_ham,het_thoi_gian
+R03	8	detected-jwt-token	high	CWE-321	F019	chưa rõ	giữ	cap_ham,het_thoi_gian
+R03	9	use-of-md5	medium	CWE-328	F020	chưa rõ	chưa rõ	cap_ham,khong_ap_dung_luong_du_lieu
+R03	9	bad-hexa-conversion	medium	CWE-704	F020	loại	loại	cap_ham,khong_ap_dung_luong_du_lieu
+R03	9	use-of-md5	medium	CWE-328	F020	giữ	giữ	cap_ham,khong_ap_dung_luong_du_lieu
+R03	10	spring-actuator-fully-enabled	high	CWE-200	F021	chưa rõ	chưa rõ	du_phong_pm10_dong
+R03	11	detected-generic-secret	high	CWE-798	F022	chưa rõ	chưa rõ	du_phong_pm10_dong
+R03	11	detected-aws-access-key-id-value	high	CWE-798	F022	giữ	chưa rõ	du_phong_pm10_dong
+R03	11	detected-generic-secret	high	CWE-798	F022	chưa rõ	chưa rõ	du_phong_pm10_dong
+R04	1	bypass-tls-verification	medium	CWE-319	F023	giữ	chưa rõ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	1	insecure-trust-manager	medium	CWE-295	F023	giữ	chưa rõ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	1	insecure-trust-manager	medium	CWE-295	F023	giữ	chưa rõ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	1	insecure-trust-manager	medium	CWE-295	F023	giữ	chưa rõ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	1	weak-ssl-context	medium	CWE-326	F023	giữ	giữ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	1	bypass-tls-verification	medium	CWE-319	F023	chưa rõ	chưa rõ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	1	insecure-hostname-verifier	medium	CWE-295	F023	chưa rõ	giữ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	2	ecb-cipher	medium	CWE-327	F024	giữ	giữ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	2	use-of-sha1	medium	CWE-328	F024	giữ	giữ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	2	ecb-cipher	medium	CWE-327	F024	giữ	giữ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	2	use-of-sha1	medium	CWE-328	F024	giữ	giữ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	2	ecb-cipher	medium	CWE-327	F024	giữ	giữ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	2	ecb-cipher	medium	CWE-327	F024	giữ	giữ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	3	use-of-md5	medium	CWE-328	F025	chưa rõ	chưa rõ	cap_ham,khong_ap_dung_luong_du_lieu
+R04	4	detected-generic-secret	high	CWE-798	F026	chưa rõ	chưa rõ	du_phong_pm10_dong
+R06	1	transformerfactory-dtds-not-disabled	high	CWE-611	F027	loại	loại	cap_ham
+R06	1	transformerfactory-dtds-not-disabled	high	CWE-611	F027	loại	loại	cap_ham
+R06	1	transformerfactory-dtds-not-disabled	high	CWE-611	F027	loại	loại	cap_ham
+R06	1	documentbuilderfactory-disallow-doctype-decl-missing	high	CWE-611	F027	chưa rõ	chưa rõ	cap_ham
+R06	1	documentbuilderfactory-disallow-doctype-decl-missing	high	CWE-611	F027	chưa rõ	chưa rõ	cap_ham
+R06	1	documentbuilderfactory-disallow-doctype-decl-missing	high	CWE-611	F027	chưa rõ	chưa rõ	cap_ham
+R06	1	documentbuilderfactory-disallow-doctype-decl-missing	high	CWE-611	F027	chưa rõ	chưa rõ	cap_ham
+R06	2	jdbc-sqli	medium	CWE-89	F028	chưa rõ	chưa rõ	cap_ham
+R06	3	object-deserialization	medium	CWE-502	F029	chưa rõ	chưa rõ	cap_ham
+R06	3	object-deserialization	medium	CWE-502	F029	chưa rõ	chưa rõ	cap_ham
+R06	4	unsafe-reflection	medium	CWE-470	F030	chưa rõ	chưa rõ	cap_ham
+R06	5	use-of-md5	medium	CWE-328	F031	chưa rõ	chưa rõ	cap_ham,khong_ap_dung_luong_du_lieu
+R08	1	weak-ssl-context	medium	CWE-326	F032	giữ	loại	cap_ham,khong_ap_dung_luong_du_lieu
+R08	1	insecure-trust-manager	medium	CWE-295	F032	giữ	chưa rõ	cap_ham,khong_ap_dung_luong_du_lieu
+R08	1	insecure-trust-manager	medium	CWE-295	F032	giữ	chưa rõ	cap_ham,khong_ap_dung_luong_du_lieu
+R08	2	ecb-cipher	medium	CWE-327	F033	giữ	giữ	cap_ham,khong_ap_dung_luong_du_lieu
+R08	3	detected-generic-secret	high	CWE-798	F034	giữ	chưa rõ	du_phong_pm10_dong
+R08	3	detected-generic-secret	high	CWE-798	F034	chưa rõ	chưa rõ	du_phong_pm10_dong
+R08	4	detected-generic-secret	high	CWE-798	F035	giữ	chưa rõ	du_phong_pm10_dong
+R08	4	detected-generic-secret	high	CWE-798	F035	chưa rõ	chưa rõ	du_phong_pm10_dong
+R09	1	hibernate-sqli	medium	CWE-89	F036	giữ	chưa rõ	cap_ham,het_thoi_gian
+R09	2	ecb-cipher	medium	CWE-327	F037	giữ	giữ	cap_ham,khong_ap_dung_luong_du_lieu
+R09	3	unsafe-reflection	medium	CWE-470	F038	chưa rõ	chưa rõ	cap_ham,het_thoi_gian
+R09	4	use-of-md5	medium	CWE-328	F039	chưa rõ	chưa rõ	cap_ham,khong_ap_dung_luong_du_lieu
+R09	5	detected-generic-secret	high	CWE-798	F040	chưa rõ	chưa rõ	du_phong_pm10_dong
+R10	1	transformerfactory-dtds-not-disabled	high	CWE-611	F041	loại	loại	cap_ham,het_thoi_gian
+R10	1	transformerfactory-dtds-not-disabled	high	CWE-611	F041	loại	loại	cap_ham,het_thoi_gian
+R10	1	transformerfactory-dtds-not-disabled	high	CWE-611	F041	loại	loại	cap_ham
+R10	1	documentbuilderfactory-disallow-doctype-decl-missing	high	CWE-611	F041	chưa rõ	chưa rõ	cap_ham
+R10	1	documentbuilderfactory-disallow-doctype-decl-missing	high	CWE-611	F041	chưa rõ	chưa rõ	cap_ham
+R10	1	documentbuilderfactory-disallow-doctype-decl-missing	high	CWE-611	F041	chưa rõ	chưa rõ	cap_ham
+R10	1	documentbuilderfactory-disallow-doctype-decl-missing	high	CWE-611	F041	chưa rõ	giữ	cap_ham
+R10	2	jdbc-sqli	medium	CWE-89	F042	chưa rõ	chưa rõ	cap_ham
+R10	2	jdbc-sqli	medium	CWE-89	F042	chưa rõ	chưa rõ	cap_ham
+R10	2	jdbc-sqli	medium	CWE-89	F042	chưa rõ	chưa rõ	cap_ham
+R10	2	jdbc-sqli	medium	CWE-89	F042	chưa rõ	chưa rõ	cap_ham
+R10	2	jdbc-sqli	medium	CWE-89	F042	chưa rõ	chưa rõ	cap_ham
+R10	3	object-deserialization	medium	CWE-502	F043	chưa rõ	chưa rõ	cap_ham
+R10	3	object-deserialization	medium	CWE-502	F043	chưa rõ	chưa rõ	cap_ham
+R10	4	unsafe-reflection	medium	CWE-470	F044	chưa rõ	chưa rõ	cap_ham,het_thoi_gian
+R10	5	use-of-md5	medium	CWE-328	F045	chưa rõ	chưa rõ	cap_ham,khong_ap_dung_luong_du_lieu

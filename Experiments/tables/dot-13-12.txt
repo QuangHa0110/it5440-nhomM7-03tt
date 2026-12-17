@@ -1,0 +1,19 @@
+Cảnh báo: 99; B và C trùng nhãn: 72; kappa = 0.494
+
+Bảng chéo (hàng: B, cột: C)
+	giữ	loại	chưa rõ	tổng
+giữ	18	1	13	32
+loại	0	8	1	9
+chưa rõ	12	0	46	58
+
+Theo ngữ cảnh C nhận được: số cảnh báo, số khác nhãn
+Lấy được hàm chứa cảnh báo đúng hạn	23	1
+Bị cắt do hết thời hạn	25	11
+Luật không áp dụng luồng dữ liệu	28	8
+Cửa sổ mã dự phòng	23	7
+
+Theo nhóm luật: số cảnh báo, B, C (giữ/loại/chưa rõ), số khác nhãn
+Secret viết cứng	38	10/1/27	14/0/24	17
+Mật mã và TLS	28	18/2/8	12/3/13	8
+Injection, XML, deserialization, reflection	28	1/6/21	1/6/21	2
+Cấu hình	5	3/0/2	3/0/2	0
