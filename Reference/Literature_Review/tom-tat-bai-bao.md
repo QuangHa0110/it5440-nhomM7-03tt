@@ -1,6 +1,6 @@
 # Tóm tắt 4 bài báo của đề tài 3
 
-PDF tải theo link trong [papers/README.md](papers/README.md). Số liệu dưới đây lấy từ phần tóm tắt và phần đánh giá của từng bài.
+PDF tải theo link trong [papers/README.md](../README.md). Số liệu dưới đây lấy từ phần tóm tắt và phần đánh giá của từng bài.
 
 ## 1. An Empirical Security Analysis of Open-Source Software Used in Onboard Satellite Systems
 

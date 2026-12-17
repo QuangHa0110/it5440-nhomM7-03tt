@@ -1,6 +1,6 @@
 # Tài liệu tham khảo
 
-Đánh số theo proposal ([../Paper/proposal-llm-loc-canh-bao-pr.md](../Paper/proposal-llm-loc-canh-bao-pr.md)), kiểu IEEE.
+Đánh số theo proposal ([Literature_Review/proposal-llm-loc-canh-bao-pr.md](Literature_Review/proposal-llm-loc-canh-bao-pr.md)), kiểu IEEE.
 Cột PDF cho biết file đã có trong thư mục này; các bài còn lại đọc qua link.
 
 ## Bốn bài báo được giao (đề tài 3, Chương 11)
@@ -12,7 +12,7 @@ Cột PDF cho biết file đã có trong thư mục này; các bài còn lại �
 | [3] | F. Fleischer et al., "Contextualizing sink knowledge for Java vulnerability discovery," [arXiv:2604.01645](https://arxiv.org/abs/2604.01645), 2026. | [2604.01645v3.pdf](2604.01645v3.pdf) |
 | [4] | M. Iranmanesh et al., "P2Patch: Exploit-guided vulnerability repair," [arXiv:2610.20245](https://arxiv.org/abs/2610.20245), 2026. | [2610.20245v1.pdf](2610.20245v1.pdf) |
 
-Tóm tắt từng bài: [../Paper/tom-tat-bai-bao.md](../Paper/tom-tat-bai-bao.md).
+Tóm tắt từng bài: [Literature_Review/tom-tat-bai-bao.md](Literature_Review/tom-tat-bai-bao.md).
 
 ## Tài liệu tìm thêm
 
