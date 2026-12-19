@@ -14,3 +14,4 @@ Giữ nguyên tệp đã trình bày; các điểm sau đã lỗi thời hoặc 
 
 - “14/17 được sửa”: đúng là 14 cảnh báo **biến mất** khi quét lại trước khi hợp nhất; chưa đối chiếu bản sửa.
 - “Mã nguồn mở có nhãn người”: sai; nhãn trên mã nguồn mở do mô hình AI gán, không có người kiểm định.
+- “Đạt về thời gian” (slide 7): số 5–10 phút, lâu nhất 14 phút là thời gian cả lượt Jenkins; phần CI tăng thêm do công cụ chưa đo, nên chưa đánh giá được ngưỡng này.

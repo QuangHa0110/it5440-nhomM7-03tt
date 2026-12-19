@@ -6,7 +6,7 @@
 |---|---|---|
 | Claude Code (Claude Opus 5.5) | Tìm và khảo sát tài liệu ([nhật ký](Code/docs/project/ai-log/)) | Đối chiếu một phần với PDF gốc của bài báo được trích |
 | Claude Code (các mô hình Claude) | Viết mã công cụ `pr_triage`, soạn thảo báo cáo và bản thảo bài báo trong kho phát triển | Chạy bộ kiểm thử, `ruff`, `mypy`; thành viên đọc lại phần của mình |
-| Claude Code (Claude Sonnet 5.5) | Sắp xếp kho nộp bài; soạn hướng dẫn và bảng giải trình; sửa báo cáo, bài báo; viết chương trình tính lại bảng (17–18/12/2026) | Chạy lại chương trình và so với bảng trong bài báo; kiểm tra liên kết; quét dữ liệu nhạy cảm; hai lượt rà soát độc lập bằng một tác tử AI khác theo thông báo của thầy |
+| Claude Code (Claude Sonnet 5.5) | Sắp xếp kho nộp bài; soạn hướng dẫn và bảng giải trình; sửa báo cáo, bài báo; viết chương trình tính lại bảng (17–19/12/2026) | Chạy lại chương trình và so với bảng trong bài báo; kiểm tra liên kết; quét dữ liệu nhạy cảm; hai lượt rà soát độc lập bằng một tác tử AI khác theo thông báo của thầy |
 | Claude Code (Claude Sonnet 5.5) | Viết mã lưu và dùng lại nhận định (`--llm-cache`, `--llm-replay`) và 4 ca kiểm thử (17/12/2026) | Kiểm thử tự động (451 đạt, 1 bỏ qua), `ruff`, `mypy` |
 | Trợ lý AI (DeepSeek Harness) | Rà soát, tích hợp kết quả phỏng vấn và sửa đồng bộ tài liệu, báo cáo, bài báo (18/12/2026) | Thành viên phụ trách rà soát lại từng số liệu với phiếu phỏng vấn gốc trước khi nộp |
 
