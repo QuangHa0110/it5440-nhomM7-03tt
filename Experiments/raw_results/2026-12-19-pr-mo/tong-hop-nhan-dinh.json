@@ -1,0 +1,103 @@
+{
+ "pr-40": {
+  "so_canh_bao": 40,
+  "so_luot": 3,
+  "nguon": {
+   "semgrep": 24,
+   "secret": 16
+  },
+  "giu_nguyen_ca_ba_luot": {
+   "B": 38,
+   "C": 38
+  },
+  "theo_luot": {
+   "luot 1": {
+    "B": {
+     "likely_false": 27,
+     "likely_true": 13
+    },
+    "C": {
+     "likely_false": 29,
+     "likely_true": 11
+    }
+   },
+   "luot 2": {
+    "B": {
+     "likely_false": 29,
+     "likely_true": 11
+    },
+    "C": {
+     "likely_false": 29,
+     "likely_true": 11
+    }
+   },
+   "luot 3": {
+    "B": {
+     "likely_false": 29,
+     "likely_true": 11
+    },
+    "C": {
+     "likely_false": 29,
+     "likely_true": 11
+    }
+   }
+  },
+  "da_so_cheo_B_C": {
+   "likely_false | likely_false": 29,
+   "likely_true | likely_true": 11
+  }
+ },
+ "luong-du-lieu-33": {
+  "so_canh_bao": 33,
+  "so_luot": 3,
+  "nguon": {
+   "semgrep": 33
+  },
+  "giu_nguyen_ca_ba_luot": {
+   "B": 31,
+   "C": 29
+  },
+  "theo_luot": {
+   "luot 1": {
+    "B": {
+     "likely_false": 8,
+     "unknown": 25
+    },
+    "C": {
+     "likely_false": 15,
+     "unknown": 18
+    }
+   },
+   "luot 2": {
+    "B": {
+     "likely_false": 8,
+     "likely_true": 1,
+     "unknown": 24
+    },
+    "C": {
+     "likely_false": 17,
+     "likely_true": 1,
+     "unknown": 15
+    }
+   },
+   "luot 3": {
+    "B": {
+     "likely_false": 8,
+     "likely_true": 1,
+     "unknown": 24
+    },
+    "C": {
+     "likely_false": 15,
+     "likely_true": 1,
+     "unknown": 17
+    }
+   }
+  },
+  "da_so_cheo_B_C": {
+   "likely_false | likely_false": 8,
+   "unknown | likely_false": 8,
+   "unknown | likely_true": 1,
+   "unknown | unknown": 16
+  }
+ }
+}

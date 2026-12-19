@@ -4,10 +4,11 @@ Bảng truy xuất từng bảng/hình của bài báo tới dữ liệu nguồn
 
 | Phần | Nơi lưu |
 |---|---|
-| Dữ liệu thô đã ẩn danh | [raw_results/2026-12-13/](raw_results/2026-12-13/) |
+| Dữ liệu thô đã ẩn danh (công ty Z) | [raw_results/2026-12-13/](raw_results/2026-12-13/) |
+| Đợt mã nguồn mở 19/12 | [raw_results/2026-12-19-pr-mo/](raw_results/2026-12-19-pr-mo/) |
 | Giao thức và cấu hình | Chương 4 [báo cáo](../Report/Bao_cao_tieu_luan.pdf), `Code/configs/eval/` |
 | Chương trình đánh giá | `Code/src/pr_triage/evaluation/` |
-| Dựng lại bảng đợt 13/12 | [evaluation_scripts/](evaluation_scripts/) |
+| Dựng lại bảng đợt 13/12 và 19/12 | [evaluation_scripts/](evaluation_scripts/) |
 | Hồ sơ kiểm thử | `Code/docs/test-records/` |
 
 ## Đối chiếu kết luận với minh chứng
@@ -30,6 +31,11 @@ Trạng thái:
 | Hai người gán nhãn nhất trí: kappa 0,90 và 0,88 | Đoạn "Human labels" | Phiếu nhãn | `python -m pr_triage.evaluation.sheet_kappa` | Chỉ nhóm kiểm được |
 | BenchmarkJava: C đúng 152/163, B 122/163 | Bảng BenchmarkJava | Không còn đầu ra; còn [bản tổng hợp 18/11](../Code/docs/test-records/2026-11-18/results/03-ket-qua-danh-gia-oss.md) | Không có | Chưa tái lập được |
 | Mã nguồn mở: B và C cùng thu gọn 73/99 cảnh báo sai, không mất 13 cảnh báo thật | Bảng mã nguồn mở | Như trên; nhãn do mô hình gán | Không có | Chưa tái lập được, thăm dò |
+| Không có bot, 28/94 cảnh báo (30%, 15–49%) biến mất trước merge ở bảy dự án mở | Đoạn RQ3 | [canh-bao-commit-dau.tsv](raw_results/2026-12-19-pr-mo/canh-bao-commit-dau.tsv) | `python Experiments/evaluation_scripts/bang_pr_mo_19_12.py` | Kiểm chứng được; chỉ là mốc tham khảo |
+| Claude Sonnet 5.5: 0,007 USD mỗi cảnh báo trên PR, 0,012 (B) và 0,023 (C) khi có luồng dữ liệu | Bảng đợt bổ sung | [luot-goi.tsv](raw_results/2026-12-19-pr-mo/luot-goi.tsv) | cùng lệnh trên | Kiểm chứng được |
+| Ba lượt giữ nguyên nhận định: 38/40 và 38/40 trên PR; B 31/33, C 29/33 khi có luồng dữ liệu | Bảng đợt bổ sung | [tong-hop-nhan-dinh.json](raw_results/2026-12-19-pr-mo/tong-hop-nhan-dinh.json) | cùng lệnh trên | Một phần: chỉ có số tổng hợp |
+| Khi có luồng dữ liệu, C có kết luận 17/33, B 8/33 (chưa có nhãn người, không phải độ đúng) | Bảng đợt bổ sung | như trên | cùng lệnh trên | Một phần: chỉ có số tổng hợp |
+| Bộ trích C hết thời gian ở 51/54 ca trước khi sửa, 0/54 sau khi sửa | Đoạn "An extraction defect" | [ung-vien-luong-du-lieu.tsv](raw_results/2026-12-19-pr-mo/ung-vien-luong-du-lieu.tsv) | cùng lệnh trên | Kiểm chứng được từ kết quả đã lưu |
 | Chạy ba lần: B đổi nhãn 11/90, C 20/90 | Đoạn mã nguồn mở | Như trên | Không có | Chưa tái lập được, thăm dò |
 | Đợt thử khảo sát ban đầu: 22 PR, 17 cảnh báo mới, 14 biến mất trước merge, 18% cảnh báo sai hiệu dụng (suy từ phản ứng tác giả PR, chưa có nhãn người) | Bảng hành vi | Ghi chép đếm tay | Không có (dữ liệu gốc không còn) | Thăm dò |
 | Jenkins tối đa 14 phút, 10.000–20.000 token mỗi PR | Bảng hành vi | Ghi chép của nhóm | Không có | Thăm dò |

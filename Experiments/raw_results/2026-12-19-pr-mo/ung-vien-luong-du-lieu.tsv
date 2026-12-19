@@ -1,0 +1,55 @@
+kho	commit	luat	cwe	tep	dong	het_gio_truoc	them_ngu_canh_truoc	het_gio_sau	them_ngu_canh_sau	ma_ca
+apolloconfig/apollo	8e025b1db6c1335b9cba4e46408800f309c0f7ff	tainted-sql-string	CWE-89	apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/controller/NamespaceController.java	181	1	1	0	1	D12
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/PaginationHelper.java	44	1	0	0	1	
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/PaginationHelper.java	50	1	1	0	1	D06
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/PaginationHelper.java	52	1	1	0	1	
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/PaginationHelper.java	88	1	0	0	1	D05
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/PaginationHelper.java	93	1	0	0	1	D01
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/PaginationHelper.java	98	1	0	0	1	
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/PaginationHelper.java	102	1	1	0	1	
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/database/MySQLQueryService.java	70	1	1	0	1	D24
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/database/MySQLQueryService.java	83	1	0	0	1	D21
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	jdbc-sql-formatted-string	CWE-89	fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/database/PostgreSQLQueryService.java	58	1	0	0	1	
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/database/PostgreSQLQueryService.java	75	1	1	0	1	
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/database/PostgreSQLQueryService.java	87	1	1	0	1	
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/service/LoanProductReadPlatformServiceImpl.java	172	1	1	0	1	
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableReadServiceImpl.java	166	1	1	0	1	
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableReadServiceImpl.java	226	1	1	0	1	D17
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableReadServiceImpl.java	237	1	1	0	1	D09
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableReadServiceImpl.java	291	1	1	0	1	D02
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableSchemaServiceImpl.java	530	1	1	0	1	D19
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/GenericDataServiceImpl.java	78	1	0	0	1	D16
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/GenericDataServiceImpl.java	104	1	0	0	1	
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/GenericDataServiceImpl.java	173	1	0	0	1	D15
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/GenericDataServiceImpl.java	180	1	1	0	1	
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/service/ReadSurveyServiceImpl.java	131	1	1	0	1	
+apache/fineract	fd689713b8f5ae53638151613b74535a9b2ad532	spring-sqli	CWE-89	fineract-provider/src/main/java/org/apache/fineract/portfolio/client/service/ClientReadPlatformServiceImpl.java	270	1	1	0	1	D10
+halo-dev/halo	cd9655dc472ea58c16771f46dc3a4c0fe1a0a4c3	spel-injection	CWE-94	application/src/main/java/run/halo/app/notification/RecipientResolverImpl.java	62	1	0	0	1	D26
+halo-dev/halo	cd9655dc472ea58c16771f46dc3a4c0fe1a0a4c3	object-deserialization	CWE-502	application/src/main/java/run/halo/app/search/lucene/LuceneSearchEngine.java	452	0	0	0	0	
+jenkinsci/jenkins	0edb0f3037d341bc372989b8db106f2b20905100	command-injection-process-builder	CWE-78	core/src/main/java/hudson/Launcher.java	1007	1	0	0	1	D25
+jenkinsci/jenkins	0edb0f3037d341bc372989b8db106f2b20905100	command-injection-process-builder	CWE-78	core/src/main/java/hudson/Proc.java	219	0	0	0	0	
+jenkinsci/jenkins	0edb0f3037d341bc372989b8db106f2b20905100	command-injection-process-builder	CWE-78	core/src/main/java/jenkins/slaves/restarter/WinswSlaveRestarter.java	35	1	1	0	1	D07
+jenkinsci/jenkins	0edb0f3037d341bc372989b8db106f2b20905100	transformerfactory-dtds-not-disabled	CWE-611	core/src/main/java/jenkins/util/xml/XMLUtils.java	250	1	0	0	1	D04
+jenkinsci/jenkins	0edb0f3037d341bc372989b8db106f2b20905100	documentbuilderfactory-disallow-doctype-decl-missing	CWE-611	core/src/main/java/org/jenkins/ui/symbol/Symbol.java	110	1	1	0	1	D28
+jenkinsci/jenkins	0edb0f3037d341bc372989b8db106f2b20905100	transformerfactory-dtds-not-disabled	CWE-611	core/src/main/java/org/jenkins/ui/symbol/Symbol.java	127	1	1	0	1	D29
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	spring-sqli	CWE-89	config/src/main/java/com/alibaba/nacos/config/server/controller/v3/ConfigOpsControllerV3.java	175	0	1	0	1	D27
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	object-deserialization	CWE-502	core/src/main/java/com/alibaba/nacos/core/cluster/Member.java	132	1	0	0	0	
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	spring-sqli	CWE-89	core/src/main/java/com/alibaba/nacos/core/namespace/repository/ExternalNamespacePersistServiceImpl.java	177	1	1	0	1	D31
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	spring-sqli	CWE-89	persistence/src/main/java/com/alibaba/nacos/persistence/repository/extrnal/ExternalStoragePaginationHelperImpl.java	98	1	0	0	1	D32
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	spring-sqli	CWE-89	persistence/src/main/java/com/alibaba/nacos/persistence/repository/extrnal/ExternalStoragePaginationHelperImpl.java	108	1	0	0	1	D30
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	command-injection-process-builder	CWE-78	plugin-default-impl/nacos-default-ai-pipeline-plugin/src/main/java/com/alibaba/nacos/plugin/ai/pipeline/spi/impl/SkillScannerPipelineService.java	234	1	1	0	1	D18
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	command-injection-process-builder	CWE-78	plugin-default-impl/nacos-default-ai-pipeline-plugin/src/main/java/com/alibaba/nacos/plugin/ai/pipeline/spi/impl/SkillSpectorPipelineService.java	265	1	0	0	1	D03
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	tainted-sql-string	CWE-89	plugin-default-impl/nacos-default-auth-plugin/src/main/java/com/alibaba/nacos/plugin/auth/impl/controller/v3/RoleControllerV3.java	92	1	1	0	1	D33
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	spring-sqli	CWE-89	plugin-default-impl/nacos-default-auth-plugin/src/main/java/com/alibaba/nacos/plugin/auth/impl/persistence/extrnal/AuthExternalPaginationHelperImpl.java	76	1	0	0	1	
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	spring-sqli	CWE-89	plugin-default-impl/nacos-default-auth-plugin/src/main/java/com/alibaba/nacos/plugin/auth/impl/persistence/extrnal/AuthExternalPaginationHelperImpl.java	104	1	0	0	1	
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	spring-sqli	CWE-89	plugin-default-impl/nacos-default-auth-plugin/src/main/java/com/alibaba/nacos/plugin/auth/impl/persistence/extrnal/AuthExternalPaginationHelperImpl.java	119	1	0	0	1	
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	spring-sqli	CWE-89	plugin-default-impl/nacos-default-auth-plugin/src/main/java/com/alibaba/nacos/plugin/auth/impl/persistence/extrnal/AuthExternalPaginationHelperImpl.java	147	1	0	0	1	D11
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	spring-sqli	CWE-89	plugin-default-impl/nacos-default-auth-plugin/src/main/java/com/alibaba/nacos/plugin/auth/impl/persistence/extrnal/AuthExternalPaginationHelperImpl.java	172	1	0	0	1	
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	spring-sqli	CWE-89	plugin-default-impl/nacos-default-auth-plugin/src/main/java/com/alibaba/nacos/plugin/auth/impl/persistence/extrnal/AuthExternalPaginationHelperImpl.java	199	1	0	0	1	D20
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	spring-sqli	CWE-89	plugin-default-impl/nacos-default-auth-plugin/src/main/java/com/alibaba/nacos/plugin/auth/impl/persistence/extrnal/AuthExternalPaginationHelperImpl.java	223	1	0	0	1	
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	spring-sqli	CWE-89	plugin-default-impl/nacos-default-auth-plugin/src/main/java/com/alibaba/nacos/plugin/auth/impl/persistence/extrnal/AuthExternalPaginationHelperImpl.java	233	1	0	0	1	
+alibaba/nacos	bb3f67aa3324901345e0bf1e0ecf7bb461d2f41e	spring-sqli	CWE-89	plugin-default-impl/nacos-default-auth-plugin/src/main/java/com/alibaba/nacos/plugin/auth/impl/persistence/extrnal/AuthExternalPaginationHelperImpl.java	250	1	0	0	1	D23
+apache/shenyu	ba05d5adebae50432dd553c811720e97ab37f9d0	spel-injection	CWE-94	shenyu-plugin/shenyu-plugin-mock/src/main/java/org/apache/shenyu/plugin/mock/generator/ExpressionGenerator.java	49	1	1	0	1	D14
+apache/shenyu	ba05d5adebae50432dd553c811720e97ab37f9d0	spel-injection	CWE-94	shenyu-plugin/shenyu-plugin-mock/src/main/java/org/apache/shenyu/plugin/mock/generator/StandardExpressionGenerator.java	48	1	1	0	1	D22
+traccar/traccar	77781a1e1c7ea19cb4282b701f00d71f2c955401	ldap-injection	CWE-90	src/main/java/org/traccar/database/LdapProvider.java	84	1	0	0	1	D13
+traccar/traccar	77781a1e1c7ea19cb4282b701f00d71f2c955401	ldap-injection	CWE-90	src/main/java/org/traccar/database/LdapProvider.java	111	1	1	0	1	D08

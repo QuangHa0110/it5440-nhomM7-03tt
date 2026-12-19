@@ -5,6 +5,7 @@
 | Câu hỏi, chỉ số, phép đo | Chương 4 [báo cáo](../../Report/Bao_cao_tieu_luan.pdf) |
 | Tiêu chí và quy trình gán nhãn | Phụ lục tiêu chí gán nhãn của báo cáo |
 | Cấu hình khóa cho đánh giá (mô hình, bán kính, ngưỡng, mã băm) | [Code/configs/eval/](../../Code/configs/eval/) |
+| Quy trình đợt PR mã nguồn mở 19/12, kèm các thay đổi có ghi ngày | [pr-ma-nguon-mo.md](pr-ma-nguon-mo.md) |
 | Kịch bản đánh giá mã nguồn mở | [Hồ sơ 18/11](../../Code/docs/test-records/2026-11-18/scenarios/03-kich-ban-danh-gia-oss.md) |
 
 Đối chứng: cách A (chỉ công cụ quét, giữ mọi cảnh báo), cách B (LLM với cửa sổ mã), cách C (LLM với ngữ cảnh luồng dữ liệu).

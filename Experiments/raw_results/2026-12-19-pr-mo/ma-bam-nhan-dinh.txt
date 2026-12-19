@@ -1,0 +1,11 @@
+9f84cb63eaf487cdaccd046d9f7987b53b5756f8b2f7e470cf4cbd495211e51d  pr-40/lan-1/nhan-dinh.json
+4d4225d69933f53da26f9c9cbbc764283a469da354f7be824fcd107f3e329677  pr-40/lan-2/nhan-dinh.json
+2a8ca2824b4b210d8d2ea0efc3572cc4c693794cf10582ff5772c9a5d301e9d3  pr-40/lan-2/dau-ra-goc.jsonl
+093ffa7438a5820eb1d176db2e398dc00b4d20d814b854cb9e4c437f2cb2c235  pr-40/lan-3/nhan-dinh.json
+a0832e6d8da313c989f63fb739e8a020785269bcc37c86392316f29ec3bb9594  pr-40/lan-3/dau-ra-goc.jsonl
+468d7adf1ab808f3089a4010eba153918dc0a11b59e232417d1da0b398a7b9e3  luong-du-lieu-33/lan-1/nhan-dinh.json
+e08d9b7a5959bd8a1e0a2f927c196e710452c3c5eab56d19ca0f40ba5205dd62  luong-du-lieu-33/lan-1/dau-ra-goc.jsonl
+a9a1c4d595b88001af24a9873d6ec7d2eade09c5e5ab7c7842c8a7085ab92a72  luong-du-lieu-33/lan-2/nhan-dinh.json
+501daa06508fc4e2123ab13d8abe4a69e95202587c8d3efe7a3e9eb4dd467451  luong-du-lieu-33/lan-2/dau-ra-goc.jsonl
+f6eb6daab85922742f92bdf6dd67d3e6f708816e108cebfc3738cf99278f1661  luong-du-lieu-33/lan-3/nhan-dinh.json
+a85222435f6fcd15f4636fe3e202de9080998aa035a9ab5910f1d045e31e49c5  luong-du-lieu-33/lan-3/dau-ra-goc.jsonl

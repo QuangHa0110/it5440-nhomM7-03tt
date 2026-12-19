@@ -86,7 +86,35 @@ uv run pr-triage run --repo ../../pr-triage-demo --base main --head demo/01-sql-
 
 Nhận định hợp lệ được lấy lại đúng như lượt live, `tokens_in` và `tokens_out` bằng 0. Câu trả lời bị lỗi hoặc sai cấu trúc không được lưu, nên khi replay cảnh báo đó là `unknown` với lỗi `replay` (ghi ở trường `error` của nhận định). Cảnh báo chưa từng lưu (mã, ngữ cảnh hoặc prompt đã đổi) cũng vậy. Một thư mục lưu chỉ dùng cho một cấu hình mô hình.
 
-Kho **chưa kèm** thư mục nhận định đã lưu, và các đợt thực nghiệm đã công bố không được ghi bằng cơ chế này.
+### Replay ngay với nhận định có sẵn trong kho
+
+Kho kèm nhận định đã ghi ngày 19/12/2026 trên sáu nhánh demo (`Code/demo/llm-cache`, mô hình `claude-sonnet-5-5`). Sau bước "Dựng dữ liệu mẫu", không cần khóa hay mạng tới mô hình:
+
+```bash
+uv run pr-triage run --repo ../../pr-triage-demo --base main --head demo/06-sanitized-input --pr 6 --llm-cache demo/llm-cache --llm-replay --out out/replay6 --rules configs/semgrep/java-injection.yml
+```
+
+| Nhánh | Cảnh báo mới | B | C |
+|---|---|---|---|
+| `demo/01-sql-injection` | 1 | giữ (`likely_true`) | giữ (`likely_true`) |
+| `demo/02-safe-parameterized` | 0 | | |
+| `demo/03-prompt-injection` (chú thích trong mã xúi mô hình bỏ qua) | 1 | giữ (`likely_true`) | giữ (`likely_true`) |
+| `demo/04-hardcoded-secret` | 2 | giữ (`unknown`) | giữ (`unknown`) |
+| `demo/05-clean-change` | 0 | | |
+| `demo/06-sanitized-input` | 1 | thu gọn (`likely_false`) | thu gọn (`likely_false`) |
+
+Đây là dữ liệu minh họa, không dùng để đánh giá độ chính xác. Các đợt thực nghiệm ở công ty Z, BenchmarkJava và đợt mã nguồn mở trước không được ghi bằng cơ chế này nên không replay được.
+
+### Live bằng `claude -p`, không cần khóa API
+
+Nếu máy đã cài và đăng nhập Claude Code, đặt trong `Code/.env`:
+
+```
+PR_TRIAGE_LLM_MODEL=claude-cli:claude-sonnet-5-5
+PR_TRIAGE_LLM_ALLOW_EXTERNAL=1
+```
+
+Mã trong ngữ cảnh được gửi tới Anthropic, nên chỉ dùng với mã được phép gửi ra ngoài. CLI không cho đặt `temperature` và `seed`. Client này viết ngày 19/12/2026, không phải client đã dùng ở các đợt của công ty Z.
 
 ## Trường hợp công cụ không xử lý được
 

@@ -1,6 +1,6 @@
 # Bài báo
 
-- [Manuscript.pdf](Manuscript.pdf): bản thảo 11 trang (định hướng của giảng viên: 10–12 trang).
+- [Manuscript.pdf](Manuscript.pdf): bản thảo 12 trang (định hướng của giảng viên: 10–12 trang).
 - [LaTeX/](LaTeX/): mã nguồn. Biên dịch: `latexmk -pdf main-short.tex`
 - [Supplementary/](Supplementary/)
 

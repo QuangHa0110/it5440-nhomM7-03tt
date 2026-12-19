@@ -60,11 +60,17 @@ Trên 361 cảnh báo (ước lượng gộp hai đợt quét, nhãn do hai ngư
 | Cảnh báo sai được thu gọn (KTC 95%) | 42,1% (21,1–64,9) | 33,2% (14,2–54,6) |
 | Cảnh báo thật bị thu gọn nhầm | 1,0% (0–3,4) | 0,5% (0–1,9) |
 
-Đợt thử khảo sát ban đầu hai tuần trên pull request: 22 PR, 17 cảnh báo mới, 14 cảnh báo biến mất khi quét lại trước khi merge. Dữ liệu gốc của đợt này không còn nên 17 cảnh báo chưa có nhãn người, và chưa có mốc so sánh trước khi dùng bot; độ chính xác của bộ lọc dựa vào 200 cảnh báo có nhãn người ở trên.
+Đợt thử khảo sát ban đầu hai tuần trên pull request: 22 PR, 17 cảnh báo mới, 14 cảnh báo biến mất khi quét lại trước khi merge. Dữ liệu gốc của đợt này không còn nên 17 cảnh báo chưa có nhãn người, và công ty chưa có mốc so sánh trước khi dùng bot; độ chính xác của bộ lọc dựa vào 200 cảnh báo có nhãn người ở trên.
 
 Phỏng vấn 5 lập trình viên đã dùng bot ngày 15/12/2026: 4/5 muốn tiếp tục dùng bot và 3/5 không thấy bot làm chậm công việc; mẫu nhỏ, chỉ thăm dò ([chi tiết](Industrial_Evaluation/Survey/README.md)).
 
 Trên OWASP BenchmarkJava, C phân loại đúng 152/163 và B 122/163; trên mã nguồn mở hai cách cùng thu gọn 73/99 cảnh báo sai (nhãn do AI gán). Hai số này lấy từ bản tổng hợp, **không tính lại được** vì đầu ra gốc không còn. Xem [bảng đối chiếu](Experiments/README.md).
+
+Đợt bổ sung ngày 19/12/2026 trên PR của bảy dự án mã nguồn mở, cùng mô hình Claude Sonnet 5.5 ([dữ liệu](Experiments/raw_results/2026-12-19-pr-mo/README.md), tính lại được):
+
+- Qua ba lượt chạy, nhận định giữ nguyên ở 88–95% cảnh báo. Chi phí 0,007–0,023 USD mỗi cảnh báo.
+- Trên 33 cảnh báo có luồng dữ liệu, C có kết luận ở 17 ca, B ở 8 ca. Chưa có nhãn người nên **chưa biết kết luận nào đúng**; hai người đang gán 35 ca.
+- Không có bot, 28/94 cảnh báo (30%, KTC 95%: 15–49%) tự biến mất trước khi merge. Đây là mốc tham khảo từ dự án khác, không đủ để kết luận tác động của bot ở công ty Z.
 
 ## Hướng phát triển
 

@@ -13,14 +13,19 @@
 git clone https://github.com/QuangHa0110/it5440-nhomM7-03tt.git
 cd it5440-nhomM7-03tt/Code
 uv sync
-uv run python scripts/fetch_semgrep_rules.py --frozen   # tải bộ luật đã khóa mã băm
 ```
+
+Đến đây đã đủ để chạy mọi lệnh trong [USAGE.md](USAGE.md) có `--rules configs/semgrep/java-injection.yml`. Đã làm lại các bước này trên bản clone mới ngày 19/12/2026 (Windows 11).
 
 Phiên bản thư viện được khóa trong `Code/uv.lock`.
 
-**Lưu ý về bộ luật `p/default`.** Semgrep Registry đã cập nhật bộ này sau ngày khóa (23/11/2026): bản tải ngày 14/12 có mã băm khác, nên lệnh `--frozen` ở trên có thể báo lệch và dừng. Bộ luật cũ không được phân phối kèm kho. Các kịch bản trong [USAGE.md](USAGE.md) không phụ thuộc vào bước này.
+**Bộ luật `p/default` (tùy chọn).** Chỉ cần khi chạy không có `--rules`:
 
-Nếu `--frozen` báo lệch và bạn cần chạy với `p/default`, tải bản hiện hành:
+```bash
+uv run python scripts/fetch_semgrep_rules.py --frozen   # tải bộ luật đã khóa mã băm
+```
+
+Semgrep Registry đã cập nhật bộ này sau ngày khóa (23/11/2026): các bản tải từ ngày 14/12 đến 19/12 có mã băm khác, nên lệnh `--frozen` **hiện báo lệch và dừng**. Đây là hành vi đúng. Bộ luật cũ không được phân phối kèm kho. Nếu bạn cần chạy với `p/default`, tải bản hiện hành:
 
 ```bash
 uv run python scripts/fetch_semgrep_rules.py
@@ -50,7 +55,7 @@ uv run pr-triage --version
 uv run pytest tests/llm/test_replay.py
 ```
 
-Bộ kiểm thử gồm 452 ca, trong đó 1 ca gọi mô hình thật bị bỏ qua khi không có khóa API; chạy khoảng 12–20 phút tùy máy (lần chạy thứ hai ngày 18/12 trên máy đang tải mất khoảng 20 phút). **Chạy qua `uv run`**: nếu gọi `pytest` trực tiếp mà `semgrep` không nằm trên `PATH`, 7 ca cần Semgrep bị bỏ qua mà không báo lỗi (khoảng 376 đạt, 7 bỏ qua). Lần chạy đủ ngày 18/12/2026: 451 đạt, 1 bỏ qua, không ca nào thất bại.
+Bộ kiểm thử gồm 463 ca, trong đó 1 ca gọi mô hình thật bị bỏ qua khi không có khóa API; chạy khoảng 11–20 phút tùy máy. **Chạy qua `uv run`**: nếu gọi `pytest` trực tiếp mà `semgrep` không nằm trên `PATH`, 7 ca cần Semgrep bị bỏ qua mà không báo lỗi. Lần chạy đủ ngày 19/12/2026: 462 đạt, 1 bỏ qua, không ca nào thất bại.
 
 ## Docker và tích hợp
 
@@ -61,5 +66,5 @@ Trước đó phải tải bộ luật (xem [Các bước](#các-bước)) vì i
 | Hiện tượng | Cách xử lý |
 |---|---|
 | Không tìm thấy bộ luật, hoặc `--frozen` báo lệch | Xem lưu ý về bộ luật `p/default` ở trên, hoặc truyền `--rules` |
-| Lỗi mã hóa ký tự trên Windows | Đặt `PYTHONUTF8=1`. Cảnh báo `UnicodeDecodeError` trong luồng đọc khi chạy test không làm test thất bại |
+| Chữ tiếng Việt hiển thị sai khi nối ống trên Windows | Đầu ra luôn là UTF-8; đặt `[Console]::OutputEncoding = [Text.Encoding]::UTF8` trong PowerShell hoặc `PYTHONUTF8=1`. Cảnh báo `UnicodeDecodeError` trong luồng đọc khi chạy test không làm test thất bại |
 | Không có `make` trên Windows | Chạy trực tiếp các lệnh `uv run` ở trên |
