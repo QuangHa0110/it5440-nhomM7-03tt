@@ -2,7 +2,7 @@
 
 - **Status:** accepted (2026-11-20)
 - **Người quyết định:** trinq (chọn giữ cả hai đường ngày 2026-11-20; Z dùng cả GitHub lẫn Jenkins)
-- **Liên quan:** [ADR 0004](0004-cong-va-bo-chuyen-doi.md), [ADR 0007](0007-ba-job-tach-quyen.md), [ADR 0012](0012-github-app-may-chu-va-hang-doi.md), [P13](../plans/done/2026-11-17-p13-jenkins-job-trung-tam-nhieu-repo.md), [P14](../plans/done/2026-11-20-p14-hai-duong-kich-hoat-huong-doi-tuong.md)
+- **Liên quan:** [ADR 0004](0004-cong-va-bo-chuyen-doi.md), [ADR 0007](0007-ba-job-tach-quyen.md), [ADR 0012](0012-github-app-may-chu-va-hang-doi.md), P13, P14
 
 > Số 0018 bỏ qua 0015 đến 0017: ba ADR đó của đợt đánh giá nguồn mở đang nằm ngoài repo (xem hồ sơ kiểm thử 2026-11-18), để khi đưa vào không trùng số.
 

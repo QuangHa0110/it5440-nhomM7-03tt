@@ -1,6 +1,6 @@
 % Short paper (arXiv-style), English, two columns. Builds with pdfLaTeX (what arXiv uses):
 %   cd short && latexmk -pdf main-short.tex
-% Source of facts: docs/project/proposal-llm-loc-canh-bao-pr.md. Shares ../references.bib.
+% Source of facts: ../../Reference/Literature_Review/proposal-llm-loc-canh-bao-pr.md. Shares ../references.bib.
 % Rules: no company name, no internal project names, no raw scan output (public repo).
 % Only aggregate, anonymized numbers approved by the company (reports/results/).
 \documentclass[conference]{IEEEtran}
@@ -34,7 +34,7 @@ thanghq@soict.hust.edu.vn}}
 
 \begin{abstract}
 % 150--200 words: problem, approach, setting, main result, implication.
-We report a working continuous-integration bot that filters static-analysis warnings during pull request (PR) review, evaluated in a two-week deployment at company~Z and in paired comparisons. We compare unfiltered scanner output (A), filtering with a local code window (B) and filtering with data-flow context (C). Across 22 PRs in three Java repositories, 11 PRs introduced 17 warnings; both filters kept all of them visible, and 14 disappeared in a rescan before merge (82\%; 95\% CI 59--94\%). On OWASP BenchmarkJava, C classified 152/163 warnings correctly versus 122/163 for B. On 200 human-labeled warnings from two company repository scans (Cohen's $\kappa$ 0.90 and 0.88), weighted to 361, B removed an estimated 42\% of false warnings and C 33\% (wide intervals including 50\%), each losing about 1\% of genuine ones. On open-source code with AI-assigned labels, the two performed alike. In five developer interviews, four wanted to keep using the bot and three disagreed that it slowed their work. The benchmark advantage of data-flow context thus did not carry over to the company code. Labels for PR warnings and a historical baseline remain unavailable.
+We report a working continuous-integration bot that filters static-analysis warnings during pull request (PR) review, evaluated in a two-week deployment at company~Z and in paired comparisons. We compare unfiltered scanner output (A), filtering with a local code window (B) and filtering with data-flow context (C). Across 22 PRs in three Java repositories, 11 PRs introduced 17 warnings; both filters kept all of them visible, and 14 disappeared in a rescan before merge (82\%; 95\% CI 59--94\%). On OWASP BenchmarkJava, C classified 152/163 warnings correctly versus 122/163 for B. On 200 human-labeled warnings from two company repository scans (Cohen's $\kappa$ 0.90 and 0.88), weighted to 361, B removed an estimated 42\% of false warnings and C 33\% (wide intervals including 50\%), each losing about 1\% of genuine ones. On open-source code with AI-assigned labels, the two performed alike. In five developer interviews, four wanted to keep using the bot and three disagreed that it slowed their work. Overall, the benchmark advantage of data-flow context did not carry over to the company code. Labels for PR warnings and a historical baseline remain unavailable.
 \end{abstract}
 
 \begin{IEEEkeywords}

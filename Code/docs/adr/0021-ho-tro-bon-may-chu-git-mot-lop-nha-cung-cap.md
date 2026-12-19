@@ -2,7 +2,7 @@
 
 - **Status:** accepted (2026-11-22)
 - **Người quyết định:** trinq (yêu cầu sản phẩm phải dùng được trên cả GitHub lẫn git nội bộ của Z, chưa biết loại nào, nên hỗ trợ cả ba loại phổ biến)
-- **Liên quan:** thay phần tiền đề của [ADR 0018](0018-hai-duong-kich-hoat-mot-loi-moi-repo-mot-duong.md) ("Z dùng cả GitHub lẫn Jenkins": thực tế là GitHub và git nội bộ, còn Jenkins là nơi chạy), [ADR 0004](0004-cong-va-bo-chuyen-doi.md), [ADR 0012](0012-github-app-may-chu-va-hang-doi.md), [P16](../plans/done/2026-11-22-p16-nha-cung-cap-scm.md)
+- **Liên quan:** thay phần tiền đề của [ADR 0018](0018-hai-duong-kich-hoat-mot-loi-moi-repo-mot-duong.md) ("Z dùng cả GitHub lẫn Jenkins": thực tế là GitHub và git nội bộ, còn Jenkins là nơi chạy), [ADR 0004](0004-cong-va-bo-chuyen-doi.md), [ADR 0012](0012-github-app-may-chu-va-hang-doi.md), P16
 
 ## Bối cảnh
 

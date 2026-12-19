@@ -1,6 +1,6 @@
 # Truy xuất bảng, hình trong bài báo
 
-Cập nhật 18/12/2026. Bảng dưới đây nối từng bảng/hình của [Manuscript.pdf](../Paper/Manuscript.pdf) với dữ liệu nguồn, tệp hoặc lệnh kiểm chứng. Trạng thái dùng theo [README.md](README.md): **Kiểm chứng được** là chạy lại được từ kho này; **Chỉ nhóm kiểm được** là cần dữ liệu công ty không công khai; **Chưa tái lập được** là đầu ra gốc không còn; **Thăm dò** là đếm tay hoặc nhãn do AI gán; **Trình bày** là nội dung thiết kế/tổng quan, không phải kết quả thực nghiệm.
+Cập nhật 19/12/2026. Bảng dưới đây nối từng bảng/hình của [Manuscript.pdf](../Paper/Manuscript.pdf) với dữ liệu nguồn, tệp hoặc lệnh kiểm chứng. Trạng thái dùng theo [README.md](README.md): **Kiểm chứng được** là chạy lại được từ kho này; **Chỉ nhóm kiểm được** là cần dữ liệu công ty không công khai; **Chưa tái lập được** là đầu ra gốc không còn; **Thăm dò** là đếm tay hoặc nhãn do AI gán; **Trình bày** là nội dung thiết kế/tổng quan, không phải kết quả thực nghiệm.
 
 | Bảng/hình | Nội dung | Dữ liệu nguồn | Tệp hoặc lệnh kiểm chứng | Trạng thái |
 |---|---|---|---|---|
@@ -12,11 +12,12 @@ Cập nhật 18/12/2026. Bảng dưới đây nối từng bảng/hình của [M
 | Bảng V | Phạm vi bộ trích ngữ cảnh C | [context/dataflow.py](../Code/src/pr_triage/context/dataflow.py), [configs/context/java.yml](../Code/configs/context/java.yml) | [tests/context/test_dataflow.py](../Code/tests/context/test_dataflow.py) | Trình bày |
 | Hình 2 | Bình luận thực tế của bot | [bot-comment-crop.png](../Paper/LaTeX/figures/bot-comment-crop.png) | [Biên bản chạy Gitea 23/11](../Code/docs/test-records/2026-11-23/results/e2e-scm-and-jenkins.md) | Trình bày (ảnh chụp từ một lượt chạy thử, kèm biên bản; không chạy lại được từ kho này) |
 | Bảng VI | Phạm vi đo theo RQ | Thiết kế nghiên cứu, Chương 4 báo cáo | — | Trình bày |
-| Bảng VII | Cảnh báo mới theo luật tại công ty Z | Đếm tay từ đợt thử Jenkins (22 PR, 17 cảnh báo); số tổng hợp ở [Industrial_Evaluation/Pilot/README.md](../Industrial_Evaluation/Pilot/README.md) | Không có log công khai | Chỉ nhóm kiểm được |
+| Bảng VII | Cảnh báo mới theo luật tại công ty Z | Đếm tay từ đợt thử Jenkins (22 PR, 17 cảnh báo); số tổng hợp ở [Industrial_Evaluation/Pilot/README.md](../Industrial_Evaluation/Pilot/README.md) | Bản ghi gốc không còn | Thăm dò, không tái lập được |
 | Bảng VIII | Bảng chéo nhãn B/C trên 99 cảnh báo | [canh-bao-an-danh.tsv](raw_results/2026-12-13/canh-bao-an-danh.tsv) | `python Experiments/evaluation_scripts/bang_dot_13_12.py` | Kiểm chứng được |
 | Bảng IX | Khác nhãn theo ngữ cảnh C nhận được | [canh-bao-an-danh.tsv](raw_results/2026-12-13/canh-bao-an-danh.tsv) | cùng lệnh trên | Kiểm chứng được |
 | Bảng X | Nhận định theo nhóm luật | [canh-bao-an-danh.tsv](raw_results/2026-12-13/canh-bao-an-danh.tsv) | cùng lệnh trên | Kiểm chứng được |
 | Bảng XI | Đối chiếu B/C với nhãn người (99 + 101 ca, gộp 361) | Phiếu nhãn 200 ca của công ty Z (không công khai; mô tả ở Chương 4–6 của [báo cáo](../Report/Bao_cao_tieu_luan.pdf)) | [evaluation/model_vs_human.py](../Code/src/pr_triage/evaluation/model_vs_human.py) với `--dir` trỏ tới thư mục nhãn nội bộ | Chỉ nhóm kiểm được |
+| Hình 3 | Tỉ lệ cảnh báo bị thu gọn so với nhãn người (gộp) | Số ở Bảng XI, chép tay vào [main-short.tex](../Paper/LaTeX/main-short.tex) | Như Bảng XI | Chỉ nhóm kiểm được |
 | Bảng XII | Phân loại trên OWASP BenchmarkJava | Đầu ra gốc đã mất; cấu hình còn [manifest.json](../Code/configs/eval/manifest.json), [eval-freeze-1-context-java.yml](protocols/eval-freeze-1-context-java.yml) | Không có bộ cảnh báo/đầu ra gốc | Chưa tái lập được |
 | Bảng XIII | Đánh giá trên mã nguồn mở (nhãn AI) | Đầu ra gốc và nhãn AI không còn; cấu hình như trên | Không có dữ liệu gốc | Chưa tái lập được, thăm dò |
 | Bảng XIV | Hành vi và vận hành trong đợt thử tại Z | Đếm tay từ PR, phản hồi và thời gian Jenkins; log công ty không công khai | Không có dữ liệu công khai | Thăm dò |

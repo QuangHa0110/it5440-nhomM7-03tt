@@ -11,7 +11,6 @@ Mã nguồn công cụ `pr_triage` phiên bản 1.0.0: quét pull request bằng
 | Tài liệu | Nội dung |
 |---|---|
 | [Mục lục tài liệu](docs/README.md) | Thiết kế, quy trình phát triển và hồ sơ kiểm thử |
-| [Tài liệu đề tài](docs/project/README.md) | Proposal hiện hành, yêu cầu môn học, khảo sát và bản nháp |
 | [GitHub App](docs/github-app.md), [Jenkins](deploy/jenkins/README.md), [demo](docs/demo.md) | Cài đặt, vận hành và chạy thử |
 
 ## Chạy thử

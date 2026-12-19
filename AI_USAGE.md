@@ -19,8 +19,8 @@
 
 ## Cách kiểm tra chung
 
-1. Mọi số trong bài báo và báo cáo có thể truy về dữ liệu hoặc chương trình theo [TRACEABILITY.md](Experiments/TRACEABILITY.md). Bảng dựng được từ dữ liệu trong kho chạy lại bằng `python Experiments/evaluation_scripts/bang_dot_13_12.py` và phải khớp [tệp kết quả](Experiments/tables/dot-13-12.txt).
-2. Các trích dẫn về công trình khác được đối chiếu với PDF gốc đặt trong [Reference/](Reference/).
+1. Nguồn của từng bảng, hình trong bài báo, kể cả phần không còn hoặc không công khai, được ghi theo [TRACEABILITY.md](Experiments/TRACEABILITY.md). Bảng dựng được từ dữ liệu trong kho chạy lại bằng `python Experiments/evaluation_scripts/bang_dot_13_12.py` và phải khớp [tệp kết quả](Experiments/tables/dot-13-12.txt).
+2. Các trích dẫn về công trình khác được đối chiếu với PDF gốc khi có bản đặt trong [Reference/](Reference/); một số tài liệu trích dẫn không có PDF trong kho.
 3. Kết quả phỏng vấn lập trình viên được đối chiếu với phiếu gốc (nhóm giữ nội bộ).
 4. Trước khi nộp, thành viên phụ trách từng phần đọc lại, tính lại các số liệu thuộc phần mình và xác nhận bằng bảng dưới.
 

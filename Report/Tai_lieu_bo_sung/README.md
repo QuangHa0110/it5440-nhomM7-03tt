@@ -1,1 +1,1 @@
-- [Mẫu thông báo hoàn thành](MAU_THONG_BAO_HOAN_THANH.md): bản nháp theo mục 9 của thông báo của thầy.
+Phụ lục của báo cáo nằm trong chính [báo cáo](../Bao_cao_tieu_luan.pdf); hiện không có tài liệu bổ sung tách rời.
