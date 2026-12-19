@@ -17,16 +17,18 @@ Chạy ở chế độ chỉ bình luận trong quy trình PR thật (Jenkins), 
 
 22 PR, 11 PR có cảnh báo, 17 cảnh báo mới; 14 biến mất khi quét lại trước merge; 2 bị tác giả PR cho là báo nhầm; 1 bị bỏ qua. Lượt chạy Jenkins khoảng 5–10 phút, lâu nhất 14 phút. Chi phí tiền mỗi PR chưa tách được.
 
+Phỏng vấn trực tiếp 5 lập trình viên đã thấy bình luận của bot ngày 15/12/2026: 4/5 muốn tiếp tục dùng bot, 3/5 không thấy bot làm chậm công việc; mẫu nhỏ, chỉ thăm dò ([Survey/](Survey/README.md)).
+
 ## Chưa có
 
-- Khảo sát, biên bản phỏng vấn (bảng hỏi ở Phụ lục C của báo cáo).
+- Khảo sát trên mẫu lớn hơn (đã có 5 cuộc phỏng vấn thăm dò; bảng ghi từng người không đưa lên kho công khai).
 - Văn bản xác nhận trong kho. Giấy xác nhận ngày 26/11/2026 (được thuật lại ở Mục 5.5) ký trước khi tuần thử thứ hai kết thúc. Tài liệu mật gửi riêng cho giảng viên.
 
 ## Thư mục
 
 | Thư mục | Nội dung |
 |---|---|
-| [Survey/](Survey/) | Khảo sát, phỏng vấn (chưa có kết quả) |
+| [Survey/](Survey/) | Phỏng vấn 5 lập trình viên (15/12/2026) |
 | [AS-IS/](AS-IS/), [TO-BE/](TO-BE/) | Sơ đồ quy trình |
 | [Pilot/](Pilot/) | Thời gian, môi trường, quy mô, kết quả |
 | [Evaluation/](Evaluation/) | Cách đo hiệu quả, chi phí, hạn chế |

@@ -1,10 +1,13 @@
 # Tái lập thực nghiệm
 
+Bảng truy xuất từng bảng/hình của bài báo: [Experiments/TRACEABILITY.md](Experiments/TRACEABILITY.md). Cấu hình các đợt chạy: [Experiments/protocols/RUNS.md](Experiments/protocols/RUNS.md).
+
 ## 1. Kiểm tra môi trường (không cần mô hình)
 
 Chạy ba kịch bản trong [USAGE.md](USAGE.md) và `uv run pytest` trong `Code/`. Ba kịch bản dùng luật trong kho nên không cần tải gì thêm ngoài thư viện.
 
 Để chạy lại phần gọi mô hình mà không cần khóa, dùng [replay mode](USAGE.md#live-mode-và-replay-mode) trên thư mục đã ghi ở một lượt live. Các đợt thực nghiệm đã công bố **không có** thư mục này, nên không chạy lại được bằng replay.
+Phần cơ chế replay được kiểm chứng bằng `cd Code && uv run pytest tests/llm/test_replay.py` (dùng mô hình kịch bản, không gọi mạng).
 
 ## 2. Tính lại chỉ số từ dữ liệu đã lưu
 
