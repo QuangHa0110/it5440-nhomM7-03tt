@@ -1,12 +1,12 @@
 # Giải trình góp ý
 
-Nguồn: bản "Đánh giá lần 2" của giảng viên ngày 15/12/2026 (gồm cả các góp ý lần 1 còn lại). Cập nhật ngày 17/12/2026; các thay đổi chưa được commit nên cột minh chứng ghi tệp hoặc mục.
+Nguồn: bản "Đánh giá lần 2" của giảng viên ngày 15/12/2026 (gồm cả các góp ý lần 1 còn lại). Cập nhật ngày 18/12/2026; các thay đổi của đợt này chưa được commit nên cột minh chứng ghi tệp hoặc mục.
 
 | Nhận xét | Nội dung đã xử lý | Minh chứng hoặc commit | Trạng thái |
 |---|---|---|---|
 | Chưa có nhãn người cho cảnh báo của công ty, kể cả 17 cảnh báo đợt thử | Hai người gán 200 cảnh báo của hai đợt quét kho, kappa 0,90 và 0,88. 17 cảnh báo đợt thử chưa gán | Chương 6 báo cáo; `Code/src/pr_triage/evaluation/model_vs_human.py` | Một phần |
 | Bỏ chạy lại PR cũ nên H3 mất mốc, 82% không có gì để so | Nêu là giới hạn | Bảng giai đoạn triển khai, chương 5 | Chưa xử lý |
-| Chưa phỏng vấn, khảo sát; thiếu cách lập trình viên đang xử lý | Có bảng hỏi, chưa có câu trả lời | Phụ lục C; `Industrial_Evaluation/Survey/` | Chưa xử lý |
+| Chưa phỏng vấn, khảo sát; thiếu cách lập trình viên đang xử lý | Phỏng vấn trực tiếp 5 lập trình viên ngày 15/12/2026; chưa khảo sát mẫu lớn hơn; chưa có số liệu về cách công ty rà soát ngoài lời kể của 5 người | Mục 6.3.1, Bảng 6.10; `Industrial_Evaluation/Survey/` | Một phần |
 | Client `claude -p` không có trong kho | Báo cáo ghi đã dùng `claude -p`; bài báo ghi mã này không phát hành | Mục 4 báo cáo; phần Availability của bài báo | Chưa xử lý |
 | Chưa có tag `eval-freeze-2` cho cấu hình ở công ty | — | — | Chưa xử lý |
 | TD-5 còn mở: một container giữ token ghi, khóa LLM và chạy mã PR | — | — | Chưa xử lý |
@@ -16,11 +16,11 @@ Nguồn: bản "Đánh giá lần 2" của giảng viên ngày 15/12/2026 (gồm
 | Chưa nói gói Claude có cam kết không dùng dữ liệu để huấn luyện (ADR 0020 D3) | — | — | Chưa xử lý |
 | Ngưỡng 50%, 10%, 15 phút chưa có căn cứ từ công ty | Ghi là đề cương đề xuất | Chương 4 | Chưa xử lý |
 | Chưa tính cỡ mẫu cần cho TP-loss ≤ 10% | Với nhãn mới, loại nhầm 1/107, khoảng Wilson 0,2–5,1% (chưa tính cụm kho). Giao thức dự kiến chưa sửa | Chương 6, đoạn Mức loại nhầm | Một phần |
-| Khai báo AI và phân công chỉ một câu chung | Thêm khai báo, bảng phân công theo họ tên. Còn một dòng công cụ chưa ghi tên | `AI_USAGE.md`, `CONTRIBUTIONS.md`, phụ lục phân công | Một phần |
+| Khai báo AI và phân công chỉ một câu chung | Thêm khai báo công cụ và cách kiểm tra, bảng phân công theo họ tên kèm tệp cụ thể. Còn thiếu: từng thành viên chưa xác nhận trong `AI_USAGE.md`, chưa có commit theo từng người | `AI_USAGE.md`, `CONTRIBUTIONS.md`, phụ lục phân công | Một phần |
 | Cách tìm tài liệu chưa có hệ thống (chuỗi truy vấn, cơ sở dữ liệu, số bài qua từng bước) | Ghi ngày, hướng tìm, từ khóa và tự nhận không phải tổng quan có hệ thống | Mục 2.2.4 | Một phần |
 | Danh mục tham khảo ít; [1], [2], [18] chưa có bản đọc | Bổ sung tài liệu lý thuyết và tài liệu sản phẩm; chưa bổ sung bản đọc còn thiếu | `Reference/references.bib` | Một phần |
 | Công cụ thương mại mới có hai sản phẩm; chưa trả lời vì sao công ty không mua sẵn | Thêm Copilot Autofix, Snyk Agent Fix và lý do tự xây; chưa chạy thử hay so chi phí | Mục 2.2.3 | Một phần |
-| Hiện trạng ở RQ1 còn ngắn, không có số liệu về cách công ty rà soát | Thêm đoạn hạn chế cần giải quyết và nhu cầu ứng dụng; chưa có số liệu khảo sát | Mục 5.1 | Một phần |
+| Hiện trạng ở RQ1 còn ngắn, không có số liệu về cách công ty rà soát | Thêm mô tả cách rà soát hiện nay từ 5 cuộc phỏng vấn (thời gian, danh sách kiểm); chưa có số liệu của công ty | Mục 5.1 | Một phần |
 | Không nêu cách chọn 3 kho đợt thử và 10 kho đợt quét | — | — | Chưa xử lý |
 | AS-IS/TO-BE chưa theo vai trò | Thêm bảng theo bốn vai trò; vai trò trưởng nhóm trước đợt thử chưa khảo sát | Chương 5; `Industrial_Evaluation/AS-IS/`, `TO-BE/` | Một phần |
 | Báo sai hiệu dụng gộp “bị nói báo nhầm” với “bị bỏ qua” | Ghi riêng hai thành phần kèm khoảng tin cậy (12% và 6%), nêu rõ chỉ số gộp | Bảng RQ3 chương 6 | Đã xử lý |

@@ -1,1 +1,1 @@
-Chưa có tài liệu bổ sung.
+- [Mẫu thông báo hoàn thành](MAU_THONG_BAO_HOAN_THANH.md): bản nháp theo mục 9 của thông báo của thầy.

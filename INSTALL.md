@@ -5,7 +5,7 @@
 - Git, Python 3.12 trở lên, [uv](https://docs.astral.sh/uv/).
 - Semgrep 1.185.0 trở lên (nằm trong nhóm phụ thuộc phát triển, `uv sync` cài sẵn).
 - Docker (tùy chọn). Không cần GPU khi gọi mô hình qua API.
-- Đã kiểm tra trên Windows 11 với Python 3.14. CPU, RAM và dung lượng tối thiểu chưa được đo.
+- Đã kiểm tra trên Windows 11 với Python 3.14. Mức tối thiểu chưa xác định. Số đo trên một máy (Intel Core i5-8265U, 4 nhân, RAM 31,8 GB, 19/12/2026): một lượt quét demo mất khoảng 18 giây, bộ nhớ đỉnh khoảng 0,5 GB; môi trường `.venv` sau `uv sync` chiếm khoảng 670 MB. Chưa thử trên Linux, macOS hoặc máy ít RAM hơn.
 
 ## Các bước
 
@@ -35,7 +35,7 @@ uv run pr-triage --version
 uv run pytest
 ```
 
-Bộ kiểm thử gồm 452 ca, trong đó 1 ca gọi mô hình thật bị bỏ qua khi không có khóa API; chạy khoảng 12–14 phút. Lần chạy đủ ngày 18/12/2026: 451 đạt, 1 bỏ qua, không ca nào thất bại.
+Bộ kiểm thử gồm 452 ca, trong đó 1 ca gọi mô hình thật bị bỏ qua khi không có khóa API; chạy khoảng 12–20 phút tùy máy (lần chạy thứ hai ngày 18/12 trên máy đang tải mất khoảng 20 phút). **Chạy qua `uv run`**: nếu gọi `pytest` trực tiếp mà `semgrep` không nằm trên `PATH`, 7 ca cần Semgrep bị bỏ qua mà không báo lỗi (khoảng 376 đạt, 7 bỏ qua). Lần chạy đủ ngày 18/12/2026: 451 đạt, 1 bỏ qua, không ca nào thất bại.
 
 ## Docker và tích hợp
 

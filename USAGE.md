@@ -34,6 +34,19 @@ uv run pr-triage run --repo ../../pr-triage-demo --base main --head demo/04-hard
 
 Cả ba cho đúng số cảnh báo trên ngày 17/12/2026. Công cụ hoạt động đúng khi `status` là `ok`, `errors` là 0 và số cảnh báo khớp bảng. Với bộ luật `p/default` (bỏ `--rules`, xem lưu ý trong [INSTALL.md](INSTALL.md)), số cảnh báo khác vì bộ này rộng hơn.
 
+## Chạy trên dữ liệu mới
+
+Công cụ chạy trên bất kỳ repo Git cục bộ nào có hai nhánh (đích và đầu PR), không cần máy chủ git:
+
+```bash
+uv run pr-triage run --repo <đường dẫn repo của bạn> --base <nhánh đích> --head <nhánh PR> --pr <số PR> --variants none --out out/moi
+```
+
+- `--variants none` chỉ quét, không cần mô hình. Thêm `--variants B` hoặc `C` (kèm cấu hình trong [INSTALL.md](INSTALL.md)) để có nhận định; C chỉ dựng ngữ cảnh luồng dữ liệu cho Java.
+- Không có `--rules`, công cụ dùng bộ `p/default` (xem lưu ý trong INSTALL). Muốn nhanh và chạy ngay, dùng `--rules configs/semgrep/java-injection.yml`.
+- Cảnh báo **mới** là cảnh báo có ở `--head` mà không có ở `--base` (so bằng dấu vân tay). Cảnh báo đã có sẵn ở nhánh đích không được báo.
+- Kết quả đọc như phần dưới: `status` là `ok`, `errors` là 0 thì lượt chạy hợp lệ. Mã nguồn của người dùng không bị sửa.
+
 ## Mẫu đầu ra và cách đọc
 
 Dòng tóm tắt của kịch bản 01 (`run_id` và thời gian thay đổi theo lượt):

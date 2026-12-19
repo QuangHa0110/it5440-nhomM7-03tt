@@ -8,16 +8,22 @@ Học phần IT5440 Nguyên lý và kỹ thuật phân tích chương trình, h�
 
 Đặng Văn Quang Hà (nhóm trưởng), Trần Đức Tuấn Kiên, Nguyễn Hoàng Giang Anh, Vũ Đình Minh, Lê Quỳnh Lan, Nguyễn Hoàng Sơn, Nguyễn Quang Tri. Phân công: [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
+**Bài báo (tiếng Anh):** *Filtering Security Warnings on Pull Requests with LLMs and Data-Flow Context: An Industrial Case Study*. **Công cụ:** `pr_triage` phiên bản 1.0.0 ([Code/](Code/)).
+
 ## Bài toán
 
 Công ty Z (đơn vị phối hợp, ẩn danh) chưa có công cụ quét bảo mật trên pull request. Bot `pr_triage` quét cảnh báo mới bằng Semgrep, dùng LLM nhận định từng cảnh báo và đăng một bình luận trên PR. Bot không chặn merge và không sửa mã.
+
+## Mục tiêu
+
+Đo, trên mã và quy trình thật của một công ty, bot lọc cảnh báo phân tích tĩnh bằng mô hình ngôn ngữ lớn trên pull request làm được gì: loại được bao nhiêu cảnh báo sai, loại nhầm bao nhiêu cảnh báo thật, thêm ngữ cảnh luồng dữ liệu có giúp không, và lập trình viên phản ứng ra sao. Công cụ chỉ hỗ trợ rà soát, không chặn hợp nhất và không sửa mã.
 
 ## Câu hỏi nghiên cứu
 
 | RQ | Nội dung |
 |---|---|
 | RQ1 | Công cụ quét báo bao nhiêu cảnh báo trên mã của công ty, bao nhiêu là sai, lập trình viên xử lý ra sao? |
-| RQ2 | LLM loại được bao nhiêu cảnh báo sai, loại nhầm bao nhiêu lỗi thật? Ngữ cảnh luồng dữ liệu (cách C) có giúp so với cửa sổ mã (cách B) không? |
+| RQ2 | LLM loại được bao nhiêu cảnh báo sai, loại nhầm bao nhiêu lỗi thật? Ngữ cảnh luồng dữ liệu (cách C) có giúp so với cửa sổ mã (cách B) không? Mô hình chạy tại chỗ so với trên đám mây: **chưa thực hiện**. |
 | RQ3 | Cảnh báo trên PR có được xử lý không, lập trình viên đánh giá ra sao, tốn thêm bao nhiêu thời gian và chi phí? |
 | RQ4 | (phụ) Thứ tự ba cách trên các cặp phiên bản theo CVE có tương ứng với mã công ty không? **Chưa thực hiện.** |
 
@@ -56,6 +62,8 @@ Trên 361 cảnh báo (ước lượng gộp hai đợt quét, nhãn do hai ngư
 
 Thử nghiệm hai tuần trên pull request: 22 PR, 17 cảnh báo mới, 14 cảnh báo biến mất khi quét lại trước khi merge. Chưa có mốc so sánh trước khi dùng bot.
 
+Phỏng vấn 5 lập trình viên đã dùng bot ngày 15/12/2026: 4/5 muốn tiếp tục dùng bot và 3/5 không thấy bot làm chậm công việc; mẫu nhỏ, chỉ thăm dò ([chi tiết](Industrial_Evaluation/Survey/README.md)).
+
 Trên OWASP BenchmarkJava, C phân loại đúng 152/163 và B 122/163; trên mã nguồn mở hai cách cùng thu gọn 73/99 cảnh báo sai (nhãn do AI gán). Hai số này lấy từ bản tổng hợp, **không tính lại được** vì đầu ra gốc không còn. Xem [bảng đối chiếu](Experiments/README.md).
 
 ## Hướng phát triển
@@ -73,7 +81,9 @@ Trên OWASP BenchmarkJava, C phân loại đúng 152/163 và B 122/163; trên m�
 | Thư viện bên thứ ba, mô hình và cấu hình | [ben-thu-ba-va-mo-hinh.md](Code/docs/ben-thu-ba-va-mo-hinh.md) |
 | Cài đặt / chạy thử / tái lập | [INSTALL.md](INSTALL.md), [USAGE.md](USAGE.md), [REPRODUCE.md](REPRODUCE.md) |
 | Thực nghiệm và dữ liệu | [Experiments/](Experiments/) |
+| Bảng truy xuất bằng chứng và cấu hình đợt chạy | [TRACEABILITY.md](Experiments/TRACEABILITY.md), [RUNS.md](Experiments/protocols/RUNS.md) |
 | Hồ sơ triển khai tại doanh nghiệp | [Industrial_Evaluation/](Industrial_Evaluation/) |
+| Khảo sát lập trình viên (5 người, 15/12/2026) | [Industrial_Evaluation/Survey/](Industrial_Evaluation/Survey/README.md) |
 | Tài liệu tham khảo | [Reference/](Reference/) |
 | Đề xuất nghiên cứu tiếp | [Research/](Research/) |
 | Slide | [Presentation/](Presentation/) |
@@ -81,7 +91,7 @@ Trên OWASP BenchmarkJava, C phân loại đúng 152/163 và B 122/163; trên m�
 
 ## Trạng thái và giới hạn
 
-Công cụ chạy được từ đầu đến cuối. Còn thiếu: khảo sát và phỏng vấn lập trình viên, mốc lịch sử cho RQ3, thí nghiệm CVE (RQ4), văn bản xác nhận cập nhật của công ty, slide bảo vệ.
+Công cụ chạy được từ đầu đến cuối. Còn thiếu: khảo sát trên mẫu lớn hơn, mốc lịch sử cho RQ3, thí nghiệm CVE (RQ4), văn bản xác nhận cập nhật của công ty, slide bảo vệ.
 
 ## Bảo mật dữ liệu
 

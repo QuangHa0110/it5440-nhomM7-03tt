@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Mức độ | Tích hợp vào quy trình PR đang vận hành, chế độ chỉ bình luận, có lập trình viên thật |
+| Mức độ | Thử nghiệm có lập trình viên thật trên PR thật của 3 kho, chế độ chỉ bình luận (mức 3 trong thông báo của thầy). Chưa phải triển khai chính thức vào quy trình vận hành của công ty (mức 4), không có mốc trước khi dùng bot |
 | Môi trường | Máy chủ git và Jenkins nội bộ của công ty Z; mô hình Claude Sonnet 5.5 |
 | Thời gian | Hai tuần; ngày bắt đầu và kết thúc chưa ghi lại trong kho |
 | Quy mô | 3 kho Java, 22 PR, 11 PR có cảnh báo, 17 cảnh báo mới |

@@ -30,3 +30,33 @@ Tóm tắt từng bài: [Literature_Review/tom-tat-bai-bao.md](Literature_Review
 | [14] | D. Distefano, M. Fähndrich, F. Logozzo, P. W. O'Hearn, "Scaling static analyses at Facebook," *Commun. ACM*, 62(8):62–70, 2019. | chưa tải (bản của nhà xuất bản) |
 | [15] | ACM SIGSOFT, "Empirical standards: Case study," <https://github.com/acmsigsoft/EmpiricalStandards>. | trang web |
 | [16] | Q.-C. Bui, R. Scandariato, N. E. Díaz Ferreyra, "Vul4J: A dataset of reproducible Java vulnerabilities geared towards the study of program repair techniques," MSR 2022. | chưa tải (bản của nhà xuất bản) |
+
+## Đối chiếu số thứ tự giữa các tài liệu
+
+Số `[n]` ở trên theo proposal. Báo cáo tiểu luận và bài báo đánh số theo thứ tự trích dẫn của riêng từng văn bản, nên số khác nhau. Bảng dưới nối cùng một tài liệu giữa ba nơi (— là không trích).
+
+| Tài liệu | Proposal | Báo cáo | Bài báo |
+|---|---|---|---|
+| Sadowski et al., Google, CACM 2018 | [13] | [1] | [1] |
+| Distefano et al., Facebook, CACM 2019 | [14] | [2] | [2] |
+| Xiong, Zhang, Sifting the Noise | [5] | [8] | [3] |
+| Du et al., giảm cảnh báo sai trong công nghiệp | [6] | [3] | [4] |
+| Charoenwet et al., ISSTA 2024 | [12] | [12] | [5] |
+| Li, Dutta, Naik, IRIS | [7] | [9] | [9] |
+| Iranmanesh et al., ZeroFalse | [8] | [10] | [10] |
+| Chen et al., ngữ cảnh chính xác và đầy đủ | [9] | [11] | [11] |
+| Charoenwet et al., AgenticSCR | [10] | [13] | [12] |
+| Tantithamthavorn et al., RovoDev | [11] | [14] | [13] |
+| Idan et al., phân tích bảo mật vệ tinh | [1] | [4] | [14] |
+| Wang et al., QLCoder | [2] | [5] | [15] |
+| Fleischer et al., Contextualizing Sink Knowledge | [3] | [6] | [16] |
+| Iranmanesh et al., P2Patch | [4] | [7] | [17] |
+| ACM SIGSOFT, Empirical Standards (Case Study) | [15] | [22] | [18] |
+| Bui et al., Vul4J | [16] | [23] | [19] |
+| Rice, 1953 | — | [19] | [6] |
+| Livshits et al., Soundiness | — | [20] | [7] |
+| Semgrep, Dataflow Analysis Engine | — | [21] | [8] |
+| Semgrep, blog AppSec AI | — | [15] | — |
+| Maring, Qian, Datadog blog | — | [16] | — |
+| GitHub, Autofix for Code Scanning | — | [17] | — |
+| Snyk, Fix Code Vulnerabilities | — | [18] | — |

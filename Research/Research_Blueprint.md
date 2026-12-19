@@ -36,7 +36,7 @@ Nhóm 7, đề tài 3TT, học phần IT5440 kỳ 2026.1. Bản nháp ngày 17/1
 
 - Cách C không nhạy đường đi, phân giải lời gọi theo tên và số tham số, không phân tích bí danh.
 - Ngữ cảnh luồng dữ liệu mới hỗ trợ Java.
-- Chế độ chạy lại lịch sử PR đã hiện thực (`pr-triage replay`) nhưng chưa dùng trong đợt thử.
+- Lệnh chạy lại lịch sử PR (`pr-triage replay`, quét lại các PR đã có để lấy mốc trước khi dùng bot) đã hiện thực nhưng chưa dùng trong đợt thử. Không nhầm với chế độ `--llm-replay`, là dùng lại nhận định mô hình đã lưu để kiểm tra kết quả mà không gọi mô hình.
 - Công việc Jenkins chưa tách quyền đọc mã và quyền đăng bình luận.
 
 ## 3. Câu hỏi nghiên cứu và đóng góp dự kiến
@@ -49,7 +49,7 @@ Nhóm 7, đề tài 3TT, học phần IT5440 kỳ 2026.1. Bản nháp ngày 17/1
 
 ## 4. Hoàn thiện công cụ và mở rộng triển khai
 
-1. Hiện thực chế độ chạy lại lịch sử PR và chế độ thu kết quả ngầm để có mốc đối chứng.
+1. Dùng lệnh `pr-triage replay` (đã có) trên lịch sử PR của công ty và thêm chế độ thu kết quả ngầm để có mốc đối chứng.
 2. Tách công việc Jenkins theo quyền: quét, hỏi mô hình và đăng bình luận.
 3. Ghi đủ cấu hình của mỗi lượt chạy (mô hình, phiên bản Semgrep, bộ luật, tham số), đưa cả client dùng cho đợt quét vào mã nguồn.
 4. Thêm bộ trích ngữ cảnh dựa trên phân tích có kiểu, dùng chung giao diện với cách C.
@@ -78,21 +78,23 @@ Mỗi cấu hình chạy ít nhất ba lần. Tỉ lệ được báo cáo kèm 
 
 ## 7. Thành viên đăng ký tiếp tục, nhiệm vụ và tiến độ
 
-| Thành viên | Đăng ký tiếp tục | Nhiệm vụ dự kiến |
+Cột "Nhiệm vụ đề xuất" lấy theo vai trò hiện tại của mỗi người và chỉ là đề xuất; thành viên xác nhận đăng ký và nhiệm vụ ở cột giữa trước khi nộp bản cuối.
+
+| Thành viên | Đăng ký tiếp tục | Nhiệm vụ đề xuất |
 |---|---|---|
-| Đặng Văn Quang Hà | Chờ xác nhận | |
-| Trần Đức Tuấn Kiên | Chờ xác nhận | |
-| Nguyễn Quang Tri | Chờ xác nhận | |
-| Nguyễn Hoàng Giang Anh | Chờ xác nhận | |
-| Vũ Đình Minh | Chờ xác nhận | |
-| Lê Quỳnh Lan | Chờ xác nhận | |
-| Nguyễn Hoàng Sơn | Chờ xác nhận | |
+| Đặng Văn Quang Hà | Chờ xác nhận | Điều phối, xin chấp thuận dữ liệu, khóa cấu hình, thống kê và gói tái lập |
+| Trần Đức Tuấn Kiên | Chờ xác nhận | NQ2: bộ trích ngữ cảnh có kiểu hoặc luồng dữ liệu liên thủ tục |
+| Nguyễn Quang Tri | Chờ xác nhận | Ghi cấu hình mỗi lượt chạy, đưa client đợt quét vào mã nguồn, lặp lần chạy |
+| Nguyễn Hoàng Giang Anh | Chờ xác nhận | NQ1: gán thêm nhãn, phân loại nguyên nhân thất bại |
+| Vũ Đình Minh | Chờ xác nhận | NQ1: phân tích ca bỏ sót, chi phí; viết bài hội nghị |
+| Lê Quỳnh Lan | Chờ xác nhận | NQ3: khảo sát và phỏng vấn lập trình viên, quan hệ với công ty |
+| Nguyễn Hoàng Sơn | Chờ xác nhận | Chế độ chạy ngầm, `--llm-replay` trên dữ liệu mới; biên tập LaTeX |
 
 **Tiến độ đề xuất**
 
 | Thời gian | Việc |
 |---|---|
-| Tháng 1–2/2027 | Xin chấp thuận, khóa cấu hình, hoàn thiện chế độ chạy lại lịch sử, chạy lặp |
+| Tháng 1–2/2027 | Xin chấp thuận, khóa cấu hình, chạy `pr-triage replay` trên lịch sử PR lấy mốc, chạy lặp |
 | Tháng 3–4/2027 | NQ1 và NQ2, gán thêm nhãn, viết bài hội nghị |
 | Tháng 5–8/2027 | NQ3: chạy ngầm rồi hiện nhận định, khảo sát |
 | Tháng 9–10/2027 | Phân tích, viết bài tạp chí |
