@@ -14,6 +14,7 @@ from pathlib import Path
 from pr_triage import __version__
 from pr_triage.bot import FeedbackCollector, choose_sink, resolve_states
 from pr_triage.core.alias import Aliaser
+from pr_triage.core.console import use_utf8
 from pr_triage.core.errors import ScanError, ScmError
 from pr_triage.core.models import HumanLabel, PrRef, RunMode, TriageResult, Variant
 from pr_triage.core.ports import ScmPort, StorePort
@@ -469,6 +470,7 @@ def _feedback(args: argparse.Namespace) -> int:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    use_utf8()
     if os.environ.get("PR_TRIAGE_NO_DOTENV") != "1":
         load_dotenv()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")

@@ -7,6 +7,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from urllib.parse import urlparse
 
+# Mô hình có tiền tố này được gọi qua `claude -p`; tiền tố nằm trong model_id để truy xuất được.
+CLAUDE_CLI_PREFIX = "claude-cli:"
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 
 

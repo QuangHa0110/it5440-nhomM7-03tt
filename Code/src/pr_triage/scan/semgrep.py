@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -85,8 +86,12 @@ class SemgrepAdapter:
                 proc = subprocess.run(
                     cmd,
                     cwd=checkout,
+                    # Windows: không có biến này, semgrep đọc tệp luật bằng cp1252 và lỗi.
+                    env={**os.environ, "PYTHONUTF8": "1"},
                     capture_output=True,
                     text=True,
+                    encoding="utf-8",
+                    errors="replace",
                     timeout=self._timeout,
                     check=False,
                 )

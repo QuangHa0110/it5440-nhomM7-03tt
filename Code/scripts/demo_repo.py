@@ -12,6 +12,8 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from pr_triage.core.console import use_utf8
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "demo" / "base"
 SCENARIOS = ROOT / "demo" / "scenarios"
@@ -100,4 +102,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    use_utf8()
     raise SystemExit(main())

@@ -13,8 +13,9 @@ from pr_triage.core.models import ContextBundle, Finding, RunMode, Variant, Verd
 from pr_triage.core.ports import ContextPort, LlmPort, ScannerPort
 from pr_triage.llm.budget import BudgetGuard
 from pr_triage.llm.cache import VerdictCache
+from pr_triage.llm.claude_cli import ClaudeCliClient
 from pr_triage.llm.client import OpenAICompatClient, ReplayClient
-from pr_triage.llm.config import LlmConfig
+from pr_triage.llm.config import CLAUDE_CLI_PREFIX, LlmConfig
 from pr_triage.llm.engine import ChatClient, PlainTriageEngine, TriageEngine
 from pr_triage.llm.prompt import PROMPT_VERSION
 from pr_triage.pipeline.pathglob import make_path_filter
@@ -110,7 +111,13 @@ def _llm_config(opts: BuildOptions, cfg: LlmConfig) -> LlmConfig:
 
 
 def _engine(opts: BuildOptions, cfg: LlmConfig) -> LlmPort:
-    client: ChatClient = ReplayClient(cfg) if opts.llm_replay else OpenAICompatClient(cfg)
+    client: ChatClient
+    if opts.llm_replay:
+        client = ReplayClient(cfg)
+    elif cfg.model.startswith(CLAUDE_CLI_PREFIX):
+        client = ClaudeCliClient(cfg)
+    else:
+        client = OpenAICompatClient(cfg)
     cache = VerdictCache(Path(opts.llm_cache)) if opts.llm_cache else None
     per_day = max(2_000_000, opts.budget_pr_tokens)
     budget = BudgetGuard(per_pr_tokens=opts.budget_pr_tokens, per_day_tokens=per_day)

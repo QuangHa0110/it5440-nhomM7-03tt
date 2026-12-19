@@ -336,6 +336,9 @@ class DataflowProvider:
                 missing=run.missing,
                 extract_ms=int((time.monotonic() - t0) * 1000),
             )
+        # Lập chỉ mục cả repo chỉ một lần, nên không tính vào thời hạn của riêng cảnh báo này.
+        index.warm()
+        run.deadline = time.monotonic() + self.max_ms / 1000
         sink_node = self._find_sink(jf, method, finding)
         sink: str | None = None
         if sink_node is None:
