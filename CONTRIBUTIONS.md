@@ -1,6 +1,6 @@
 # Phân công công việc nhóm M7
 
-Bảng dưới ghi **phân công** và sản phẩm kèm đường dẫn tới thư mục hoặc tệp cụ thể. Một số sản phẩm chưa có: slide bảo vệ, xác nhận cập nhật của công ty. Đã có kết quả phỏng vấn 5 lập trình viên ngày 15/12/2026.
+Bảng dưới ghi **phân công** và sản phẩm kèm đường dẫn tới thư mục hoặc tệp cụ thể. Sản phẩm chưa có: xác nhận cập nhật của công ty. Đã có kết quả phỏng vấn 5 lập trình viên ngày 15/12/2026.
 
 **Về commit.** Lịch sử commit của kho này chỉ có tài khoản của nhóm trưởng, vì kho nộp bài được dựng lại từ kho phát triển của nhóm. Vì vậy commit không thể hiện đóng góp từng người; phần việc được dẫn bằng tệp và mục báo cáo trong bảng, và mỗi thành viên giải thích phần của mình khi bảo vệ. Nhóm sẽ bổ sung commit theo từng người nếu thầy yêu cầu.
 

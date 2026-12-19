@@ -24,7 +24,7 @@ Nguồn: bản "Đánh giá lần 2" của giảng viên ngày 15/12/2026 (gồm
 | Không nêu cách chọn 3 kho đợt thử và 10 kho đợt quét | — | — | Chưa xử lý |
 | AS-IS/TO-BE chưa theo vai trò | Thêm bảng theo bốn vai trò; vai trò trưởng nhóm trước đợt thử chưa khảo sát | Chương 5; `Industrial_Evaluation/AS-IS/`, `TO-BE/` | Một phần |
 | Báo sai hiệu dụng gộp “bị nói báo nhầm” với “bị bỏ qua” | Ghi riêng hai thành phần kèm khoảng tin cậy (12% và 6%), nêu rõ chỉ số gộp | Bảng RQ3 chương 6 | Đã xử lý |
-| Slide lần 3 ghi “không dùng AI” không nêu ngoại lệ; còn chữ “được sửa” | Giữ slide tiến độ để đối chiếu; sẽ sửa trong slide bảo vệ | `Presentation/Final/` | Chưa xử lý |
+| Slide lần 3 ghi “không dùng AI” không nêu ngoại lệ; còn chữ “được sửa” | Giữ slide tiến độ để đối chiếu, thêm đính chính; slide bảo vệ ghi rõ nhãn mã nguồn mở do AI gán và dùng chữ “biến mất” | `Presentation/README.md`, `Presentation/Final/` | Đã xử lý |
 | Chi phí tiền mỗi PR chưa đo (nên dùng API có đếm token) | Ghi là chưa tách được khỏi gói thuê bao | Chương 6 | Chưa xử lý |
 | Cần đánh giá bằng văn bản của công ty về hiệu quả | Chưa có xác nhận cập nhật | `Industrial_Evaluation/Confirmation/` | Chưa xử lý |
 | Giấy xác nhận 26/11 ký trước khi có số liệu, không có trong kho | Như trên; văn bản mật sẽ không đưa lên kho công khai | `Industrial_Evaluation/Confirmation/` | Chưa xử lý |

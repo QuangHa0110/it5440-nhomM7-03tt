@@ -91,7 +91,7 @@ Trên OWASP BenchmarkJava, C phân loại đúng 152/163 và B 122/163; trên m�
 
 ## Trạng thái và giới hạn
 
-Công cụ chạy được từ đầu đến cuối. Còn thiếu: khảo sát trên mẫu lớn hơn, mốc lịch sử cho RQ3, thí nghiệm CVE (RQ4), văn bản xác nhận cập nhật của công ty, slide bảo vệ.
+Công cụ chạy được từ đầu đến cuối. Còn thiếu: khảo sát trên mẫu lớn hơn, mốc lịch sử cho RQ3, thí nghiệm CVE (RQ4), văn bản xác nhận cập nhật của công ty.
 
 ## Bảo mật dữ liệu
 
