@@ -26,6 +26,20 @@ class ChatResult:
     model: str
 
 
+class ReplayClient:
+    """Không gọi mô hình: chỉ cấu hình đã ghi để tra bộ đệm. Thiếu kết quả thì báo lỗi."""
+
+    def __init__(self, config: LlmConfig) -> None:
+        self._cfg = config
+
+    @property
+    def config(self) -> LlmConfig:
+        return self._cfg
+
+    def chat(self, messages: list[dict[str, str]]) -> ChatResult:
+        raise LlmError("replay: không có kết quả đã lưu cho cảnh báo và ngữ cảnh này")
+
+
 class OpenAICompatClient:
     def __init__(
         self,

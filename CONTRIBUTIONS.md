@@ -1,0 +1,24 @@
+# Phân công công việc nhóm M7
+
+Bảng dưới ghi **phân công** và sản phẩm kèm đường dẫn tới thư mục hoặc tệp cụ thể. Sản phẩm chưa có: xác nhận cập nhật của công ty. Đã có kết quả phỏng vấn 5 lập trình viên ngày 15/12/2026.
+
+**Về commit.** Lịch sử commit của kho này chỉ có tài khoản của nhóm trưởng, vì kho nộp bài được dựng lại từ kho phát triển của nhóm. Vì vậy commit không thể hiện đóng góp từng người; phần việc được dẫn bằng tệp và mục báo cáo trong bảng, và mỗi thành viên giải thích phần của mình khi bảo vệ. Nhóm sẽ bổ sung commit theo từng người nếu thầy yêu cầu.
+
+## Theo từng thành viên
+
+| Thành viên | Phần việc | Sản phẩm | Đường dẫn |
+|---|---|---|---|
+| Đặng Văn Quang Hà (nhóm trưởng) | Thống kê kết quả thực nghiệm và đóng gói tái lập; làm slide bảo vệ; tổng hợp, kiểm tra bảo mật, tạo tag và nộp bài | Bảng số liệu, hướng dẫn tái lập, slide, bản nộp | [bang_dot_13_12.py](Experiments/evaluation_scripts/bang_dot_13_12.py), [TRACEABILITY.md](Experiments/TRACEABILITY.md), [RUNS.md](Experiments/protocols/RUNS.md), [REPRODUCE.md](REPRODUCE.md), [Presentation/Final/](Presentation/Final/), [README.md](README.md), [AI_USAGE.md](AI_USAGE.md), [REVIEW_RESPONSE.md](REVIEW_RESPONSE.md) |
+| Trần Đức Tuấn Kiên | Kiến trúc và phần phân tích ngữ cảnh của công cụ; viết phần giải pháp trong báo cáo | Mã nguồn, chương 3 | [context/](Code/src/pr_triage/context/) (`dataflow.py`, `symbols.py`, `snippet.py`, `bundle.py`), [pipeline/](Code/src/pr_triage/pipeline/), [architecture.md](Code/docs/architecture.md), chương 3 của [báo cáo](Report/Bao_cao_tieu_luan.pdf) |
+| Nguyễn Quang Tri | Bộ kiểm thử và ghi cấu hình mô hình; viết phần giới thiệu và tổng quan trong báo cáo | Bộ kiểm thử, chương 1–2 | [Code/tests/](Code/tests/), [llm/](Code/src/pr_triage/llm/) (`client.py`, `config.py`, `budget.py`, `redact.py`), [ben-thu-ba-va-mo-hinh.md](Code/docs/ben-thu-ba-va-mo-hinh.md), chương 1–2 của [báo cáo](Report/Bao_cao_tieu_luan.pdf) |
+| Nguyễn Hoàng Giang Anh | Gán nhãn cảnh báo; viết phương pháp đánh giá, kết quả, kết luận trong báo cáo và xuất bản DOCX | Dữ liệu nhãn đã ẩn danh, chương 4, 6, 7 | [canh-bao-an-danh.tsv](Experiments/raw_results/2026-12-13/canh-bao-an-danh.tsv), [Experiments/README.md](Experiments/README.md), chương 4, 6, 7 của [báo cáo](Report/Bao_cao_tieu_luan.pdf), [bản DOCX](Report/Bao_cao_tieu_luan.docx) |
+| Vũ Đình Minh | Phân tích ca bỏ sót; tính chi phí và xin xác nhận của công ty Z; viết phương pháp và kết quả trong bài báo | Phân tích ca bỏ sót, hồ sơ doanh nghiệp, bài báo | mục phân tích ca bỏ sót trong [báo cáo](Report/Bao_cao_tieu_luan.pdf) (6.2.3), [Industrial_Evaluation/](Industrial_Evaluation/), [Confirmation/](Industrial_Evaluation/Confirmation/README.md), [Paper/LaTeX/main-short.tex](Paper/LaTeX/main-short.tex) |
+| Lê Quỳnh Lan | Gán nhãn cảnh báo; phỏng vấn 5 lập trình viên ngày 15/12/2026; mô tả AS-IS/TO-BE và phần triển khai | Kết quả phỏng vấn, hồ sơ doanh nghiệp, chương 5 | [Survey/README.md](Industrial_Evaluation/Survey/README.md), [phieu-phong-van.md](Industrial_Evaluation/Survey/phieu-phong-van.md), [AS-IS](Industrial_Evaluation/AS-IS/README.md), [TO-BE](Industrial_Evaluation/TO-BE/README.md), chương 5 của [báo cáo](Report/Bao_cao_tieu_luan.pdf) |
+| Nguyễn Hoàng Sơn | Chế độ live/replay; viết nghiên cứu liên quan và biên tập LaTeX cho bài báo | Mã nguồn, bài báo | [client.py](Code/src/pr_triage/llm/client.py) (`ReplayClient`), [cache.py](Code/src/pr_triage/llm/cache.py), [test_replay.py](Code/tests/llm/test_replay.py), [Paper/LaTeX/](Paper/LaTeX/) |
+
+## Việc chung cả nhóm
+
+| Phần việc | Sản phẩm | Đường dẫn |
+|---|---|---|
+| Đọc tài liệu, xác định bài toán và câu hỏi nghiên cứu, đề xuất nghiên cứu tiếp | Tổng quan, đề xuất nghiên cứu | [Reference/](Reference/), [Research/](Research/) |
+| Cài thử công cụ, chạy kịch bản, chuẩn bị demo | Hướng dẫn cài đặt và sử dụng | [INSTALL.md](INSTALL.md), [USAGE.md](USAGE.md) |

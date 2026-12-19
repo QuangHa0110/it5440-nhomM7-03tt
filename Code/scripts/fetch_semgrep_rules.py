@@ -20,6 +20,7 @@ from pathlib import Path
 
 import httpx
 
+from pr_triage.core.console import use_utf8
 from pr_triage.core.errors import ScanError
 from pr_triage.scan.rulesets import (
     DEFAULT_LOCK,
@@ -146,4 +147,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    use_utf8()
     raise SystemExit(main())

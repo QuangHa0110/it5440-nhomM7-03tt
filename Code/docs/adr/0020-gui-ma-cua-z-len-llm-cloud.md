@@ -58,4 +58,4 @@
   - Không tắt hay bỏ qua bước che secret trước khi gọi LLM.
   - Không ghi tên nhà cung cấp mà Z dùng, địa chỉ cổng hay khóa vào repo, log hay devlog.
   - Prompt và log thô có chứa mã của Z nằm lại trong Z, đúng như architecture.md mục 3.
-  - Phiên Claude Code chạy không có người giám sát vẫn không đụng tới mã của Z ([plans/README.md](../plans/README.md) mục 6).
+  - Phiên Claude Code chạy không có người giám sát vẫn không đụng tới mã của Z (plans/README.md mục 6).

@@ -44,7 +44,7 @@ class GitFetcher:
     def _git(self, cwd: Path, env: dict[str, str], token: str, *args: str) -> bool:
         proc = subprocess.run(
             ["git", *args], cwd=cwd, env=env, capture_output=True, text=True,
-            timeout=self._timeout, check=False,
+            encoding="utf-8", errors="replace", timeout=self._timeout, check=False,
         )  # fmt: skip
         if proc.returncode != 0:
             err = proc.stderr.replace(token, "***") if token else proc.stderr
@@ -118,7 +118,8 @@ class GitFetcher:
         if not base:
             proc = subprocess.run(
                 ["git", "ls-remote", "--symref", "origin", "HEAD"], cwd=path, env=env,
-                capture_output=True, text=True, timeout=self._timeout, check=False,
+                capture_output=True, text=True, encoding="utf-8", errors="replace",
+                timeout=self._timeout, check=False,
             )  # fmt: skip
             for line in proc.stdout.splitlines():
                 if line.startswith("ref:"):

@@ -1,0 +1,41 @@
+1. Cảnh báo mới trên PR
+   PR đã quét: 368 ở 7 dự án
+   Cảnh báo mới: 213 khác nhau (225 nếu tính cả trùng giữa các PR)
+   Theo nguồn: {'secret': 167, 'semgrep': 46}
+   Trong mã chạy: 91 {'secret': 62, 'semgrep': 29}
+
+2. Mốc không có bot: cảnh báo ở commit đầu không còn ở commit cuối
+   PR có ít nhất hai commit: 165
+   Tất cả: 28/94 = 29,8% (bootstrap theo 23 PR: 14,7%–49,3%)
+   Mã chạy: 9/46 = 19,6% (bootstrap theo 14 PR: 5,7%–38,1%)
+   Mã chạy, Semgrep: 4/16 = 25,0% (bootstrap theo 6 PR: 0,0%–70,0%)
+   Mã chạy, secret: 5/30 = 16,7% (bootstrap theo 10 PR: 0,0%–35,0%)
+
+3. Trích ngữ cảnh C trên 54 cảnh báo có CWE luồng dữ liệu
+   Trước khi sửa chỉ mục: hết thời gian 51, thêm được ngữ cảnh 26
+   Sau khi sửa chỉ mục: hết thời gian 0, thêm được ngữ cảnh 51
+   Mẫu so sánh B và C: 33 cảnh báo, {'CWE-89': 21, 'CWE-78': 4, 'CWE-94': 3, 'CWE-611': 3, 'CWE-90': 2}
+
+4. Nhận định của B và C qua ba lượt (đọc từ tệp tổng hợp)
+   pr-40: cùng nhận định cả ba lượt B 38/40, C 38/40
+      Đa số ba lượt, B | C:
+      có kết luận B 40/40, C 40/40; B khác C 0/40
+      likely_false | likely_false: 29
+      likely_true | likely_true: 11
+   luong-du-lieu-33: cùng nhận định cả ba lượt B 31/33, C 29/33
+      Đa số ba lượt, B | C:
+      có kết luận B 8/33, C 17/33; B khác C 9/33
+      likely_false | likely_false: 8
+      unknown | likely_false: 8
+      unknown | likely_true: 1
+      unknown | unknown: 16
+
+5. Thời gian và chi phí mỗi lượt gọi (giá niêm yết do CLI báo)
+   luong-du-lieu-33, B: 99 lượt, lỗi 0, 1.1498 USD (0.0116/lượt)
+      trung vị 5.3 giây, p95 10.2 giây
+   luong-du-lieu-33, C: 99 lượt, lỗi 0, 2.2398 USD (0.0226/lượt)
+      trung vị 6.3 giây, p95 11.2 giây
+   pr-40, B: 80 lượt, lỗi 0, 0.5642 USD (0.0071/lượt)
+      trung vị 3.7 giây, p95 5.0 giây
+   pr-40, C: 80 lượt, lỗi 0, 0.5628 USD (0.0070/lượt)
+      trung vị 3.7 giây, p95 4.7 giây

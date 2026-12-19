@@ -1,5 +1,6 @@
 # Từ gốc repo: `docker compose -f deploy/docker-compose.yml up --build`.
 # Trước đó tải bộ luật Semgrep (ADR 0019): `uv run python scripts/fetch_semgrep_rules.py --frozen`.
+# Nếu registry đã đổi bộ luật và lệnh báo lệch, xem lưu ý trong INSTALL.md (mục Các bước).
 services:
   pr-triage:
     build: ..

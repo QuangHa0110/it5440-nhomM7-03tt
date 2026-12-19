@@ -3,17 +3,20 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from pr_triage.context import DataflowProvider, SnippetProvider, load_catalog
 from pr_triage.core.models import ContextBundle, Finding, RunMode, Variant, Verdict
 from pr_triage.core.ports import ContextPort, LlmPort, ScannerPort
 from pr_triage.llm.budget import BudgetGuard
-from pr_triage.llm.client import OpenAICompatClient
-from pr_triage.llm.config import LlmConfig
-from pr_triage.llm.engine import PlainTriageEngine, TriageEngine
+from pr_triage.llm.cache import VerdictCache
+from pr_triage.llm.claude_cli import ClaudeCliClient
+from pr_triage.llm.client import OpenAICompatClient, ReplayClient
+from pr_triage.llm.config import CLAUDE_CLI_PREFIX, LlmConfig
+from pr_triage.llm.engine import ChatClient, PlainTriageEngine, TriageEngine
 from pr_triage.llm.prompt import PROMPT_VERSION
 from pr_triage.pipeline.pathglob import make_path_filter
 from pr_triage.pipeline.policy import DisplayPolicy
@@ -26,6 +29,10 @@ from pr_triage.scan import (
     verify_rules,
 )
 from pr_triage.store import SqlStore
+
+
+class LlmCacheError(ValueError):
+    """Cấu hình lưu và dùng lại nhận định không hợp lệ."""
 
 
 @dataclass(frozen=True)
@@ -49,6 +56,8 @@ class BuildOptions:
     path_exclude: tuple[str, ...] = ()
     variants: tuple[Variant, ...] = (Variant.B, Variant.C)
     budget_pr_tokens: int = 200_000  # trần token mỗi lượt chạy (ADR 0008)
+    llm_cache: str | None = None  # thư mục lưu nhận định để chạy lại
+    llm_replay: bool = False  # chỉ dùng nhận định đã lưu, không gọi mô hình
 
 
 def manifest_hash(opts: BuildOptions, cfg: LlmConfig) -> str:
@@ -77,13 +86,44 @@ class _ScanOnlyLlm:
         raise AssertionError("chạy chỉ quét không được gọi LLM")
 
 
+_CACHE_META = "model.json"  # cấu hình mô hình đã sinh ra bộ đệm, không chứa khóa
+_META_KEYS = ("model", "temperature", "seed", "max_tokens")
+
+
+def _llm_config(opts: BuildOptions, cfg: LlmConfig) -> LlmConfig:
+    """Replay lấy cấu hình từ bộ đệm; live ghi cấu hình vào bộ đệm và không cho trộn."""
+    if not opts.llm_cache:
+        if opts.llm_replay:
+            raise LlmCacheError("--llm-replay cần --llm-cache")
+        return cfg
+    meta = Path(opts.llm_cache) / _CACHE_META
+    saved = json.loads(meta.read_text("utf-8")) if meta.exists() else None
+    if opts.llm_replay:
+        if saved is None:
+            raise LlmCacheError(f"không thấy {meta}: thư mục này chưa được ghi ở chế độ live")
+        return replace(cfg, **saved)
+    current = {k: getattr(cfg, k) for k in _META_KEYS}
+    if saved is not None and saved != current:
+        raise LlmCacheError(f"bộ đệm {opts.llm_cache} được ghi bằng cấu hình khác: {saved}")
+    meta.parent.mkdir(parents=True, exist_ok=True)
+    meta.write_text(json.dumps(current, indent=2), "utf-8")
+    return cfg
+
+
 def _engine(opts: BuildOptions, cfg: LlmConfig) -> LlmPort:
-    client = OpenAICompatClient(cfg)
+    client: ChatClient
+    if opts.llm_replay:
+        client = ReplayClient(cfg)
+    elif cfg.model.startswith(CLAUDE_CLI_PREFIX):
+        client = ClaudeCliClient(cfg)
+    else:
+        client = OpenAICompatClient(cfg)
+    cache = VerdictCache(Path(opts.llm_cache)) if opts.llm_cache else None
     per_day = max(2_000_000, opts.budget_pr_tokens)
     budget = BudgetGuard(per_pr_tokens=opts.budget_pr_tokens, per_day_tokens=per_day)
     if opts.engine == "graph":
-        return TriageEngine(client, budget=budget)
-    return PlainTriageEngine(client, budget=budget)
+        return TriageEngine(client, cache, budget)
+    return PlainTriageEngine(client, cache, budget)
 
 
 def build_pipeline(
@@ -91,6 +131,8 @@ def build_pipeline(
 ) -> tuple[PrPipeline, SqlStore]:
     verify_rules(opts.rules, Path(opts.rules_lock))
     cfg = LlmConfig.from_env()
+    if opts.variants:
+        cfg = _llm_config(opts, cfg)
     store = store or SqlStore(opts.db)
     if llm is None:
         llm = _ScanOnlyLlm() if not opts.variants else _engine(opts, cfg)

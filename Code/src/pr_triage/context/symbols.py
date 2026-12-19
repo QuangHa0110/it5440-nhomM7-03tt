@@ -119,6 +119,9 @@ class SymbolIndex:
     def __init__(self, root: Path) -> None:
         self._root = root
         self._cache: dict[str, JavaFile | None] = {}
+        self._ready = False
+        self._methods: dict[str, list[tuple[JavaFile, Node]]] = {}
+        self._calls: dict[str, list[tuple[JavaFile, Node]]] = {}
 
     def file(self, rel_path: str) -> JavaFile | None:
         if rel_path not in self._cache:
@@ -130,7 +133,7 @@ class SymbolIndex:
             )
         return self._cache[rel_path]
 
-    def files(self, limit: int = 5000) -> list[str]:
+    def files(self, limit: int = 20000) -> list[str]:
         skip = {".git", "target", "build", "node_modules", ".gradle"}
         out: list[str] = []
         for p in sorted(self._root.rglob("*.java")):
@@ -142,19 +145,11 @@ class SymbolIndex:
                 break
         return out
 
-    def methods_named(self, name: str) -> list[tuple[JavaFile, Node]]:
-        found: list[tuple[JavaFile, Node]] = []
-        for rel in self.files():
-            jf = self.file(rel)
-            if jf is None:
-                continue
-            for n in jf.method_nodes():
-                if jf.text(n.child_by_field_name("name")) == name:
-                    found.append((jf, n))
-        return found
-
-    def calls_of(self, name: str) -> list[tuple[JavaFile, Node]]:
-        found: list[tuple[JavaFile, Node]] = []
+    def warm(self) -> None:
+        """Duyệt cả repo một lần để lập bảng tên hàm; các lần tra sau không đọc lại mã."""
+        if self._ready:
+            return
+        self._ready = True
         for rel in self.files():
             jf = self.file(rel)
             if jf is None:
@@ -162,10 +157,26 @@ class SymbolIndex:
             stack = [jf.tree.root_node]
             while stack:
                 n = stack.pop()
-                if n.type == "method_invocation" and jf.text(n.child_by_field_name("name")) == name:
-                    found.append((jf, n))
-                stack.extend(n.children)
-        return sorted(found, key=lambda t: (t[0].rel_path, t[1].start_byte))
+                if n.type in _METHOD_KINDS:
+                    table = self._methods
+                elif n.type == "method_invocation":
+                    table = self._calls
+                else:
+                    stack.extend(reversed(n.children))
+                    continue
+                name = jf.text(n.child_by_field_name("name"))
+                table.setdefault(name, []).append((jf, n))
+                stack.extend(reversed(n.children))
+        for found in self._calls.values():
+            found.sort(key=lambda t: (t[0].rel_path, t[1].start_byte))
+
+    def methods_named(self, name: str) -> list[tuple[JavaFile, Node]]:
+        self.warm()
+        return list(self._methods.get(name, ()))
+
+    def calls_of(self, name: str) -> list[tuple[JavaFile, Node]]:
+        self.warm()
+        return list(self._calls.get(name, ()))
 
     def enclosing_symbol(self, rel_path: str, line: int) -> str | None:
         f = self.file(rel_path)
