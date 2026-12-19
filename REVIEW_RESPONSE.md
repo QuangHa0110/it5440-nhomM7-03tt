@@ -1,10 +1,10 @@
 # Giải trình góp ý
 
-Nguồn: bản "Đánh giá lần 2" của giảng viên ngày 15/12/2026 (gồm cả các góp ý lần 1 còn lại). Cập nhật ngày 18/12/2026; các thay đổi của đợt này chưa được commit nên cột minh chứng ghi tệp hoặc mục.
+Nguồn: bản "Đánh giá lần 2" của giảng viên ngày 15/12/2026 (gồm cả các góp ý lần 1 còn lại). Cập nhật ngày 19/12/2026. Cột minh chứng ghi tệp hoặc mục; các thay đổi ngày 18/12 nằm trong các commit `620d63d` đến `23921c4`.
 
 | Nhận xét | Nội dung đã xử lý | Minh chứng hoặc commit | Trạng thái |
 |---|---|---|---|
-| Chưa có nhãn người cho cảnh báo của công ty, kể cả 17 cảnh báo đợt thử | Hai người gán 200 cảnh báo của hai đợt quét kho, kappa 0,90 và 0,88. 17 cảnh báo đợt thử chưa gán | Chương 6 báo cáo; `Code/src/pr_triage/evaluation/model_vs_human.py` | Một phần |
+| Chưa có nhãn người cho cảnh báo của công ty, kể cả 17 cảnh báo đợt thử | Hai người gán 200 cảnh báo của hai đợt quét kho, kappa 0,90 và 0,88. 17 cảnh báo đợt thử không gán được vì dữ liệu gốc không còn; đợt này được trình bày là khảo sát ban đầu | Chương 6 báo cáo; `Code/src/pr_triage/evaluation/model_vs_human.py` | Một phần |
 | Bỏ chạy lại PR cũ nên H3 mất mốc, 82% không có gì để so | Nêu là giới hạn | Bảng giai đoạn triển khai, chương 5 | Chưa xử lý |
 | Chưa phỏng vấn, khảo sát; thiếu cách lập trình viên đang xử lý | Phỏng vấn trực tiếp 5 lập trình viên ngày 15/12/2026; chưa khảo sát mẫu lớn hơn; chưa có số liệu về cách công ty rà soát ngoài lời kể của 5 người | Mục 6.3.1, Bảng 6.10; `Industrial_Evaluation/Survey/` | Một phần |
 | Client `claude -p` không có trong kho | Báo cáo ghi đã dùng `claude -p`; bài báo ghi mã này không phát hành | Mục 4 báo cáo; phần Availability của bài báo | Chưa xử lý |

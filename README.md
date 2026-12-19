@@ -1,6 +1,6 @@
 # IT5440 – Nhóm M7 – Đề tài 3TT
 
-**Dùng LLM lọc cảnh báo của công cụ phân tích tĩnh trên pull request: nghiên cứu trường hợp tại công ty Z**
+**Lọc cảnh báo bảo mật bằng LLM kết hợp phân tích luồng dữ liệu trên pull request: nghiên cứu trường hợp tại công ty Z**
 
 Học phần IT5440 Nguyên lý và kỹ thuật phân tích chương trình, học kỳ 2026.1, ĐHBK Hà Nội. Hướng triển khai thực tế (TT). Giảng viên: PGS.TS. Huỳnh Quyết Thắng.
 
@@ -60,7 +60,7 @@ Trên 361 cảnh báo (ước lượng gộp hai đợt quét, nhãn do hai ngư
 | Cảnh báo sai được thu gọn (KTC 95%) | 42,1% (21,1–64,9) | 33,2% (14,2–54,6) |
 | Cảnh báo thật bị thu gọn nhầm | 1,0% (0–3,4) | 0,5% (0–1,9) |
 
-Thử nghiệm hai tuần trên pull request: 22 PR, 17 cảnh báo mới, 14 cảnh báo biến mất khi quét lại trước khi merge. Chưa có mốc so sánh trước khi dùng bot.
+Đợt thử khảo sát ban đầu hai tuần trên pull request: 22 PR, 17 cảnh báo mới, 14 cảnh báo biến mất khi quét lại trước khi merge. Dữ liệu gốc của đợt này không còn nên 17 cảnh báo chưa có nhãn người, và chưa có mốc so sánh trước khi dùng bot; độ chính xác của bộ lọc dựa vào 200 cảnh báo có nhãn người ở trên.
 
 Phỏng vấn 5 lập trình viên đã dùng bot ngày 15/12/2026: 4/5 muốn tiếp tục dùng bot và 3/5 không thấy bot làm chậm công việc; mẫu nhỏ, chỉ thăm dò ([chi tiết](Industrial_Evaluation/Survey/README.md)).
 

@@ -8,6 +8,8 @@
 | Quy mô | 3 kho Java, 22 PR, 11 PR có cảnh báo, 17 cảnh báo mới |
 | Kịch bản | Jenkins quét mỗi PR mới hoặc cập nhật, đăng một bình luận |
 | Kết quả | 14 cảnh báo biến mất khi quét lại trước merge, 2 bị tác giả cho là báo nhầm, 1 bị bỏ qua |
-| Minh chứng | Nhật ký và bản ghi PR là dữ liệu công ty, không đưa vào kho |
+| Vai trò | Đợt thử khảo sát ban đầu, thu thập dữ liệu chưa đầy đủ; không dùng làm bằng chứng chính về độ chính xác của bộ lọc |
+| Nhãn người | Không có. Nhật ký quét và bản ghi PR gốc của đợt này không còn, nên 17 cảnh báo không gán nhãn bù được. Các tỉ lệ ở trên suy ra từ phản ứng của tác giả PR, không phải từ nhãn người |
+| Minh chứng | Nhật ký và bản ghi PR là dữ liệu công ty, không đưa vào kho; bản gốc hiện không còn |
 
 Chạy lại lịch sử và chạy ngầm không được thực hiện.

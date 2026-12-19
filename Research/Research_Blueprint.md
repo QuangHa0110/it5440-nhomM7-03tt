@@ -18,7 +18,7 @@ Nhóm 7, đề tài 3TT, học phần IT5440 kỳ 2026.1. Bản nháp ngày 17/1
 - Tỉ lệ cảnh báo sai nền trên mã công ty ước tính 47,0% (khoảng 33,9–59,5%).
 - Trên mã công ty, B loại 42,1% cảnh báo sai và loại nhầm 1,0% cảnh báo thật. C tương ứng là 33,2% và 0,5%.
 - Trên OWASP BenchmarkJava, C đúng 152/163 ca và B đúng 122/163 ca.
-- Trên đợt thử 22 PR, 14/17 cảnh báo biến mất trước khi hợp nhất.
+- Trên đợt thử khảo sát ban đầu 22 PR, 14/17 cảnh báo biến mất trước khi hợp nhất (dữ liệu gốc không còn, chưa có nhãn người cho 17 cảnh báo này).
 
 Điểm đáng nghiên cứu tiếp là hai nguồn cho kết quả ngược chiều: C hơn B trên bộ kiểm thử, nhưng kém B một chút trên mã công ty.
 

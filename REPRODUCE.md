@@ -19,6 +19,12 @@ python Experiments/evaluation_scripts/bang_dot_13_12.py
 
 Kết quả mong đợi: 99 cảnh báo, B và C trùng nhãn 72, kappa 0,494, kèm bảng chéo, bảng theo ngữ cảnh và theo nhóm luật trùng với bài báo.
 
+Khoảng Wilson và McNemar của các số đếm trong báo cáo tính lại được bằng lệnh dưới, kết quả lưu ở [thong-ke-tinh-lai.txt](Experiments/tables/thong-ke-tinh-lai.txt). Lệnh này chỉ kiểm phép tính: số đếm được chép từ báo cáo, không tái tạo từ dữ liệu thô.
+
+```bash
+python Experiments/evaluation_scripts/tinh_lai_thong_ke.py
+```
+
 | Phần | Tính lại được từ kho? |
 |---|---|
 | So sánh B/C của 99 cảnh báo ngày 13/12 | Có, lệnh ở trên |

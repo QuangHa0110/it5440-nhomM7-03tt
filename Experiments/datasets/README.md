@@ -2,7 +2,7 @@
 
 | Bộ dữ liệu | Nguồn và phiên bản | Quy mô, cách chọn | Nhãn | Trong kho |
 |---|---|---|---|---|
-| Đợt thử trên PR | 3 kho Java của công ty Z, hai tuần | 22 PR, 17 cảnh báo mới | Chưa gán | Không |
+| Đợt thử trên PR | 3 kho Java của công ty Z, hai tuần | 22 PR, 17 cảnh báo mới | Không gán được (dữ liệu gốc không còn) | Không |
 | Đợt quét 13/12 | 10 kho của công ty Z, Semgrep `p/default` | 99 cảnh báo | Hai người gán | [Bản ẩn danh](../raw_results/2026-12-13/), không gồm nhãn người |
 | Đợt quét 14/12 | 41 dự án khác của công ty Z, cùng bộ luật | 262 cảnh báo; mẫu phân tầng 101 (theo luật và việc B, C khác nhau, tối đa 12 mỗi dự án) | Hai người gán | Không |
 | BenchmarkJava | OWASP BenchmarkJava 1.2 (công khai) | 147 ca, 163 cảnh báo cùng lớp điểm yếu | Đáp án của bộ benchmark | Không; danh sách ca không còn |

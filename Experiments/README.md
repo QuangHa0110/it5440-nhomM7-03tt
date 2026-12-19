@@ -31,7 +31,7 @@ Trạng thái:
 | BenchmarkJava: C đúng 152/163, B 122/163 | Bảng BenchmarkJava | Không còn đầu ra; còn [bản tổng hợp 18/11](../Code/docs/test-records/2026-11-18/results/03-ket-qua-danh-gia-oss.md) | Không có | Chưa tái lập được |
 | Mã nguồn mở: B và C cùng thu gọn 73/99 cảnh báo sai, không mất 13 cảnh báo thật | Bảng mã nguồn mở | Như trên; nhãn do mô hình gán | Không có | Chưa tái lập được, thăm dò |
 | Chạy ba lần: B đổi nhãn 11/90, C 20/90 | Đoạn mã nguồn mở | Như trên | Không có | Chưa tái lập được, thăm dò |
-| Đợt thử: 22 PR, 17 cảnh báo mới, 14 biến mất trước merge, 18% cảnh báo sai hiệu dụng | Bảng hành vi | Ghi chép đếm tay | Không có | Thăm dò |
+| Đợt thử khảo sát ban đầu: 22 PR, 17 cảnh báo mới, 14 biến mất trước merge, 18% cảnh báo sai hiệu dụng (suy từ phản ứng tác giả PR, chưa có nhãn người) | Bảng hành vi | Ghi chép đếm tay | Không có (dữ liệu gốc không còn) | Thăm dò |
 | Jenkins tối đa 14 phút, 10.000–20.000 token mỗi PR | Bảng hành vi | Ghi chép của nhóm | Không có | Thăm dò |
 | Công cụ hữu ích với lập trình viên ở công ty | — | 5 cuộc phỏng vấn ngày 15/12/2026: 4/5 muốn tiếp tục dùng bot; mẫu nhỏ, thăm dò | [Survey/README.md](../Industrial_Evaluation/Survey/README.md) | Thăm dò |
 | Hiệu chuẩn bằng cặp phiên bản CVE (RQ4) | — | — | — | Dự kiến |

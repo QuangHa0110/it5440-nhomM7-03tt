@@ -2,7 +2,7 @@
 
 Trạng thái: **có một giấy xác nhận ngày 26/11/2026 (nhóm giữ bản gốc, gửi riêng cho giảng viên); chưa có xác nhận cập nhật**. Giấy có tên công ty nên là tài liệu mật, không đưa lên kho công khai.
 
-**Đối chiếu giấy 26/11/2026 với mục 5.2 của thông báo (đạt 3/7 nội dung):**
+**Đối chiếu giấy 26/11/2026 với mục 5.2 của thông báo (2 nội dung đạt, 3 đạt một phần, 2 chưa có):**
 
 | Nội dung cần có | Giấy 26/11 |
 |---|---|
@@ -14,6 +14,6 @@ Trạng thái: **có một giấy xác nhận ngày 26/11/2026 (nhóm giữ bả
 | Phạm vi được dùng số liệu cho học phần và công bố | Chưa có |
 | Người có trách nhiệm xác nhận | Có: chữ ký, họ tên, con dấu |
 
-Giấy ký trước đợt thử hai tuần và trước hai đợt quét ngày 13–14/12, nên không xác nhận được kết quả các đợt đó. Giấy cũng ghi hiện công ty chủ yếu kiểm thử bảo mật thủ công ở giai đoạn UAT.
+Giấy ký trước khi đợt thử hai tuần kết thúc và trước hai đợt quét ngày 13–14/12, nên không xác nhận được kết quả các đợt đó. Giấy cũng ghi hiện công ty chủ yếu kiểm thử bảo mật thủ công ở giai đoạn UAT.
 
 Theo nhóm trưởng (18/12/2026), công ty Z đã đồng ý công bố số liệu nhãn người, tệp nhận định ẩn danh đợt 13/12 và mô tả hai ca bỏ sót. Kho không kèm minh chứng của việc đồng ý này.

@@ -1,0 +1,14 @@
+Tỉ lệ (khoảng Wilson 95%)
+  Đợt thử: cảnh báo biến mất trước merge: 14/17 = 82.4% (59.0%–93.8%)
+  Đợt thử: báo sai hiệu dụng: 3/17 = 17.6% (6.2%–41.0%)
+  BenchmarkJava: B phân loại đúng: 122/163 = 74.8% (67.7%–80.9%)
+  BenchmarkJava: C phân loại đúng: 152/163 = 93.3% (88.3%–96.2%)
+  BenchmarkJava: B loại cảnh báo sai: 51/74 = 68.9% (57.7%–78.3%)
+  BenchmarkJava: C loại cảnh báo sai: 68/74 = 91.9% (83.4%–96.2%)
+  BenchmarkJava: B loại nhầm cảnh báo thật: 1/89 = 1.1% (0.2%–6.1%)
+  BenchmarkJava: C loại nhầm cảnh báo thật: 3/89 = 3.4% (1.2%–9.4%)
+  Mã nguồn mở: B và C loại cảnh báo sai: 73/99 = 73.7% (64.3%–81.4%)
+  Mã nguồn mở: B và C loại nhầm cảnh báo thật: 0/13 = 0.0% (0.0%–22.8%)
+McNemar chính xác hai phía
+  BenchmarkJava: B so với C: 8 so với 38, p = 9.25e-06
+  Mã nguồn mở: B so với C: 9 so với 10, p = 1

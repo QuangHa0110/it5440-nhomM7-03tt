@@ -280,7 +280,7 @@ Before a model call, the bot looks up a cache keyed by the warning fingerprint, 
 \caption{Bot comment from the end-to-end test on a demonstration Gitea repository, cropped to the first of two warnings. The bot writes its headings in Vietnamese: the title reads ``Security check: 2 warnings to review''. The warning shows the severity, the Semgrep rule message and CWE, the file and line, the LLM explanation, and a short identifier (\emph{Mã}, ``code'') that developers quote in an \texttt{fp} or \texttt{tp} reply.}\label{fig:comment}
 \end{figure*}
 
-\textbf{Safety limits.} PR code is treated as untrusted input, including text that could attempt to influence the classifier. A built-in secret detector masks private keys, access tokens and password assignments before code is sent, and only the snippet and extracted context leave the company. The design separates read access for scanning from permission to comment; separating them inside the Jenkins job is pending review before wider rollout. Company~Z approved in writing that redacted snippets may be sent to the cloud model. Each run records elapsed time and token usage. When the model times out, the token budget is exhausted or the output is invalid, the warning has no valid assessment and stays visible.
+\textbf{Safety limits.} PR code is treated as untrusted input, including text that could attempt to influence the classifier. A built-in secret detector masks private keys, access tokens and password assignments before code is sent, and only the snippet and extracted context leave the company. The design separates read access for scanning from permission to comment; separating them inside the Jenkins job is pending review before wider rollout. Company~Z permitted redacted snippets to be sent to the cloud model. Each run records elapsed time and token usage. When the model times out, the token budget is exhausted or the output is invalid, the warning has no valid assessment and stays visible.
 
 \section{Study Design}
 % Case-study design (empirical standards \cite{acm2020standards}).
@@ -418,7 +418,24 @@ Configuration & 5 & 3/0/2 & 3/0/2 & 0 \\
 
 \textbf{Missed cases.} Each variant wrongly collapsed one of the 107 genuine warnings, and not the same one. The first is a weak TLS configuration (CWE-326): a method builds an HTTP client with an empty trust manager, and that client is in use for calls to a file storage service. B kept it and C collapsed it; C received only the enclosing method, since a configuration rule has no source and sink to follow, and so could not see whether the client was used. The second is a hard-coded secret (CWE-798) on a commented-out line whose value is still used in another configuration file. B collapsed it and C answered \texttt{unknown}. The window around the line held only comments, and secrets are masked before the call, so the model could not match values across files. In both cases the deciding evidence lay outside the code sent to the model. These causes are inferred from the context sent, as the model's explanations are not available. Two cases support no general claim, but they suggest keeping TLS-configuration and secret warnings visible by default.
 
-Table~\ref{tab:human} separates the two scans. They differ markedly: on the first scan both variants removed about one fifth of the false warnings, while on the second (raw sample) B removed about half. We have not explained this gap; the rule mix differs, as 22 of the 99 warnings of the first scan are one JWT secret rule concentrated in one repository. The low loss of genuine warnings is the most stable result, but it comes with low removal: the filter is safe largely because it rarely collapses. In the first scan, about 60\% of the warnings that each variant labeled \texttt{unknown} were genuine, the same share as in the whole set, so that label did not help reviewers there.
+Figure~\ref{fig:human} shows the pooled rates and Table~\ref{tab:human} separates the two scans. They differ markedly: on the first scan both variants removed about one fifth of the false warnings, while on the second (raw sample) B removed about half. We have not explained this gap; the rule mix differs, as 22 of the 99 warnings of the first scan are one JWT secret rule concentrated in one repository. The low loss of genuine warnings is the most stable result, but it comes with low removal: the filter is safe largely because it rarely collapses. In the first scan, about 60\% of the warnings that each variant labeled \texttt{unknown} were genuine, the same share as in the whole set, so that label did not help reviewers there.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\columnwidth, height=4.2cm, ymin=0, ymax=70, bar width=9pt,
+  symbolic x coords={False warnings,Genuine warnings}, xtick=data, enlarge x limits=0.5,
+  ylabel={Collapsed (\%)}, legend style={font=\footnotesize, at={(0.98,0.98)}, anchor=north east},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize}]
+\addplot+[error bars/.cd, y dir=both, y explicit]
+  coordinates {(False warnings,42.1) += (0,22.8) -= (0,21.0) (Genuine warnings,1.0) += (0,2.4) -= (0,1.0)};
+\addplot+[error bars/.cd, y dir=both, y explicit]
+  coordinates {(False warnings,33.2) += (0,21.4) -= (0,19.0) (Genuine warnings,0.5) += (0,1.4) -= (0,0.5)};
+\legend{B,C}
+\end{axis}
+\end{tikzpicture}
+\caption{Share of warnings collapsed by B and C against human labels, pooled and weighted to 361 warnings, with 95\% bootstrap intervals.}\label{fig:human}
+\end{figure}
 
 \begin{table*}[t]
 \centering
@@ -555,7 +572,7 @@ Merge decision & Human & Human; the bot does not block \\
 \end{tabular}
 \end{table}
 
-\textbf{Adoption cost and conditions.} A run used an estimated 10,000--20,000 tokens per PR and complete Jenkins runs took 5--10 minutes, at most 14. The monetary cost per PR is not known because the model was used under a subscription. Adoption requires a CI server that can reach the code host and the model, written approval to send redacted code to a cloud model, and a repository allowlist.
+\textbf{Adoption cost and conditions.} A run used an estimated 10,000--20,000 tokens per PR and complete Jenkins runs took 5--10 minutes, at most 14. The monetary cost per PR was not measured because the model was used under a subscription; at the public list price of Claude Sonnet~5.5 (USD~2 and~10 per million input and output tokens, December 2026) that token estimate would correspond to roughly USD~0.02--0.20 per PR (the input/output split was not recorded). Adoption requires a CI server that can reach the code host and the model, written approval to send redacted code to a cloud model, and a repository allowlist.
 
 \textbf{Lessons from deployment.} Configuration-based onboarding through one central Jenkins job avoided per-repository setup. One summary comment per PR, updated in place, kept the bot within the normal review flow without blocking merges. Before wider rollout, the company needs the missing change records and rule names, a review of the permissions of each Jenkins step, a check of the conditions for using the ruleset, and a complete record of the configuration.
 
@@ -568,9 +585,9 @@ Company PR warnings lack reference labels and a historical baseline; pre-merge d
 
 \textbf{Internal.} All PRs were observed while the bot was active, so the study describes outcomes after the comment rather than causal effects; a warning may disappear because of unrelated changes. Added CI time, monetary cost per PR, a larger developer survey and the local--cloud model comparison remain unmeasured. LLM answers vary between calls: the labels of 12\% (B) and 22\% (C) of open-source warnings changed across three runs, and stability on company warnings was not measured. The open-source labels come from AI models of one family without human validation.
 
-\textbf{External.} The pilot covers one company, three Java repositories and two weeks, the paired scan covers ten internal repositories of the same company, and variant~C targets Java. BenchmarkJava uses synthetic test code. Both offline evaluations use a different model, ruleset and context window from the company run and cover only injection and path-traversal classes. The model may have seen the benchmark and open-source code during training. Raw records of the company pilot and the paired scan are not public; only an anonymised verdict file of the first scan is released. Hosted models change over time, so later versions may behave differently.
+\textbf{External.} The pilot covers one company, three Java repositories and two weeks, the paired scan covers ten internal repositories of the same company, and variant~C targets Java. BenchmarkJava uses synthetic test code. Both offline evaluations use a different model, ruleset and context window from the company run and cover only injection and path-traversal classes. The model may have seen the benchmark and open-source code during training. Raw records of the paired scan are not public, and the logs of the company pilot no longer exist; only an anonymised verdict file of the first scan is released. Hosted models change over time, so later versions may behave differently.
 
-\textbf{Reliability.} With 17 warnings, confidence intervals are wide. Warnings from the same PR, and the 163 benchmark warnings from 147 test cases, may be dependent, so warning-level intervals and the paired test may overstate precision.
+\textbf{Reliability.} The pilot was an initial exploratory run; with 17 warnings, confidence intervals are wide, and the rates come from PR authors' reactions because no human labels exist for these warnings. Warnings from the same PR, and the 163 benchmark warnings from 147 test cases, may be dependent, so warning-level intervals and the paired test may overstate precision.
 
 \section{Conclusion}
 The deployment documents a working PR-review pipeline at company~Z. RQ1: 22 PRs introduced 17 warnings, averaging 0.77 per PR. RQ2: both variants retained all company warnings; on BenchmarkJava, C achieved higher accuracy and false-warning removal, while B achieved the higher trade-off ratio; on open-source code with AI-assigned labels we detected no difference; on human-labeled scan samples at company~Z, B removed an estimated 42\% of false warnings and C 33\% (intervals include 50\%), with under 2\% of genuine warnings lost. RQ3: 14/17 displayed warnings disappeared before merge, complete Jenkins runs took at most 14 minutes, and four of five interviewed developers wanted to keep using the bot. The next evaluation should establish reference labels for company PR warnings and a historical baseline, verify the changes, measure added CI time and monetary cost, and run the CVE calibration.
