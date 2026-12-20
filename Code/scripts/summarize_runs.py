@@ -13,6 +13,8 @@ import json
 import sys
 from pathlib import Path
 
+from pr_triage.core.console import use_utf8
+
 LABELS = ("likely_true", "likely_false", "unknown")
 
 
@@ -43,4 +45,5 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    use_utf8()
     raise SystemExit(main(sys.argv[1:]))

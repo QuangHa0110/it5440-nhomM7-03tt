@@ -61,8 +61,10 @@ class TriageSteps:
         client: ChatClient,
         cache: VerdictCache | None = None,
         budget: BudgetGuard | None = None,
+        prompt_version: str = PROMPT_VERSION,
     ) -> None:
         self.client = client
+        self.prompt_version = prompt_version
         self.cache = cache or VerdictCache()
         self.budget = budget or BudgetGuard()
 
@@ -77,7 +79,7 @@ class TriageSteps:
             finding_id=f.finding_id,
             variant=b.variant,
             model_id=cfg.model,
-            prompt_version=PROMPT_VERSION,
+            prompt_version=self.prompt_version,
             label=label,
             tokens_in=state.get("tokens_in", 0),
             tokens_out=state.get("tokens_out", 0),
@@ -90,7 +92,7 @@ class TriageSteps:
         key = cache_key(
             f.fingerprint,
             b.bundle_hash,
-            PROMPT_VERSION,
+            self.prompt_version,
             cfg.model,
             {"t": cfg.temperature, "seed": cfg.seed, "max": cfg.max_tokens},
         )
@@ -109,7 +111,7 @@ class TriageSteps:
 
     def build_prompt(self, state: TriageState) -> TriageState:
         redacted = _redact_bundle(state["bundle"])
-        return {"messages": build_messages(state["finding"], redacted)}
+        return {"messages": build_messages(state["finding"], redacted, self.prompt_version)}
 
     def call_model(self, state: TriageState) -> TriageState:
         attempts = state.get("attempts", 0) + 1
@@ -172,8 +174,9 @@ class PlainTriageEngine:
         client: ChatClient,
         cache: VerdictCache | None = None,
         budget: BudgetGuard | None = None,
+        prompt_version: str = PROMPT_VERSION,
     ) -> None:
-        self.steps = TriageSteps(client, cache, budget)
+        self.steps = TriageSteps(client, cache, budget, prompt_version)
 
     def triage(self, finding: Finding, bundle: ContextBundle) -> Verdict:
         st: TriageState = {"finding": finding, "bundle": bundle}
@@ -200,8 +203,9 @@ class TriageEngine:
         client: ChatClient,
         cache: VerdictCache | None = None,
         budget: BudgetGuard | None = None,
+        prompt_version: str = PROMPT_VERSION,
     ) -> None:
-        self.steps = TriageSteps(client, cache, budget)
+        self.steps = TriageSteps(client, cache, budget, prompt_version)
         self._graph = self._build()
 
     def _build(self) -> Any:

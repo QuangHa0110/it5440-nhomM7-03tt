@@ -145,6 +145,7 @@ class ContextBundle:
     sanitizers: tuple[str, ...] = ()
     missing: tuple[str, ...] = ()
     extract_ms: int = 0
+    facts: tuple[str, ...] = ()  # mô tả giá trị bị che, không chứa giá trị (bộ lọc v2)
 
 
 @dataclass(frozen=True)

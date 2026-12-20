@@ -48,4 +48,4 @@ Kênh định tuyến của các webhook này là `webhook` (`PR_TRIAGE_ROUTES=w
 
 ## Chưa kiểm chứng
 
-Bộ chuyển đổi GitLab, Gitea, Bitbucket mới chạy với máy chủ giả theo tài liệu API, chưa với máy chủ thật (TD-8). Riêng Bitbucket Server, các đường REST ngoài webhook (merge-base, activities, raw) viết theo hiểu biết về API 1.0 chứ chưa đối chiếu được với trang tham chiếu chính thức.
+Gitea và GitLab đã chạy với máy chủ thật trong Docker ([lần chạy 23/11](test-records/2026-11-23/results/e2e-scm-and-jenkins.md)). Bitbucket mới chạy với máy chủ giả theo tài liệu API (TD-8). Riêng Bitbucket Server, các đường REST ngoài webhook (merge-base, activities, raw) viết theo hiểu biết về API 1.0 chứ chưa đối chiếu được với trang tham chiếu chính thức.

@@ -2,7 +2,7 @@
 
 - **Status:** accepted (2026-11-19)
 - **Người quyết định:** hadvq
-- **Liên quan:** [ADR 0005](0005-dung-lai-ma-nguon-mo.md) (hoãn D1 phần FindSecBugs), [ADR 0011](0011-dau-van-tay-va-so-head-base.md), kế hoạch [P15](../plans/done/2026-11-19-p15-semgrep-bo-luat-co-san.md), nợ TD-2
+- **Liên quan:** [ADR 0005](0005-dung-lai-ma-nguon-mo.md) (hoãn D1 phần FindSecBugs), [ADR 0011](0011-dau-van-tay-va-so-head-base.md), kế hoạch P15, nợ TD-2
 - **Đánh số lại 2026-11-21:** trước đây là ADR 0015. Các số 0015 đến 0017 đã được đợt đánh giá nguồn mở giữ chỗ ngoài repo, nên ADR này đổi sang 0019 trước khi đưa vào `dev`.
 
 ## Bối cảnh

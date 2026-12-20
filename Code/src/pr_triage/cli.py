@@ -14,11 +14,13 @@ from pathlib import Path
 from pr_triage import __version__
 from pr_triage.bot import FeedbackCollector, choose_sink, resolve_states
 from pr_triage.core.alias import Aliaser
+from pr_triage.core.console import use_utf8
 from pr_triage.core.errors import ScanError, ScmError
 from pr_triage.core.models import HumanLabel, PrRef, RunMode, TriageResult, Variant
 from pr_triage.core.ports import ScmPort, StorePort
 from pr_triage.pipeline import result_io
-from pr_triage.pipeline.build import BuildOptions, build_pipeline
+from pr_triage.pipeline.build import BuildOptions, LlmCacheError, build_pipeline
+from pr_triage.pipeline.gitrepo import GitError
 from pr_triage.pipeline.replay import plan_replay
 
 
@@ -62,6 +64,19 @@ def _common(p: argparse.ArgumentParser) -> None:
         choices=["B,C", "B", "C", "none"],
         default="B,C",
         help="cách gọi LLM; none = chỉ quét (cách A)",
+    )
+    p.add_argument(
+        "--filter",
+        choices=["v1", "v2"],
+        default="v1",
+        dest="filter_version",
+        help="v2 (thử nghiệm): mô tả secret bị che, gọi B trước và chỉ gọi C khi B chưa rõ",
+    )
+    p.add_argument("--llm-cache", help="thư mục lưu nhận định của mô hình để chạy lại")
+    p.add_argument(
+        "--llm-replay",
+        action="store_true",
+        help="chỉ dùng nhận định đã lưu trong --llm-cache, không gọi mô hình",
     )
 
 
@@ -175,6 +190,9 @@ def _opts(args: argparse.Namespace, mode: RunMode) -> BuildOptions:
         "snippet_radius": args.snippet_radius,
         "secrets": not args.no_secrets,
         "budget_pr_tokens": args.budget_pr_tokens,
+        "llm_cache": args.llm_cache,
+        "llm_replay": args.llm_replay,
+        "filter_version": args.filter_version,
         "variants": ()
         if args.variants == "none"
         else tuple(Variant(v) for v in args.variants.split(",")),
@@ -461,13 +479,14 @@ def _feedback(args: argparse.Namespace) -> int:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    use_utf8()
     if os.environ.get("PR_TRIAGE_NO_DOTENV") != "1":
         load_dotenv()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     args = parser().parse_args(argv)
     try:
         return _dispatch(args)
-    except (ScanError, ScmError) as exc:
+    except (ScanError, ScmError, LlmCacheError, GitError) as exc:
         print(f"LỖI: {exc}", file=sys.stderr)
         return 2
 

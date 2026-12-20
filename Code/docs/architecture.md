@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Trạng thái | Đã được người dùng duyệt (2026-11-13). Đã hiện thực P01 đến P12 (gồm GitHub App, xem [github-app.md](github-app.md)), xem [kế hoạch](plans/done/) và [devlog](devlog/) |
-| Phạm vi | Hệ thống chạy tại công ty Z và luồng đánh giá ngoại tuyến. Căn cứ: [proposal](project/proposal-llm-loc-canh-bao-pr.md) |
+| Trạng thái | Đã được người dùng duyệt (2026-11-13). Đã hiện thực P01 đến P12 (gồm GitHub App, xem [github-app.md](github-app.md)) |
+| Phạm vi | Hệ thống chạy tại công ty Z và luồng đánh giá ngoại tuyến. Căn cứ: [proposal](../../Reference/Literature_Review/proposal-llm-loc-canh-bao-pr.md) |
 | Sơ đồ | Nguồn PlantUML ở [diagrams/](diagrams/), bản render ở `diagrams/out/`. Render lại bằng `make diagrams` |
 
 Tài liệu này trả lời: hệ thống gồm những phần nào, phần nào tự viết và phần nào dùng lại, dữ liệu đi đâu, và điều gì còn phải quyết. Mục 12 liệt kê các giả định chưa được Z xác nhận.
@@ -52,7 +52,7 @@ Nhóm không viết lại những phần đã có. Bảng dưới tách rõ ba m
 | SARIF 2.1.0 | Định dạng trao đổi giữa công cụ quét và phần còn lại | Mọi bộ chuyển đổi công cụ quét trả về SARIF |
 | tree-sitter | Phân tích cú pháp để trích ngữ cảnh | Hỗ trợ nhiều ngôn ngữ, không cần build |
 | Ollama hoặc vLLM | Máy chủ mô hình tại chỗ, API kiểu OpenAI | Một client duy nhất dùng được cho cả tại chỗ và cloud |
-| gitleaks hoặc detect-secrets | Che secret trong đoạn mã trước khi gửi cho LLM | Chọn một trong hai khi cài đặt |
+| gitleaks hoặc detect-secrets | Che secret trong đoạn mã trước khi gửi cho LLM | Dự kiến ban đầu, **không dùng**; mã hiện có bộ mẫu riêng trong `core/secrets.py` |
 | scipy, statsmodels, scikit-learn | Wilson, McNemar, kappa, bootstrap | Không tự viết công thức thống kê |
 | Vul4J | 30 cặp bản lỗi và bản vá cho RQ4 | Theo proposal |
 
@@ -209,7 +209,7 @@ Nguồn: [05-seq-triage.puml](diagrams/05-seq-triage.puml).
 - **Chống chèn lệnh qua mã.** Mã nằm trong khối dữ liệu có phân cách, chỉ dẫn nằm ngoài. Mô hình không có công cụ. Hậu quả xấu nhất của một lần chèn lệnh thành công là một cảnh báo bị thu gọn, và nó vẫn mở ra xem được.
 - **Tái lập.** `temperature` bằng 0, `seed` cố định khi mô hình hỗ trợ. Độ dao động vẫn được đo bằng cách chạy lại ba lần trên 50 cảnh báo.
 - **Cache.** Khóa là băm của dấu vân tay, băm ngữ cảnh, phiên bản prompt, mã mô hình và tham số. Khi PR được cập nhật mà ngữ cảnh của một cảnh báo không đổi, nhận định cũ được dùng lại. Các lần chạy đo độ dao động tắt cache.
-- **Ngân sách.** Có trần cho mỗi ngày và cho mỗi PR. Mọi lần gọi ghi số token, chi phí và thời gian.
+- **Ngân sách.** Thiết kế có trần cho mỗi ngày và cho mỗi PR. Hiện trần ngày chỉ giữ trong bộ nhớ, và ở GitHub App trần mỗi PR cộng dồn mọi PR (TD-4); chi phí tiền chưa được ghi. Xem [lỗi đã biết](trang-thai-chuc-nang.md#lỗi-đã-biết).
 
 ## 9. Mô hình dữ liệu
 

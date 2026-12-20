@@ -22,6 +22,7 @@ class DisplayPolicy:
     collapse_false: bool = True
     min_severity: str = "low"
     max_findings: int = 1000
+    fallback: Variant | None = None  # dùng nhận định này khi cách chính trả "chưa rõ"
 
     def select(self, findings: Sequence[Finding]) -> tuple[list[Finding], int]:
         """Lọc theo mức độ tối thiểu, sắp giảm dần, cắt theo giới hạn. Trả về (chọn, số bị ẩn)."""
@@ -41,6 +42,10 @@ class DisplayPolicy:
         out: list[DisplayedAlert] = []
         for f in findings:
             v = by_key.get((f.finding_id, self.variant))
+            shown_variant = self.variant
+            alt = by_key.get((f.finding_id, self.fallback)) if self.fallback else None
+            if v is not None and alt is not None and unresolved(v) and conclusive(alt):
+                v, shown_variant = alt, alt.variant
             collapse = (
                 self.collapse_false
                 and self.variant is not Variant.A
@@ -53,11 +58,20 @@ class DisplayPolicy:
                     run_id=run_id,
                     finding_id=f.finding_id,
                     shown_as=ShownAs.COLLAPSED if collapse else ShownAs.EXPANDED,
-                    displayed_variant=self.variant,
+                    displayed_variant=shown_variant,
                     short_code=codes[f.finding_id],
                 )
             )
         return out
+
+
+def unresolved(v: Verdict) -> bool:
+    """Mô hình đã trả lời và trả "chưa rõ" (không tính lỗi gọi hoặc hết ngân sách)."""
+    return v.label is VerdictLabel.UNKNOWN and v.error is None
+
+
+def conclusive(v: Verdict) -> bool:
+    return v.label in (VerdictLabel.LIKELY_TRUE, VerdictLabel.LIKELY_FALSE) and v.error is None
 
 
 def short_codes(ids: Sequence[str]) -> dict[str, str]:

@@ -4,14 +4,13 @@
 
 Học phần IT5440 Nguyên lý và kỹ thuật phân tích chương trình, học kỳ 2026.1, ĐHBK Hà Nội.
 
-Hướng TT: áp dụng các kỹ thuật phân tích chương trình hướng bảo mật vào hoạt động phát triển phần mềm của một doanh nghiệp (gọi là **công ty Z**), đánh giá hiệu quả triển khai và viết báo cáo đủ điều kiện đăng arXiv. Nội dung triển khai cụ thể sẽ do nhóm thống nhất.
+Mã nguồn công cụ `pr_triage` phiên bản 1.0.0: quét pull request bằng Semgrep, lấy cảnh báo mới, dùng LLM nhận định và ghi một bình luận. Đã chạy thử hai tuần tại một doanh nghiệp (gọi là **công ty Z**). Tổng quan bài nộp ở [README gốc](../README.md).
 
 ## Tài liệu
 
 | Tài liệu | Nội dung |
 |---|---|
 | [Mục lục tài liệu](docs/README.md) | Thiết kế, quy trình phát triển và hồ sơ kiểm thử |
-| [Tài liệu đề tài](docs/project/README.md) | Proposal hiện hành, yêu cầu môn học, khảo sát và bản nháp |
 | [GitHub App](docs/github-app.md), [Jenkins](deploy/jenkins/README.md), [demo](docs/demo.md) | Cài đặt, vận hành và chạy thử |
 
 ## Chạy thử
@@ -32,30 +31,15 @@ Với dữ liệu của công ty Z, chỉ dùng mô hình tại chỗ hoặc khi
 ## Cấu trúc thư mục
 
 ```
-src/pr_triage/   mã: scan, normalize, context, llm, bot, evaluation, cli
-tests/           kiểm thử, dữ liệu giả ở tests/fixtures/
-configs/         luật Semgrep, prompt, schema, manifest khóa cho eval
-deploy/          cấu hình triển khai GitHub App và Jenkins
-data/            dữ liệu chạy, không commit
-reports/         số liệu ẩn danh, bài báo (LaTeX), slide
-docs/            proposal và tài liệu môn học, ADR, kế hoạch, nhật ký kỹ thuật
+src/pr_triage/   mã: scan, normalize, context, llm, pipeline, bot, scm, store, app, triggers, evaluation, cli
+tests/           kiểm thử tự động
+configs/         luật Semgrep, prompt, schema, manifest khóa cho phép đo
+demo/            kịch bản demo
+deploy/          triển khai GitHub App và Jenkins
+docs/            kiến trúc, ADR, hướng dẫn vận hành, hồ sơ kiểm thử
+scripts/         tải bộ luật, dựng demo
 ```
 
-## Quy tắc của repo
+## Quy tắc của kho
 
-Repo đang ở chế độ **public**:
-
-- **Không commit** tên công ty Z, tên dự án nội bộ, đoạn mã nguồn, đường dẫn nội bộ hay kết quả quét thô. Kết quả thô để trong `data/raw/` hoặc `data/company/`, hai thư mục này đã nằm trong `.gitignore`.
-- **Không bao giờ commit secret.** Secret tìm thấy khi quét chỉ báo riêng cho công ty để thu hồi.
-- Không commit PDF bài báo, tài liệu của giảng viên hay danh sách học viên.
-- Nhánh: `main` (release candidate, tag `vX.Y.Z`), `dev` (phát triển chung), nhánh cá nhân `{tên dev}/{slug}/{nội dung}` mở PR vào `dev`. Chi tiết: [docs/git-workflow.md](docs/git-workflow.md).
-- Sau khi clone: `make setup` (môi trường uv và pre-commit). Trước khi mở PR: `make check`.
-
-## Mốc thời gian
-
-| Thời gian | Mốc |
-|---|---|
-| Tuần 4–5/11/2026 | Chốt nhóm và đề tài |
-| Tuần 18–19/11/2026 | Báo cáo lần 1: xong ít nhất 2/4 nội dung |
-| Tuần 25–26/11/2026 | Báo cáo lần 2: xong ít nhất 3/4 nội dung |
-| Tháng 12/2026 | Hoàn thiện, nộp sản phẩm và bảo vệ |
+Kho **công khai**: không commit tên công ty Z, tên dự án nội bộ, mã nguồn, đường dẫn nội bộ, kết quả quét thô hay secret. Secret tìm thấy khi quét chỉ báo riêng cho công ty để thu hồi. Quy trình nhánh: [docs/git-workflow.md](docs/git-workflow.md).

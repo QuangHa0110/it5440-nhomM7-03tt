@@ -7,6 +7,7 @@ import hashlib
 from pr_triage.core.models import ContextBundle, Finding, Variant
 
 PROMPT_VERSION = "v1"
+PROMPT_V2 = "v2"
 
 SYSTEM = """You are a security code reviewer triaging ONE static-analysis alert.
 Decide whether the alert is a real vulnerability using ONLY the code given in the DATA block.
@@ -29,11 +30,27 @@ Reply with ONE JSON object and nothing else:
  "evidence": [{"file": "<path>", "line": <int>, "note": "<text>"}], "missing_context": ["<text>"]}"""
 
 
+_SECRET_RULES = """- For hard-coded credential alerts (CWE-798) the attacker-input test does not apply. Use these instead:
+  - The value is hidden on purpose and shown as [REDACTED]. Lines named "hidden value" describe it and
+    were computed by the tool, so trust them. Never answer "unknown" only because the value is hidden.
+  - "likely_false": the hidden text is a variable, call or other expression rather than a literal; or it
+    is a user-interface message, a key or variable name, or a placeholder; or the literal is used only
+    in test code or documentation and is not used by non-test files.
+  - "likely_true": a literal value that works as a credential, key or token in application source,
+    scripts or configuration that can be deployed. A short or weak default password still counts.
+  - "unknown": the description and the code shown support neither of the two.
+"""
+_ANCHOR = '- "evidence" must cite'
+SYSTEM_V2 = SYSTEM.replace(_ANCHOR, _SECRET_RULES + _ANCHOR)
+
+
 def _numbered(text: str, start: int) -> str:
     return "\n".join(f"{start + i:>5}| {line}" for i, line in enumerate(text.splitlines()))
 
 
-def build_messages(finding: Finding, bundle: ContextBundle) -> list[dict[str, str]]:
+def build_messages(
+    finding: Finding, bundle: ContextBundle, version: str = PROMPT_VERSION
+) -> list[dict[str, str]]:
     nonce = hashlib.sha256((bundle.bundle_hash + finding.finding_id).encode()).hexdigest()[:12]
     open_tag, close_tag = f"<<<DATA {nonce}", f"DATA {nonce}>>>"
     parts = [
@@ -50,12 +67,13 @@ def build_messages(finding: Finding, bundle: ContextBundle) -> list[dict[str, st
         parts.append(f"sensitive sink: {bundle.sink or 'not identified'}")
         parts.append(f"sanitizer candidates: {', '.join(bundle.sanitizers) or 'none found'}")
         parts.append(f"known gaps: {'; '.join(bundle.missing) or 'none'}")
+    parts += [f"hidden value: {x}" for x in bundle.facts]
     for s in bundle.slices:
         parts.append(f"--- {s.file} lines {s.start}-{s.end} (role: {s.role}) ---")
         parts.append(_numbered(s.text, s.start))
     parts.append(close_tag)
     return [
-        {"role": "system", "content": SYSTEM},
+        {"role": "system", "content": SYSTEM_V2 if version == PROMPT_V2 else SYSTEM},
         {"role": "user", "content": "\n".join(parts)},
     ]
 

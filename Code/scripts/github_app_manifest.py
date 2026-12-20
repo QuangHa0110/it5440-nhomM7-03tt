@@ -14,6 +14,8 @@ import stat
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from pr_triage.core.console import use_utf8
+
 MANIFEST = Path(__file__).resolve().parents[1] / "deploy" / "github-app-manifest.json"
 
 
@@ -101,4 +103,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    use_utf8()
     raise SystemExit(main())
