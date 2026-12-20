@@ -1,0 +1,124 @@
+truy_van	arxiv	ngay_dang	tieu_de	quyet_dinh
+Q1	2612.12419v1	2026-12-08	A Typestate-Guided Agent with Multi-Dimensional Kernel Knowledge for Cost-Effective Bug Detection	loại theo tiêu đề
+Q1	2610.34928v2	2026-10-26	Beyond Compilation Feedback: Refining Vulnerability Checkers with Program-Analysis Evidence	loại theo tiêu đề
+Q1	2610.32876v1	2026-10-23	Trusting the Tool: Asymmetric Deference of LLM Vulnerability Auditors to Static-Analysis Evidence	giữ
+Q1	2610.30184v1	2026-10-20	Self-Evolving Static Analysis via LLM Pseudo-Labeling	loại theo tiêu đề
+Q1	2610.23035v1	2026-10-16	VulnSAGE: Adjudicating SAST Reports by Connecting LLM Reasoning to Program Structure	giữ
+Q1	2610.21309v2	2026-10-15	Combining LLM and Dynamic Analysis for Universal Testing of Static Application Security Testing Tools	loại theo tiêu đề
+Q1	2610.11801v1	2026-10-08	ObliVul: Alert-Conditioned Safety Obligation Modeling and Bidirectional Counterfactual Validation for Code Vulnerability Detection	loại theo tiêu đề
+Q1	2608.14303v1	2026-08-14	Detecting Contaminated Code-Generation Prompt Batches via Influence Functions	loại theo tiêu đề
+Q1	2608.09181v2	2026-08-10	Memoir: Learning, Verifying, and Evolving False-Positive Memories for Static Application Security Testing Tools	loại sau khi đọc tóm tắt
+Q1	2607.09979v1	2026-07-10	Using LLMs to Adjudicate Static-Analysis Alerts with Error Reduction Techniques	giữ
+Q1	2609.04216v1	2026-06-22	Engineering as Code: Bringing Software Engineering Methodology to Engineering Design	loại theo tiêu đề
+Q1	2606.19149v2	2026-06-17	OpenAnt: LLM-Powered Vulnerability Discovery Through Code Decomposition, Adversarial Verification, and Dynamic Testing	loại theo tiêu đề
+Q1	2606.15122v2	2026-06-13	The Hitchhiker's Guide to Program Analysis, Part III: Mostly Harmless LLMs	giữ
+Q1	2606.11672v1	2026-06-10	Can Open-Source LLM Agents Replace Static Application Security Testing Tools? An Empirical Assessment	loại theo tiêu đề
+Q1	2605.27531v1	2026-05-26	Agentic Separation Logic Specification Synthesis	loại theo tiêu đề
+Q1	2605.15097v3	2026-05-14	Veritas: Grounding LLM Agents for Reliable Vulnerability Reasoning over Stripped Binaries	loại theo tiêu đề
+Q1	2605.11163v1	2026-05-11	Benchmarking LLM-Based Static Analysis for Secure Smart Contract Development: Reliability, Limitations, and Potential Hybrid Solutions	loại theo tiêu đề
+Q1	2605.04000v2	2026-05-05	Mitigating False Positives in Static Memory Safety Analysis of Rust Programs via Reinforcement Learning	loại theo tiêu đề
+Q1	2605.03943v1	2026-05-05	Beyond Rules: LLM-Powered Linting for Quantum Programs	loại theo tiêu đề
+Q1	2605.01885v1	2026-05-03	QASecClaw: A Multi-Agent LLM Approach for False Positive Reduction in Static Application Security Testing	loại sau khi đọc tóm tắt
+Q1	2604.27001v1	2026-04-29	An Empirical Security Evaluation of LLM-Generated Cryptographic Rust Code	loại theo tiêu đề
+Q1	2604.21282v1	2026-04-23	Strategic Heterogeneous Multi-Agent Architecture for Cost-Effective Code Vulnerability Detection	loại theo tiêu đề
+Q1	2604.20202v1	2026-04-22	Hallucination Inspector: A Fact-Checking Judge for API Migration	loại theo tiêu đề
+Q1	2604.17860v3	2026-04-20	TitanCA: Lessons from Orchestrating LLM Agents to Discover 100+ CVEs	loại theo tiêu đề
+Q1	2604.13764v1	2026-04-15	RealVuln: Benchmarking Rule-Based, General-Purpose LLM, and Security-Specialized Scanners on Real-World Code	loại sau khi đọc tóm tắt
+Q1	2604.11107v1	2026-04-13	AnomalyGen: Enhancing Log-Based Anomaly Detection with Code-Guided Data Augmentation	loại theo tiêu đề
+Q1	2604.06633v1	2026-04-08	Argus: Reorchestrating Static Analysis via a Multi-Agent Ensemble for Full-Chain Security Vulnerability Detection	loại theo tiêu đề
+Q1	2604.05130v1	2026-04-06	A Multi-Agent Framework for Automated Exploit Generation with Constraint-Guided Comprehension and Reflection	loại theo tiêu đề
+Q1	2603.22853v1	2026-03-24	Agent Audit: A Security Analysis System for LLM Agent Applications	loại theo tiêu đề
+Q1	2603.01154v2	2026-03-01	vEcho: A Paradigm Shift from Vulnerability Verification to Proactive Discovery with Large Language Models	loại theo tiêu đề
+Q1	2602.09774v2	2026-02-10	QRS: A Rule-Synthesizing Neuro-Symbolic Triad for Autonomous Vulnerability Discovery	loại theo tiêu đề
+Q1	2602.03271v1	2026-02-03	LogicScan: An LLM-driven Framework for Detecting Business Logic Vulnerabilities in Smart Contracts	loại theo tiêu đề
+Q1	2601.22706v1	2026-01-30	RealSec-bench: A Benchmark for Evaluating Secure Code Generation in Real-World Repositories	loại theo tiêu đề
+Q1	2601.19239v2	2026-01-27	LLM-based Vulnerability Detection at Project Scale: An Empirical Study	loại theo tiêu đề
+Q1	2601.18844v1	2026-01-26	Reducing False Positives in Static Bug Detection with LLMs: An Empirical Study in Industry	đã có trong danh mục
+Q1	2601.17833v1	2026-01-25	An Effective and Cost-Efficient Agentic Framework for Ethereum Smart Contract Auditing	loại theo tiêu đề
+Q1	2601.09873v2	2026-01-14	Beyond Strict Rules: Assessing the Effectiveness of Large Language Models for Code Smell Detection	loại theo tiêu đề
+Q1	2601.06177v1	2026-01-07	AutoVulnPHP: LLM-Powered Two-Stage PHP Vulnerability Detection and Automated Localization	loại theo tiêu đề
+Q1	2601.02941v1	2026-01-06	SastBench: A Benchmark for Testing Agentic SAST Triage	loại sau khi đọc tóm tắt
+Q1	2601.00559v1	2026-01-02	Cracking IoT Security: Can LLMs Outsmart Static Analysis Tools?	loại theo tiêu đề
+Q1	2511.04023v1	2025-11-06	LLM-Driven Adaptive Source-Sink Identification and False Positive Mitigation for Static Analysis	loại sau khi đọc tóm tắt
+Q1	2510.17919v1	2025-10-20	ParaVul: A Parallel Large Language Model and Retrieval-Augmented Framework for Smart Contract Vulnerability Detection	loại theo tiêu đề
+Q1	2510.12186v1	2025-10-14	iCodeReviewer: Improving Secure Code Review with Mixture of Prompts	giữ
+Q1	2510.02534v1	2025-10-02	ZeroFalse: Improving Precision in Static Analysis with LLMs	đã có trong danh mục
+Q1	2509.15433v3	2025-09-18	LLM-Driven SAST-Genius: A Hybrid Static Analysis Framework for Comprehensive and Actionable Security	loại sau khi đọc tóm tắt
+Q1	2509.16275v1	2025-09-18	SecureFixAgent: A Hybrid LLM Agent for Automated Python Static Vulnerability Repair	loại theo tiêu đề
+Q1	2509.13023v1	2025-09-16	Validating Solidity Code Defects using Symbolic and Concrete Execution powered by Large Language Models	loại theo tiêu đề
+Q1	2509.11787v5	2025-09-15	CodeCureAgent: Automatic Classification and Repair of Static Analysis Warnings	giữ
+Q1	2508.01351v2	2025-08-02	NATLM: Detecting Defects in NFT Smart Contracts Leveraging LLM	loại theo tiêu đề
+Q1	2507.20674v3	2025-07-28	LLM-Based Repair of Static Nullability Errors	loại theo tiêu đề
+Q1	2506.16899v2	2025-06-20	Towards Effective Complementary Security Analysis using Large Language Models	giữ
+Q1	2505.15242v2	2025-05-21	Adaptive Plan-Execute Framework for Smart Contract Security Auditing	loại theo tiêu đề
+Q1	2505.11677v1	2025-05-16	Enhancing Code Quality with Generative AI: Boosting Developer Warning Compliance	loại theo tiêu đề
+Q1	2504.11711v3	2025-04-16	The Hitchhiker's Guide to Program Analysis, Part II: Deep Thoughts by LLMs	loại sau khi đọc tóm tắt
+Q1	2504.04699v2	2025-04-07	R2Vul: Learning to Reason about Software Vulnerabilities with Reinforcement Learning and Structured Reasoning Distillation	loại theo tiêu đề
+Q1	2503.09433v2	2025-03-12	CASTLE: Benchmarking Dataset for Static Code Analyzers and LLMs towards CWE Detection	loại theo tiêu đề
+Q1	2503.09002v3	2025-03-12	KNighter: Transforming Static Analysis with LLM-Synthesized Checkers	loại theo tiêu đề
+Q1	2502.13167v1	2025-02-17	SmartLLM: Smart Contract Auditing using Custom Generative AI	loại theo tiêu đề
+Q1	2411.03079v2	2024-11-05	Utilizing Precise and Complete Code Context to Guide LLM in Automatic False Positive Mitigation	đã có trong danh mục
+Q1	2407.16235v1	2024-07-23	Comparison of Static Application Security Testing Tools and Large Language Models for Repo-level Vulnerability Detection	loại theo tiêu đề
+Q1	2407.11279v1	2024-07-15	Static Detection of Filesystem Vulnerabilities in Android Systems	loại theo tiêu đề
+Q1	2402.16043v2	2024-02-25	LuaTaint: A Static Analysis System for Web Configuration Interface Vulnerability of Internet of Things Devices	loại theo tiêu đề
+Q1	2401.16310v6	2024-01-29	An Insight into Security Code Review with LLMs: Capabilities, Obstacles, and Influential Factors	loại sau khi đọc tóm tắt
+Q1	2311.04448v4	2023-11-08	Boosting Static Resource Leak Detection via LLM-based Resource-Oriented Intention Inference	loại theo tiêu đề
+Q1	2310.18532v2	2023-10-27	SkipAnalyzer: A Tool for Static Code Analysis with Large Language Models	loại sau khi đọc tóm tắt
+Q1	2309.12938v1	2023-09-22	Frustrated with Code Quality Issues? LLMs can Help!	loại theo tiêu đề
+Q1	2308.03314v3	2023-08-07	GPTScan: Detecting Logic Vulnerabilities in Smart Contracts by Combining GPT with Program Analysis	loại theo tiêu đề
+Q2	2612.03789v1	2026-12-02	Guard: Robust Detection of Hardcoded Secrets in Ansible Playbooks	loại theo tiêu đề
+Q2	2611.30453v1	2026-11-23	PLATRS: A Lattice-Based Linkable Accountable Ring Signature for Permissioned Blockchains	loại theo tiêu đề
+Q2	2611.28168v1	2026-11-20	SecretSifter: A Runtime Secret-Detection Engine for Live Web Traffic	loại theo tiêu đề
+Q2	2611.23208v1	2026-11-17	Distortion-Free Semantic Watermarks for Black-Box Generative Models	loại theo tiêu đề
+Q2	2608.04523v1	2026-08-05	Checked-In Secret Detection: Strings Are All You Need	loại sau khi đọc tóm tắt
+Q2	2607.12428v2	2026-07-14	Trust but Verify? Uncovering the Security Debt of Autonomous Coding Agents	loại theo tiêu đề
+Q2	2607.12089v1	2026-07-13	Cross-Cutting Security Analysis of LLM-Generated Code via Metamorphic Testing and Association Rule Mining	loại theo tiêu đề
+Q2	2605.06910v1	2026-05-07	Benchmarking Large Language Models for IoC Recovery under Adversarial Code Obfuscation and Encryption	loại theo tiêu đề
+Q2	2605.00314v1	2026-05-01	Semia: Auditing Agent Skills via Constraint-Guided Representation Synthesis	loại theo tiêu đề
+Q2	2604.01052v1	2026-04-01	VibeGuard: A Security Gate Framework for AI-Generated Code	loại theo tiêu đề
+Q2	2601.22946v1	2026-01-30	From Data Leak to Secret Misses: The Impact of Data Leakage on Secret Detection Models	loại theo tiêu đề
+Q2	2512.17363v3	2025-12-19	What You Trust Is Insecure: Demystifying How Developers (Mis)Use Trusted Execution Environments in Practice	loại theo tiêu đề
+Q2	2511.03898v1	2025-11-05	Secure Code Generation at Scale with Reflexion	loại theo tiêu đề
+Q2	2510.18601v1	2025-10-21	Evaluating Large Language Models in detecting Secrets in Android Apps	loại theo tiêu đề
+Q2	2510.03761v2	2025-10-04	You Have Been LaTeXpOsEd: A Systematic Analysis of Information Leakage in Preprint Archives Using Large Language Models	loại theo tiêu đề
+Q2	2509.09036v1	2025-09-10	Extended Version: It Should Be Easy but... New Users Experiences and Challenges with Secret Management Tools	loại theo tiêu đề
+Q2	2509.04328v1	2025-09-04	FaaSGuard: Secure CI/CD for Serverless Applications -- An OpenFaaS Case Study	loại theo tiêu đề
+Q2	2509.04091v2	2025-09-04	Revisiting Third-Party Library Detection: A Ground Truth Dataset and Its Implications Across Security Tasks	loại theo tiêu đề
+Q2	2508.04448v1	2025-08-06	Large Language Models Versus Static Code Analysis Tools: A Systematic Benchmark for Vulnerability Detection	loại theo tiêu đề
+Q2	2506.13090v1	2025-06-16	Detecting Hard-Coded Credentials in Software Repositories via LLMs	loại sau khi đọc tóm tắt
+Q2	2505.08544v1	2025-05-13	ROSA: Finding Backdoors with Fuzzing	loại theo tiêu đề
+Q2	2504.18784v2	2025-04-26	Secret Breach Detection in Source Code with Large Language Models	loại theo tiêu đề
+Q2	2502.01020v1	2025-02-03	RiskHarvester: A Risk-based Tool to Prioritize Secret Removal Efforts in Software Artifacts	loại sau khi đọc tóm tắt
+Q2	2501.07805v1	2025-01-14	How Far are App Secrets from Being Stolen? A Case Study on Android	loại theo tiêu đề
+Q2	2412.10922v2	2024-12-14	Automatically Detecting Checked-In Secrets in Android Apps: How Far Are We?	loại theo tiêu đề
+Q2	2412.01073v1	2024-12-02	TRUST: A Toolkit for TEE-Assisted Secure Outsourced Computation over Integers	loại theo tiêu đề
+Q2	2410.23657v4	2024-10-31	Secret Leak Detection in Software Issue Reports using LLMs: A Comprehensive Evaluation	loại theo tiêu đề
+Q2	2403.19072v2	2024-03-28	AssetHarvester: A Static Analysis Tool for Detecting Secret-Asset Pairs in Software Artifacts	loại theo tiêu đề
+Q2	2309.07639v2	2023-09-14	Your Code Secret Belongs to Me: Neural Code Completion Tools Can Memorize Hard-Coded Credentials	loại theo tiêu đề
+Q2	2307.09317v1	2023-07-18	Measuring the Leakage and Exploitability of Authentication Secrets in Super-apps: The WeChat Case	loại theo tiêu đề
+Q2	2307.03958v1	2023-07-08	Secrets Revealed in Container Images: An Internet-wide Study on Occurrence and Impact	loại theo tiêu đề
+Q2	2307.00714v1	2023-07-03	A Comparative Study of Software Secrets Reporting by Secret Detection Tools	giữ
+Q2	2306.17719v1	2023-06-30	Detection-Recovery and Detection-Refutation Gaps via Reductions from Planted Clique	loại theo tiêu đề
+Q2	2304.02102v1	2023-04-04	Towards Automated Detection of Single-Trace Side-Channel Vulnerabilities in Constant-Time Cryptographic Code	loại theo tiêu đề
+Q2	2303.06729v1	2023-03-12	SecretBench: A Dataset of Software Secrets	loại sau khi đọc tóm tắt
+Q2	2302.01024v1	2023-02-02	SSO-Monitor: Fully-Automatic Large-Scale Landscape, Security, and Privacy Analyses of Single Sign-On in the Wild	loại theo tiêu đề
+Q2	2211.06213v3	2022-11-11	Pushed by Accident: A Mixed-Methods Study on Strategies of Handling Secret Information in Source Code Repositories	loại sau khi đọc tóm tắt
+Q2	2211.00724v2	2022-11-01	Privacy Induces Robustness: Information-Computation Gaps and Sparse Mean Estimation	loại theo tiêu đề
+Q2	2209.11103v3	2022-09-22	To Fix or Not to Fix: A Critical Study of Crypto-misuses in the Wild	loại theo tiêu đề
+Q2	2208.01242v1	2022-08-02	Detecting and Characterizing Propagation of Security Weaknesses in Puppet-based Infrastructure Management	loại theo tiêu đề
+Q2	2107.12850v2	2021-07-27	Guidelines on Minimum Standards for Developer Verification of Software	loại theo tiêu đề
+Q2	2107.11886v2	2021-07-25	Logspace Reducibility From Secret Leakage Planted Clique	loại theo tiêu đề
+Q2	2006.09272v1	2020-06-08	Ensemble-based Feature Selection and Classification Model for DNS Typo-squatting Detection	loại theo tiêu đề
+Q2	2005.08099v2	2020-05-16	Reducibility and Statistical-Computational Gaps from Secret Leakage	loại theo tiêu đề
+Q3	2608.22638v1	2026-08-23	Do Not Copy/Paste: Soft Barriers for Copying in AI-Assisted Programming	loại theo tiêu đề
+Q3	2607.05842v1	2026-07-07	Beyond Refusal: A Same-Lineage Study of Aligned and Abliterated LLMs for Vulnerability Analysis	loại theo tiêu đề
+Q3	2606.01969v1	2026-06-01	Trust-Calibrated Code Review: A Participatory Design Study of Review Workflows for LLM-Generated Multi-File Changes	loại theo tiêu đề
+Q3	2601.19138v2	2026-01-27	AgenticSCR: An Autonomous Agentic Secure Code Review for Immature Vulnerabilities Detection	đã có trong danh mục
+Q3	2512.23982v1	2025-12-30	Coding With AI: From a Reflection on Industrial Practices to Future Computer Science and Software Engineering Education	loại theo tiêu đề
+Q3	2510.10010v1	2025-10-11	SLEAN: Simple Lightweight Ensemble Analysis Network for Multi-Provider LLM Coordination: Design, Implementation, and Vibe Coding Bug Investigation Case Study	loại theo tiêu đề
+Q3	2505.13766v5	2025-05-19	A Blueprint for AI-Driven Software Quality: Integrating LLMs with Established Standards	loại theo tiêu đề
+Q3	2412.14554v2	2024-12-19	The Current Challenges of Software Engineering in the Era of Large Language Models	loại theo tiêu đề
+Q3	2308.11082v2	2023-08-21	PrAIoritize: Automated Early Prediction and Prioritization of Vulnerabilities in Smart Contracts	loại theo tiêu đề
+Q4	2511.12229v1	2025-11-15	Actionable Warning Is Not Enough: Recommending Valid Actionable Warnings with Weak Supervision	loại sau khi đọc tóm tắt
+Q4	2309.09721v1	2023-09-18	ACWRecommender: A Tool for Validating Actionable Warnings with Weak Supervision	loại theo tiêu đề
+Q4	2202.05982v1	2022-02-12	Detecting False Alarms from Automatic Static Analysis Tools: How Far are We?	giữ

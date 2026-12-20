@@ -31,6 +31,22 @@ Tóm tắt từng bài: [Literature_Review/tom-tat-bai-bao.md](Literature_Review
 | [15] | ACM SIGSOFT, "Empirical standards: Case study," <https://github.com/acmsigsoft/EmpiricalStandards>. | trang web |
 | [16] | Q.-C. Bui, R. Scandariato, N. E. Díaz Ferreyra, "Vul4J: A dataset of reproducible Java vulnerabilities geared towards the study of program repair techniques," MSR 2022. | chưa tải (bản của nhà xuất bản) |
 
+## Tìm bổ sung ngày 20/12/2026
+
+Chín bài tìm thêm sau khi có kết quả thực nghiệm. Số là thứ tự trong báo cáo tiểu luận. Cách tìm và lý do chọn: [tim-bo-sung-2026-12-20.md](Literature_Review/tim-bo-sung-2026-12-20.md). Kho không kèm PDF, đọc qua link.
+
+| Báo cáo | Tài liệu | Link |
+|---|---|---|
+| [12] | Wagner et al., Complementary Security Analysis | [arXiv:2506.16899](https://arxiv.org/abs/2506.16899) |
+| [13] | Li et al., Evident (Hitchhiker's Guide, Part III) | [arXiv:2606.15122](https://arxiv.org/abs/2606.15122) |
+| [14] | Chen et al., VulnSAGE | [arXiv:2610.23035](https://arxiv.org/abs/2610.23035) |
+| [15] | Liu, Gao, Trusting the Tool | [arXiv:2610.32876](https://arxiv.org/abs/2610.32876) |
+| [16] | Klieber et al., Adjudicate Static-Analysis Alerts | [arXiv:2607.09979](https://arxiv.org/abs/2607.09979) |
+| [20] | Peng et al., iCodeReviewer | [arXiv:2510.12186](https://arxiv.org/abs/2510.12186) |
+| [21] | Joos et al., CodeCureAgent | [arXiv:2509.11787](https://arxiv.org/abs/2509.11787) |
+| [22] | Kang, Aw, Lo, Detecting False Alarms, ICSE 2022 | [arXiv:2202.05982](https://arxiv.org/abs/2202.05982) |
+| [23] | Basak et al., Secret Detection Tools | [arXiv:2307.00714](https://arxiv.org/abs/2307.00714) |
+
 ## Đối chiếu số thứ tự giữa các tài liệu
 
 Số `[n]` ở trên theo proposal. Báo cáo tiểu luận và bài báo đánh số theo thứ tự trích dẫn của riêng từng văn bản, nên số khác nhau. Bảng dưới nối cùng một tài liệu giữa ba nơi (— là không trích).
@@ -41,22 +57,31 @@ Số `[n]` ở trên theo proposal. Báo cáo tiểu luận và bài báo đánh
 | Distefano et al., Facebook, CACM 2019 | [14] | [2] | [2] |
 | Xiong, Zhang, Sifting the Noise | [5] | [8] | [3] |
 | Du et al., giảm cảnh báo sai trong công nghiệp | [6] | [3] | [4] |
-| Charoenwet et al., ISSTA 2024 | [12] | [12] | [5] |
+| Charoenwet et al., ISSTA 2024 | [12] | [17] | [5] |
 | Li, Dutta, Naik, IRIS | [7] | [9] | [9] |
 | Iranmanesh et al., ZeroFalse | [8] | [10] | [10] |
 | Chen et al., ngữ cảnh chính xác và đầy đủ | [9] | [11] | [11] |
-| Charoenwet et al., AgenticSCR | [10] | [13] | [12] |
-| Tantithamthavorn et al., RovoDev | [11] | [14] | [13] |
+| Charoenwet et al., AgenticSCR | [10] | [18] | [12] |
+| Tantithamthavorn et al., RovoDev | [11] | [19] | [13] |
 | Idan et al., phân tích bảo mật vệ tinh | [1] | [4] | [14] |
 | Wang et al., QLCoder | [2] | [5] | [15] |
 | Fleischer et al., Contextualizing Sink Knowledge | [3] | [6] | [16] |
 | Iranmanesh et al., P2Patch | [4] | [7] | [17] |
-| ACM SIGSOFT, Empirical Standards (Case Study) | [15] | [22] | [18] |
-| Bui et al., Vul4J | [16] | [23] | [19] |
-| Rice, 1953 | — | [19] | [6] |
-| Livshits et al., Soundiness | — | [20] | [7] |
-| Semgrep, Dataflow Analysis Engine | — | [21] | [8] |
-| Semgrep, blog AppSec AI | — | [15] | — |
-| Maring, Qian, Datadog blog | — | [16] | — |
-| GitHub, Autofix for Code Scanning | — | [17] | — |
-| Snyk, Fix Code Vulnerabilities | — | [18] | — |
+| ACM SIGSOFT, Empirical Standards (Case Study) | [15] | [31] | [18] |
+| Bui et al., Vul4J | [16] | [32] | [19] |
+| Rice, 1953 | — | [28] | [6] |
+| Livshits et al., Soundiness | — | [29] | [7] |
+| Semgrep, Dataflow Analysis Engine | — | [30] | [8] |
+| Semgrep, blog AppSec AI | — | [24] | — |
+| Maring, Qian, Datadog blog | — | [25] | — |
+| GitHub, Autofix for Code Scanning | — | [26] | — |
+| Snyk, Fix Code Vulnerabilities | — | [27] | — |
+| Wagner et al., Complementary Security Analysis | — | [12] | — |
+| Li et al., Evident (Hitchhiker's Guide, Part III) | — | [13] | — |
+| Chen et al., VulnSAGE | — | [14] | — |
+| Liu, Gao, Trusting the Tool | — | [15] | — |
+| Klieber et al., Adjudicate Static-Analysis Alerts | — | [16] | — |
+| Peng et al., iCodeReviewer | — | [20] | — |
+| Joos et al., CodeCureAgent | — | [21] | — |
+| Kang, Aw, Lo, Detecting False Alarms, ICSE 2022 | — | [22] | — |
+| Basak et al., Secret Detection Tools | — | [23] | — |
