@@ -49,7 +49,7 @@ flowchart LR
   C --> Cm
 ```
 
-Giá trị secret được che trước khi gửi mô hình. Cảnh báo mô hình không kết luận được vẫn hiển thị. Mô-đun: `scan`, `normalize`, `context`, `llm`, `pipeline`, `bot`, `scm`, `store`, `app`, `triggers`, `evaluation` trong [Code/src/pr_triage/](Code/src/pr_triage/); chi tiết ở [architecture.md](Code/docs/architecture.md) và [trạng thái chức năng](Code/docs/trang-thai-chuc-nang.md).
+Secret khớp các mẫu định sẵn được che trước khi gửi mô hình; công cụ không bảo đảm che được mọi bí mật ([lỗi đã biết](Code/docs/trang-thai-chuc-nang.md#lỗi-đã-biết)). Cảnh báo mô hình không kết luận được vẫn hiển thị. Mô-đun: `scan`, `normalize`, `context`, `llm`, `pipeline`, `bot`, `scm`, `store`, `app`, `triggers`, `evaluation` trong [Code/src/pr_triage/](Code/src/pr_triage/); chi tiết ở [architecture.md](Code/docs/architecture.md) và [trạng thái chức năng](Code/docs/trang-thai-chuc-nang.md).
 
 ## Kết quả chính
 
@@ -81,7 +81,7 @@ Trên OWASP BenchmarkJava, C phân loại đúng 152/163 và B 122/163; trên m�
 
 Đợt bổ sung ngày 19/12/2026 trên PR của bảy dự án mã nguồn mở, cùng mô hình Claude Sonnet 5.5 ([dữ liệu](Experiments/raw_results/2026-12-19-pr-mo/README.md), tính lại được):
 
-- Qua ba lượt chạy, nhận định giữ nguyên ở 88–95% cảnh báo. Chi phí 0,007–0,023 USD mỗi cảnh báo.
+- Qua ba lượt chạy, nhận định giữ nguyên ở 88–95% cảnh báo. Chi phí 0,007–0,023 USD cho mỗi cảnh báo trong một lượt chạy.
 - Trên 33 cảnh báo có luồng dữ liệu, C có kết luận ở 17 ca, B ở 8 ca. Chưa có nhãn cuối nên **chưa biết kết luận nào đúng**: hai người đã gán 35 ca nhưng kappa mới 0,29, còn 8 ca lệch chưa phân xử ([chi tiết](Experiments/protocols/pr-ma-nguon-mo.md#nhận-phiếu-gán-nhãn)).
 - Không có bot, 28/94 cảnh báo (30%, KTC 95%: 15–49%) tự biến mất trước khi merge; 94 cảnh báo này chỉ đến từ 23 PR. Đây là mốc tham khảo từ dự án khác, không đủ để kết luận tác động của bot ở công ty Z.
 

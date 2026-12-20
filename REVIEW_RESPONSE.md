@@ -25,7 +25,7 @@ Nguồn: bản "Đánh giá lần 2" của giảng viên ngày 15/12/2026 (gồm
 | AS-IS/TO-BE chưa theo vai trò | Thêm bảng theo bốn vai trò; vai trò trưởng nhóm trước đợt thử chưa khảo sát | Chương 5; `Industrial_Evaluation/AS-IS/`, `TO-BE/` | Một phần |
 | Báo sai hiệu dụng gộp “bị nói báo nhầm” với “bị bỏ qua” | Ghi riêng hai thành phần kèm khoảng tin cậy (12% và 6%), nêu rõ chỉ số gộp | Bảng RQ3 chương 6 | Đã xử lý |
 | Slide lần 3 ghi “không dùng AI” không nêu ngoại lệ; còn chữ “được sửa” | Giữ slide tiến độ để đối chiếu, thêm đính chính; slide bảo vệ ghi rõ nhãn mã nguồn mở do AI gán và dùng chữ “biến mất” | `Presentation/README.md`, `Presentation/Final/` | Đã xử lý |
-| Chi phí tiền mỗi PR chưa đo (nên dùng API có đếm token) | Ở công ty vẫn chưa tách được khỏi gói thuê bao. Đo trên mã nguồn mở với cùng mô hình: 0,007–0,023 USD mỗi cảnh báo theo giá niêm yết | Bảng 6.9 | Một phần |
+| Chi phí tiền mỗi PR chưa đo (nên dùng API có đếm token) | Ở công ty vẫn chưa tách được khỏi gói thuê bao. Đo trên mã nguồn mở với cùng mô hình: 0,007–0,023 USD cho mỗi cảnh báo trong một lượt chạy, theo giá niêm yết | Bảng 6.9 | Một phần |
 | Cần đánh giá bằng văn bản của công ty về hiệu quả | Chưa có xác nhận cập nhật | `Industrial_Evaluation/Confirmation/` | Chưa xử lý |
 | Giấy xác nhận 26/11 ký trước khi có số liệu, không có trong kho | Như trên; văn bản mật sẽ không đưa lên kho công khai | `Industrial_Evaluation/Confirmation/` | Chưa xử lý |
 | Không nhắc riêng ca demo 06 (mô hình giữ cảnh báo sai) | Thêm đoạn về mô hình nhỏ và ca ép kiểu số nguyên | Chương 6, phần nguy cơ | Đã xử lý |

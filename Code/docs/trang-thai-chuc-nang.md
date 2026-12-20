@@ -26,6 +26,13 @@ Có mã và có kiểm thử tự động.
 | Bitbucket Server | Mới chạy với máy chủ giả viết theo tài liệu API |
 | Chương trình đánh giá trong `pr_triage.evaluation` | Công cụ nghiên cứu, không phải chức năng cho người dùng |
 
+## Lỗi đã biết
+
+- **Che secret chỉ theo mẫu.** `core/secrets.py` nhận bảy loại mẫu. Dạng như `postgres://user:pass@host/db` hoặc mật khẩu dưới 6 ký tự không bị che. Thông điệp của Semgrep cũng được gửi nguyên văn.
+- **Bộ nhớ đệm khi C lỗi.** Khi C lỗi và chuyển sang cửa sổ mã của B, khóa đệm không phân biệt hai cách, nên C có thể nhận lại nhận định đã lưu của B.
+- **Trần token ở GitHub App (TD-4).** Trần "mỗi PR" cộng dồn mọi PR cho tới khi khởi động lại; vượt trần thì cảnh báo được giữ với nhãn `unknown`. Trần ngày mất khi khởi động lại.
+- **Cập nhật bình luận trên GitHub.** Bot sửa bình luận đầu tiên chứa dấu riêng mà chưa kiểm tra tác giả.
+
 ## Mô phỏng
 
 Kiểm thử dùng máy chủ GitHub/GitLab giả và mô hình trả lời theo kịch bản. Repo demo (`scripts/demo_repo.py`) là mã viết riêng để minh họa, không phải mã doanh nghiệp.
