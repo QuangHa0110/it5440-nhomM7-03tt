@@ -69,11 +69,12 @@ Trên 361 cảnh báo (ước lượng gộp hai đợt quét, nhãn do hai ngư
 | Chỉ số | v1 (cách B chạy lại) | v2 |
 |---|---|---|
 | Kết luận đúng | 108/200 | 130/200 |
+| Kết luận sai | 26/200 | 31/200 |
 | Chưa rõ | 66/200 | 39/200 |
 | Cảnh báo sai được thu gọn | 37/93 | 37/93 |
 | Cảnh báo thật bị thu gọn nhầm | 2/107 | 0/107 |
 
-v2 xác nhận được nhiều lỗi thật hơn nhưng chưa lọc thêm cảnh báo sai. Ý tưởng v2 đến từ số tổng hợp của chính tập này, nên cần một tập mới để xác nhận. Trên kho demo, v2 thu gọn nhầm một mật khẩu vì tệp nằm trong thư mục tên `demo` ([chi tiết](USAGE.md#bộ-lọc-v2-thử-nghiệm)).
+v2 xác nhận được nhiều lỗi thật hơn nhưng cũng có thêm kết luận sai và chưa lọc thêm cảnh báo sai. Ý tưởng v2 đến từ số tổng hợp của chính tập này, nên cần một tập mới để xác nhận. Trên kho demo, v2 thu gọn nhầm một mật khẩu vì tệp nằm trong thư mục tên `demo` ([chi tiết](USAGE.md#bộ-lọc-v2-thử-nghiệm)).
 
 Phỏng vấn 5 lập trình viên đã dùng bot ngày 15/12/2026: 4/5 muốn tiếp tục dùng bot và 3/5 không thấy bot làm chậm công việc; mẫu nhỏ, chỉ thăm dò ([chi tiết](Industrial_Evaluation/Survey/README.md)).
 

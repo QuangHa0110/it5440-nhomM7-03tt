@@ -1,6 +1,6 @@
 # Giải trình góp ý
 
-Nguồn: bản "Đánh giá lần 2" của giảng viên ngày 15/12/2026 (gồm cả các góp ý lần 1 còn lại). Cập nhật ngày 20/12/2026. Cột minh chứng ghi tệp hoặc mục; các thay đổi ngày 18–19/12 nằm trong các commit `620d63d` đến `23921c4`.
+Nguồn: bản "Đánh giá lần 2" của giảng viên ngày 15/12/2026 (gồm cả các góp ý lần 1 còn lại). Cập nhật ngày 20/12/2026. Cột minh chứng ghi tệp hoặc mục; các thay đổi ngày 18–20/12 nằm trong các commit từ `620d63d` đến commit gắn tag `IT5440-R3-20261220`.
 
 | Nhận xét | Nội dung đã xử lý | Minh chứng hoặc commit | Trạng thái |
 |---|---|---|---|

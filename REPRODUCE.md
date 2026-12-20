@@ -37,7 +37,8 @@ python Experiments/evaluation_scripts/tinh_lai_thong_ke.py
 |---|---|
 | So sánh B/C của 99 cảnh báo ngày 13/12 | Có, lệnh ở trên |
 | Mốc không có bot, hết thời gian của C, chi phí, thời gian (19/12) | Có, từ dữ liệu từng dòng |
-| Độ ổn định, tỉ lệ có kết luận (19/12) | Một phần: chỉ có số tổng hợp đến khi có nhãn người |
+| Độ ổn định, tỉ lệ có kết luận (19/12) | Một phần: số tổng hợp cho cả hai mẫu, từng lượt chỉ cho 35 ca có nhãn |
+| Đối chiếu với nhãn người trên 35 ca mã nguồn mở (19/12) | Có, phần 6 của `bang_pr_mo_19_12.py` |
 | Đối chiếu với nhãn người (200 ca) | Không: dữ liệu công ty. Nhóm dùng `pr_triage.evaluation.sheet_kappa` và `model_vs_human` |
 | So sánh bộ lọc v1 và v2 (200 ca) | Không: dữ liệu công ty. Kho có mã v2 (`--filter v2`), kiểm thử và [số tổng hợp](Experiments/raw_results/2026-12-20-v1-v2/README.md) |
 | BenchmarkJava, mã nguồn mở, đo dao động | Không: đầu ra gốc đợt 18/11 không còn |
