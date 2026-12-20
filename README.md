@@ -25,7 +25,7 @@ Công ty Z (đơn vị phối hợp, ẩn danh) chưa có công cụ quét bảo
 | RQ1 | Công cụ quét báo bao nhiêu cảnh báo trên mã của công ty, bao nhiêu là sai, lập trình viên xử lý ra sao? |
 | RQ2 | LLM loại được bao nhiêu cảnh báo sai, loại nhầm bao nhiêu lỗi thật? Ngữ cảnh luồng dữ liệu (cách C) có giúp so với cửa sổ mã (cách B) không? Mô hình chạy tại chỗ so với trên đám mây: **chưa thực hiện**. |
 | RQ3 | Cảnh báo trên PR có được xử lý không, lập trình viên đánh giá ra sao, tốn thêm bao nhiêu thời gian và chi phí? |
-| RQ4 | (phụ) Thứ tự ba cách trên các cặp phiên bản theo CVE có tương ứng với mã công ty không? **Chưa thực hiện.** |
+| RQ4 | (mở rộng, để lại cho nghiên cứu tiếp theo) Thứ tự ba cách trên các cặp phiên bản theo CVE có tương ứng với mã công ty không? **Chưa thực hiện.** |
 
 Chi tiết và đóng góp: [báo cáo tiểu luận](Report/Bao_cao_tieu_luan.pdf).
 

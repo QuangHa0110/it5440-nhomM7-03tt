@@ -67,11 +67,13 @@ Số `[n]` ở trên theo proposal. Báo cáo tiểu luận và bài báo đánh
 | Wang et al., QLCoder | [2] | [5] | [15] |
 | Fleischer et al., Contextualizing Sink Knowledge | [3] | [6] | [16] |
 | Iranmanesh et al., P2Patch | [4] | [7] | [17] |
-| ACM SIGSOFT, Empirical Standards (Case Study) | [15] | [31] | [18] |
-| Bui et al., Vul4J | [16] | [32] | [19] |
+| ACM SIGSOFT, Empirical Standards (Case Study) | [15] | [33] | [18] |
+| Bui et al., Vul4J | [16] | [34] | [19] |
 | Rice, 1953 | — | [28] | [6] |
 | Livshits et al., Soundiness | — | [29] | [7] |
 | Semgrep, Dataflow Analysis Engine | — | [30] | [8] |
+| Weiser, Program Slicing, 1984 ([DOI](https://doi.org/10.1109/TSE.1984.5010248)) | — | [31] | — |
+| Reps, Horwitz, Sagiv, POPL 1995 ([DOI](https://doi.org/10.1145/199448.199462)) | — | [32] | — |
 | Semgrep, blog AppSec AI | — | [24] | — |
 | Maring, Qian, Datadog blog | — | [25] | — |
 | GitHub, Autofix for Code Scanning | — | [26] | — |

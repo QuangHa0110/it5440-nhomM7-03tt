@@ -33,6 +33,12 @@ Khoảng Wilson và McNemar của các số đếm trong báo cáo tính lại �
 python Experiments/evaluation_scripts/tinh_lai_thong_ke.py
 ```
 
+Kiểm các nguồn sai lệch của bộ trích C nêu ở Mục 2.4.5 của báo cáo (cần cài công cụ trước, không gọi mô hình):
+
+```bash
+python Experiments/evaluation_scripts/kiem_sai_lech_c.py
+```
+
 | Phần | Tính lại được từ kho? |
 |---|---|
 | So sánh B/C của 99 cảnh báo ngày 13/12 | Có, lệnh ở trên |
