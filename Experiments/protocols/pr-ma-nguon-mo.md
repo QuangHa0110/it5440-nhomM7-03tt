@@ -83,3 +83,13 @@ Ghi ngày 19/12/2026, **trước khi quét và trước khi chạy B, C trên m�
 ## Rút gọn số ca gán nhãn
 
 Ghi ngày 19/12/2026, **trước khi có nhãn người, sau khi đã thấy nhận định của B và C**. Nhóm chỉ có hai người gán và thời gian ngắn, nên chỉ gán 35 ca: 20 ca đầu của mẫu bổ sung (D01–D20) và 15 ca đầu của mẫu trên PR (O01–O15). Thứ tự ca trong cả hai mẫu đã được xáo ngẫu nhiên với hạt giống 20261219 trước khi chạy mô hình; nhóm lấy theo thứ tự đó, không chọn theo nhận định của B, C. Chỉ số cần nhãn người chỉ tính trên 35 ca này, báo riêng từng mẫu. Độ ổn định, thời gian và chi phí vẫn tính trên toàn bộ 40 và 33 ca. Mẫu nhỏ nên khoảng tin cậy rộng; không thấy khác biệt có ý nghĩa thì không được hiểu là B và C ngang nhau.
+
+## Nhận phiếu gán nhãn
+
+Ghi ngày 20/12/2026, **sau khi nhận phiếu, trước khi phân xử**.
+
+- Người 1 nộp một phiếu đủ 35 ca: 25 Sai, 2 Thật, 8 Không xác định.
+- Người 2 nộp hai bản. Bản đầu trùng cả 35 nhãn với Người 1, và phần căn cứ giống hệt ở 26 ca. Bản sau viết lại toàn bộ lý do và căn cứ: 33 Sai, 2 Thật.
+- Tính theo bản sau, hai người trùng nhãn 27/35 ca, kappa 0,29, dưới ngưỡng 0,6. Cả 8 ca lệch (D05, D10, D11, D14, D15, D16, D20, O06) đều là "Không xác định" ở Người 1 và "Sai" ở Người 2.
+- Theo nhóm trưởng, việc gán không dùng AI. Nhóm chưa kiểm chứng được mức độc lập giữa hai phiếu.
+- Nhãn chưa được phân xử nên chưa dùng để so B với C hay v1 với v2. Khi có nhãn cuối, kết quả được báo dù nghiêng về cách nào, kèm kappa của lần gán đầu và thông tin về hai bản phiếu.

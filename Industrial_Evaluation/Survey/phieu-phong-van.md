@@ -1,6 +1,6 @@
 # Phiếu phỏng vấn lập trình viên — mẫu trắng
 
-Bản mẫu của phiếu dùng trong năm cuộc phỏng vấn trực tiếp ngày 15/12/2026. Tệp này không chứa câu trả lời. Kết quả tổng hợp ở [README.md](README.md), Mục 6.3.1 của [báo cáo](../../Report/Bao_cao_tieu_luan.pdf).
+Bản mẫu của phiếu dùng trong năm cuộc phỏng vấn trực tiếp ngày 15/12/2026. Tệp này không chứa câu trả lời. Kết quả tổng hợp ở [README.md](README.md), Mục 6.3.2 của [báo cáo](../../Report/Bao_cao_tieu_luan.pdf).
 
 **Nói trước với người trả lời:** câu trả lời được ghi ẩn danh và đưa vào báo cáo môn học. Không ghi tên người, tên dự án, tên kho mã hay đoạn mã.
 

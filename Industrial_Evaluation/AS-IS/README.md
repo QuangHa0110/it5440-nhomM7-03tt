@@ -7,7 +7,7 @@ flowchart LR
   R --> M[Con người quyết định hợp nhất]
 ```
 
-Công ty Z chưa có công cụ quét tĩnh bảo mật trên PR. Chi tiết: chương 5 [báo cáo](../../Report/Bao_cao_tieu_luan.pdf).
+Công ty Z chưa có công cụ quét tĩnh bảo mật trên PR. Theo giấy xác nhận ngày 26/11/2026, công ty chủ yếu kiểm thử bảo mật thủ công ở giai đoạn UAT. Chi tiết: chương 5 [báo cáo](../../Report/Bao_cao_tieu_luan.pdf).
 
 ## Theo vai trò
 

@@ -25,7 +25,7 @@ Kết quả mong đợi: 99 cảnh báo, B và C trùng nhãn 72, kappa 0,494, k
 python Experiments/evaluation_scripts/bang_pr_mo_19_12.py
 ```
 
-Kết quả mong đợi trùng với [pr-mo-19-12.txt](Experiments/tables/pr-mo-19-12.txt). Nhận định từng cảnh báo chưa công bố vì hai người gán nhãn chưa nộp phiếu, nên phần nhận định chỉ có số tổng hợp và mã băm.
+Kết quả mong đợi trùng với [pr-mo-19-12.txt](Experiments/tables/pr-mo-19-12.txt). Nhận định từng cảnh báo chưa công bố vì nhãn của hai người chưa được phân xử xong, nên phần nhận định chỉ có số tổng hợp và mã băm.
 
 Khoảng Wilson và McNemar của các số đếm trong báo cáo tính lại được bằng lệnh dưới, kết quả lưu ở [thong-ke-tinh-lai.txt](Experiments/tables/thong-ke-tinh-lai.txt). Lệnh này chỉ kiểm phép tính: số đếm được chép từ báo cáo, không tái tạo từ dữ liệu thô.
 
@@ -39,6 +39,7 @@ python Experiments/evaluation_scripts/tinh_lai_thong_ke.py
 | Mốc không có bot, hết thời gian của C, chi phí, thời gian (19/12) | Có, từ dữ liệu từng dòng |
 | Độ ổn định, tỉ lệ có kết luận (19/12) | Một phần: chỉ có số tổng hợp đến khi có nhãn người |
 | Đối chiếu với nhãn người (200 ca) | Không: dữ liệu công ty. Nhóm dùng `pr_triage.evaluation.sheet_kappa` và `model_vs_human` |
+| So sánh bộ lọc v1 và v2 (200 ca) | Không: dữ liệu công ty. Kho có mã v2 (`--filter v2`), kiểm thử và [số tổng hợp](Experiments/raw_results/2026-12-20-v1-v2/README.md) |
 | BenchmarkJava, mã nguồn mở, đo dao động | Không: đầu ra gốc đợt 18/11 không còn |
 | Đợt thử trên PR (22 PR) | Không: đếm tay |
 
@@ -57,7 +58,7 @@ Còn thiếu:
 
 Riêng đợt 19/12, danh sách PR kèm mã commit nằm ở [pr-da-quet.tsv](Experiments/raw_results/2026-12-19-pr-mo/pr-da-quet.tsv), quy trình ở [pr-ma-nguon-mo.md](Experiments/protocols/pr-ma-nguon-mo.md). Bộ luật phải tự tải và có thể khác bản đã dùng.
 
-Cần thêm khóa API hoặc Claude Code đã đăng nhập. Kết quả mô hình có dao động: trong lần chạy ba lượt trên 90 cảnh báo, B đổi nhãn 12%, C đổi 22% (DeepSeek); đợt 19/12 với Claude Sonnet 5.5 là 5–12%.
+Cần thêm khóa API hoặc Claude Code đã đăng nhập. Kết quả mô hình có dao động: trong lần chạy ba lượt trên 90 cảnh báo, B đổi nhãn 12%, C đổi 22% (DeepSeek); đợt 19/12 với Claude Sonnet 5.5 là 5–12%; trên 200 cảnh báo công ty, B đổi 16%.
 
 ## Bảng đối chiếu kết luận
 

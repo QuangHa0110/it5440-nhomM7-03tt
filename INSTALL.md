@@ -55,7 +55,7 @@ uv run pr-triage --version
 uv run pytest tests/llm/test_replay.py
 ```
 
-Bộ kiểm thử gồm 463 ca, trong đó 1 ca gọi mô hình thật bị bỏ qua khi không có khóa API; chạy khoảng 11–20 phút tùy máy. **Chạy qua `uv run`**: nếu gọi `pytest` trực tiếp mà `semgrep` không nằm trên `PATH`, 7 ca cần Semgrep bị bỏ qua mà không báo lỗi. Lần chạy đủ ngày 19/12/2026: 462 đạt, 1 bỏ qua, không ca nào thất bại.
+Bộ kiểm thử gồm 495 ca, trong đó 1 ca gọi mô hình thật bị bỏ qua khi không có khóa API; chạy khoảng 11–20 phút tùy máy. **Chạy qua `uv run`**: nếu gọi `pytest` trực tiếp mà `semgrep` không nằm trên `PATH`, 7 ca cần Semgrep bị bỏ qua mà không báo lỗi. Lần chạy đủ ngày 20/12/2026: 494 đạt, 1 bỏ qua, không ca nào thất bại.
 
 ## Docker và tích hợp
 

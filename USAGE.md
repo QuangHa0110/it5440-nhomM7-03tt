@@ -116,6 +116,22 @@ PR_TRIAGE_LLM_ALLOW_EXTERNAL=1
 
 Mã trong ngữ cảnh được gửi tới Anthropic, nên chỉ dùng với mã được phép gửi ra ngoài. CLI không cho đặt `temperature` và `seed`. Client này viết ngày 19/12/2026, không phải client đã dùng ở các đợt của công ty Z.
 
+### Bộ lọc v2 (thử nghiệm)
+
+Thêm `--filter v2` vào lệnh live. Công cụ gọi B trước và chỉ gọi C khi B trả `unknown` mà C có thêm dòng mã; prompt kèm mô tả giá trị bị che (chuỗi hay biểu thức, khoảng độ dài, loại tệp, có dùng ở tệp khác không), không kèm giá trị. Cần giữ `--variants B,C` và `--display B` (mặc định).
+
+```bash
+uv run pr-triage run --repo ../../pr-triage-demo --base main --head demo/04-hardcoded-secret --pr 4 --filter v2 --out out/v2 --rules configs/semgrep/java-injection.yml
+```
+
+Nhận định v2 đã ghi ngày 20/12/2026 trên sáu nhánh demo nằm ở `demo/llm-cache-v2`. Để xem lại mà không cần khóa hay mạng, thêm `--llm-cache demo/llm-cache-v2 --llm-replay` vào lệnh trên. Kết quả: nhánh 01 và 03 giữ, nhánh 06 thu gọn, nhánh 04 thu gọn cả hai secret.
+
+**Điểm yếu đã biết:** ở nhánh 04, v2 thu gọn nhầm mật khẩu cơ sở dữ liệu. v2 xếp mọi tệp nằm trong thư mục tên `demo`, `example`, `sample` hoặc `doc` vào loại tài liệu, ví dụ, và mô hình dựa vào đó. Nhận định cũng dao động: một lượt chạy khác trả `unknown` cho cùng cảnh báo. Nhóm giữ nguyên mã v2 vì đây là bản đã đo.
+
+Hai điểm yếu khác: v2 xếp mã Java trong thư mục tên `lang` hoặc `messages` vào loại văn bản giao diện. Đặc điểm "giống tên khóa" bỏ qua chữ số và dấu, nên giá trị như `Password123` ở khóa `password` có thể bị đoán ra từ mô tả gửi cho mô hình. Không nên dùng v2 trên mã thật trước khi sửa hai điểm này.
+
+ Kết quả đo: [so sánh v1 và v2](Experiments/raw_results/2026-12-20-v1-v2/README.md).
+
 ## Trường hợp công cụ không xử lý được
 
 - Lỗi mà bộ luật Semgrep không định nghĩa thì không được báo (kể cả backdoor có chủ đích).

@@ -9,8 +9,9 @@
 | Claude Code (Claude Sonnet 5.5) | Sắp xếp kho nộp bài; soạn hướng dẫn và bảng giải trình; sửa báo cáo, bài báo; viết chương trình tính lại bảng (17–19/12/2026) | Chạy lại chương trình và so với bảng trong bài báo; kiểm tra liên kết; quét dữ liệu nhạy cảm; hai lượt rà soát độc lập bằng một tác tử AI khác theo thông báo của thầy |
 | Claude Code (Claude Sonnet 5.5) | Viết mã lưu và dùng lại nhận định (`--llm-cache`, `--llm-replay`) và 4 ca kiểm thử (17/12/2026) | Kiểm thử tự động (451 đạt, 1 bỏ qua), `ruff`, `mypy` |
 | Claude Code (các mô hình Claude) | Soạn slide bảo vệ (18–19/12/2026) | Kiểm cấu trúc tệp, xem lại từng trang, đối chiếu số với báo cáo; người trình bày đọc lại phần của mình |
-| Claude Code (các mô hình Claude) | Viết client `claude -p`, sửa lỗi chạy trên Windows, sửa lỗi hết thời gian của bộ trích C và các ca kiểm thử đi kèm (19/12/2026) | Kiểm thử tự động (462 đạt, 1 bỏ qua), `ruff`, `mypy`; so kết quả tra cứu trước và sau khi sửa trên 25 tên hàm của apollo |
-| Claude Code (các mô hình Claude) | Đợt PR mã nguồn mở 19/12/2026: soạn quy trình, quét, chọn mẫu, chạy B và C, tính số liệu, soạn phiếu gán nhãn | Tính lại bằng `python Experiments/evaluation_scripts/bang_pr_mo_19_12.py`. **AI không gán nhãn**: 35 ca do hai người gán, đang chờ kết quả |
+| Claude Code (các mô hình Claude) | Viết client `claude -p`, sửa lỗi chạy trên Windows, sửa lỗi hết thời gian của bộ trích C và các ca kiểm thử đi kèm (19/12/2026) | Kiểm thử tự động ngày 19/12 (462 đạt, 1 bỏ qua), `ruff`, `mypy`; so kết quả tra cứu trước và sau khi sửa trên 25 tên hàm của apollo |
+| Claude Code (các mô hình Claude) | Đợt PR mã nguồn mở 19/12/2026: soạn quy trình, quét, chọn mẫu, chạy B và C, tính số liệu, soạn phiếu gán nhãn | Tính lại bằng `python Experiments/evaluation_scripts/bang_pr_mo_19_12.py`. **AI không gán nhãn**: 35 ca do hai người gán, theo xác nhận của nhóm trưởng là không dùng AI; chưa phân xử xong |
+| Claude Code (các mô hình Claude) | Thiết kế và viết bộ lọc v2, kiểm thử; chạy so sánh v1 và v2 trên 200 cảnh báo công ty, tính số liệu và soạn phần tương ứng trong báo cáo, bài báo, slide (19–20/12/2026) | Kiểm thử tự động (494 đạt, 1 bỏ qua), `ruff`, `mypy`; khóa mã bằng mã băm trước khi chạy. Nhãn của 200 cảnh báo do người gán từ trước |
 | Trợ lý AI (DeepSeek Harness) | Rà soát, tích hợp kết quả phỏng vấn và sửa đồng bộ tài liệu, báo cáo, bài báo (18/12/2026) | Thành viên phụ trách rà soát lại từng số liệu với phiếu phỏng vấn gốc trước khi nộp |
 
 ## AI là đối tượng nghiên cứu (không phải công cụ soạn thảo)
@@ -29,14 +30,14 @@
 
 ## Xác nhận của thành viên
 
-Mỗi thành viên đã đọc, hiểu và chịu trách nhiệm phần việc ghi ở [CONTRIBUTIONS.md](CONTRIBUTIONS.md), kể cả phần có AI hỗ trợ. Cột cuối do chính thành viên ghi khi xác nhận.
+Mỗi thành viên đã đọc, hiểu và chịu trách nhiệm phần việc ghi ở [CONTRIBUTIONS.md](CONTRIBUTIONS.md), kể cả phần có AI hỗ trợ. Cả bảy thành viên đã xác nhận phần của mình với nhóm trưởng; nhóm trưởng ghi lại ngày 20/12/2026.
 
-| Thành viên | Phần tự kiểm tra | Ngày xác nhận |
+| Thành viên | Phần tự kiểm tra | Ngày ghi nhận xác nhận |
 |---|---|---|
-| Đặng Văn Quang Hà | Bảng số liệu, hướng dẫn tái lập, hồ sơ nộp | Chờ xác nhận |
-| Trần Đức Tuấn Kiên | Mã ngữ cảnh, đường xử lý, chương 3 | Chờ xác nhận |
-| Nguyễn Quang Tri | Bộ kiểm thử, mô-đun gọi mô hình, chương 1–2 | Chờ xác nhận |
-| Nguyễn Hoàng Giang Anh | Nhãn, chương 4, 6, 7, bản DOCX | Chờ xác nhận |
-| Vũ Đình Minh | Ca bỏ sót, chi phí, hồ sơ doanh nghiệp, bài báo | Chờ xác nhận |
-| Lê Quỳnh Lan | Phỏng vấn, AS-IS/TO-BE, chương 5 | Chờ xác nhận |
-| Nguyễn Hoàng Sơn | Chế độ live/replay, nghiên cứu liên quan, LaTeX | Chờ xác nhận |
+| Đặng Văn Quang Hà | Bảng số liệu, hướng dẫn tái lập, hồ sơ nộp | 20/12/2026 |
+| Trần Đức Tuấn Kiên | Mã ngữ cảnh, đường xử lý, chương 3 | 20/12/2026 |
+| Nguyễn Quang Tri | Bộ kiểm thử, mô-đun gọi mô hình, chương 1–2 | 20/12/2026 |
+| Nguyễn Hoàng Giang Anh | Nhãn, chương 4, 6, 7, bản DOCX | 20/12/2026 |
+| Vũ Đình Minh | Ca bỏ sót, chi phí, hồ sơ doanh nghiệp, bài báo | 20/12/2026 |
+| Lê Quỳnh Lan | Phỏng vấn, AS-IS/TO-BE, chương 5 | 20/12/2026 |
+| Nguyễn Hoàng Sơn | Chế độ live/replay, nghiên cứu liên quan, LaTeX | 20/12/2026 |

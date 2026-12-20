@@ -60,7 +60,20 @@ Trên 361 cảnh báo (ước lượng gộp hai đợt quét, nhãn do hai ngư
 | Cảnh báo sai được thu gọn (KTC 95%) | 42,1% (21,1–64,9) | 33,2% (14,2–54,6) |
 | Cảnh báo thật bị thu gọn nhầm | 1,0% (0–3,4) | 0,5% (0–1,9) |
 
+Đây là kết quả của một lượt chạy, với bản C còn lỗi hết thời gian, nên chưa đủ để kết luận B tốt hơn C nói chung.
+
 Đợt thử khảo sát ban đầu hai tuần trên pull request: 22 PR, 17 cảnh báo mới, 14 cảnh báo biến mất khi quét lại trước khi merge. Dữ liệu gốc của đợt này không còn nên 17 cảnh báo chưa có nhãn người, và công ty chưa có mốc so sánh trước khi dùng bot; độ chính xác của bộ lọc dựa vào 200 cảnh báo có nhãn người ở trên.
+
+**Bản cải tiến v2 (thăm dò).** v1 trả "chưa rõ" quá nhiều, nên nhóm viết bản v2: gọi B trước, chỉ gọi C khi B chưa rõ, và mô tả secret bị che mà không lộ giá trị. Trên cùng 200 cảnh báo có nhãn người, đa số ba lượt ([chi tiết](Experiments/raw_results/2026-12-20-v1-v2/README.md)):
+
+| Chỉ số | v1 (cách B chạy lại) | v2 |
+|---|---|---|
+| Kết luận đúng | 108/200 | 130/200 |
+| Chưa rõ | 66/200 | 39/200 |
+| Cảnh báo sai được thu gọn | 37/93 | 37/93 |
+| Cảnh báo thật bị thu gọn nhầm | 2/107 | 0/107 |
+
+v2 xác nhận được nhiều lỗi thật hơn nhưng chưa lọc thêm cảnh báo sai. Ý tưởng v2 đến từ số tổng hợp của chính tập này, nên cần một tập mới để xác nhận. Trên kho demo, v2 thu gọn nhầm một mật khẩu vì tệp nằm trong thư mục tên `demo` ([chi tiết](USAGE.md#bộ-lọc-v2-thử-nghiệm)).
 
 Phỏng vấn 5 lập trình viên đã dùng bot ngày 15/12/2026: 4/5 muốn tiếp tục dùng bot và 3/5 không thấy bot làm chậm công việc; mẫu nhỏ, chỉ thăm dò ([chi tiết](Industrial_Evaluation/Survey/README.md)).
 
@@ -69,8 +82,8 @@ Trên OWASP BenchmarkJava, C phân loại đúng 152/163 và B 122/163; trên m�
 Đợt bổ sung ngày 19/12/2026 trên PR của bảy dự án mã nguồn mở, cùng mô hình Claude Sonnet 5.5 ([dữ liệu](Experiments/raw_results/2026-12-19-pr-mo/README.md), tính lại được):
 
 - Qua ba lượt chạy, nhận định giữ nguyên ở 88–95% cảnh báo. Chi phí 0,007–0,023 USD mỗi cảnh báo.
-- Trên 33 cảnh báo có luồng dữ liệu, C có kết luận ở 17 ca, B ở 8 ca. Chưa có nhãn người nên **chưa biết kết luận nào đúng**; hai người đang gán 35 ca.
-- Không có bot, 28/94 cảnh báo (30%, KTC 95%: 15–49%) tự biến mất trước khi merge. Đây là mốc tham khảo từ dự án khác, không đủ để kết luận tác động của bot ở công ty Z.
+- Trên 33 cảnh báo có luồng dữ liệu, C có kết luận ở 17 ca, B ở 8 ca. Chưa có nhãn cuối nên **chưa biết kết luận nào đúng**: hai người đã gán 35 ca nhưng kappa mới 0,29, còn 8 ca lệch chưa phân xử ([chi tiết](Experiments/protocols/pr-ma-nguon-mo.md#nhận-phiếu-gán-nhãn)).
+- Không có bot, 28/94 cảnh báo (30%, KTC 95%: 15–49%) tự biến mất trước khi merge; 94 cảnh báo này chỉ đến từ 23 PR. Đây là mốc tham khảo từ dự án khác, không đủ để kết luận tác động của bot ở công ty Z.
 
 ## Hướng phát triển
 

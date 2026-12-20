@@ -1,4 +1,4 @@
-# Trạng thái chức năng (19/12/2026)
+# Trạng thái chức năng (20/12/2026)
 
 ## Đã hoàn thành
 
@@ -14,13 +14,14 @@ Có mã và có kiểm thử tự động.
 | Kích hoạt bằng Jenkins | Đợt thử ở công ty Z |
 | Gitea và GitLab tự lưu trữ | Máy chủ thật trong Docker, [lần chạy 23/11](test-records/2026-11-23/results/e2e-scm-and-jenkins.md) |
 | Chạy lại lịch sử commit đã merge (`pr-triage replay`) | Chưa dùng trong đợt thử |
-| Lưu và dùng lại nhận định (`--llm-cache`, `--llm-replay`), thêm ngày 17/12 | Ghi thật trên sáu nhánh demo ngày 19/12 (`demo/llm-cache`), replay khớp trên kho demo dựng lại |
+| Lưu và dùng lại nhận định (`--llm-cache`, `--llm-replay`), thêm ngày 17/12 | Ghi thật trên sáu nhánh demo ngày 19/12 (`demo/llm-cache`) và cho v2 ngày 20/12 (`demo/llm-cache-v2`), replay khớp trên kho demo dựng lại |
 | Gọi mô hình qua `claude -p` (`claude-cli:<mô hình>`), thêm ngày 19/12 | Đã chạy thật trên demo và đợt PR mã nguồn mở 19/12 |
 
 ## Thử nghiệm
 
 | Chức năng | Lý do |
 |---|---|
+| Bộ lọc v2 (`--filter v2`), thêm ngày 19/12: gọi B trước, chỉ gọi C khi B chưa rõ; mô tả giá trị bị che; prompt v2 cho CWE-798 | Mới đo trên 200 cảnh báo đã biết số tổng hợp; thu gọn nhầm một mật khẩu ở kho demo; mô tả giá trị bị che có thể giúp đoán ra giá trị, chưa nên dùng trên mã thật; mặc định vẫn là v1 |
 | GitHub App | Dùng cho minh họa công khai, không dùng ở công ty |
 | Bitbucket Server | Mới chạy với máy chủ giả viết theo tài liệu API |
 | Chương trình đánh giá trong `pr_triage.evaluation` | Công cụ nghiên cứu, không phải chức năng cho người dùng |
@@ -32,6 +33,6 @@ Kiểm thử dùng máy chủ GitHub/GitLab giả và mô hình trả lời theo
 ## Chưa có, dự kiến
 
 - Hiệu chuẩn bằng cặp phiên bản theo CVE (RQ4).
-- Ngữ cảnh luồng dữ liệu cho ngôn ngữ ngoài Java và luồng qua nhiều tệp.
+- Ngữ cảnh luồng dữ liệu cho ngôn ngữ ngoài Java. Với Java, công cụ lần sang tệp khác tối đa hai bước gọi, khớp theo tên hàm và số tham số.
 - Đường gọi mô hình bằng `claude -p` đã dùng khi quét ghép cặp ở công ty: **không có trong kho** (client `claude-cli:` viết sau, ngày 19/12).
 - Đo chi phí tiền trên mỗi PR ở công ty (mới đo mỗi cảnh báo trên mã nguồn mở).

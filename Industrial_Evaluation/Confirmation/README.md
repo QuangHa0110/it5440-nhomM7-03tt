@@ -16,4 +16,4 @@ Trạng thái: **có một giấy xác nhận ngày 26/11/2026 (nhóm giữ bả
 
 Giấy ký trước khi đợt thử hai tuần kết thúc và trước hai đợt quét ngày 13–14/12, nên không xác nhận được kết quả các đợt đó. Giấy cũng ghi hiện công ty chủ yếu kiểm thử bảo mật thủ công ở giai đoạn UAT.
 
-Theo nhóm trưởng (18/12/2026), công ty Z đã đồng ý công bố số liệu nhãn người, tệp nhận định ẩn danh đợt 13/12 và mô tả hai ca bỏ sót. Kho không kèm minh chứng của việc đồng ý này.
+Theo nhóm trưởng (18/12/2026), công ty Z đã đồng ý công bố số liệu nhãn người, tệp nhận định ẩn danh đợt 13/12 và mô tả hai ca bỏ sót. Nhóm trưởng cho biết thêm ngày 20/12/2026 rằng công ty đã đồng ý công bố số tổng hợp so sánh bộ lọc v1 và v2 (Bảng 6.10 của báo cáo). Kho không kèm minh chứng của các lần đồng ý này.

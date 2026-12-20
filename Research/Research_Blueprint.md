@@ -1,6 +1,6 @@
 # Đề xuất nghiên cứu tiếp theo (Research Blueprint)
 
-Nhóm 7, đề tài 3TT, học phần IT5440 kỳ 2026.1. Bản nháp ngày 17/12/2026.
+Nhóm 7, đề tài 3TT, học phần IT5440 kỳ 2026.1. Bản nháp ngày 17/12/2026, cập nhật ngày 20/12/2026.
 
 **Hướng đề xuất:** đánh giá ngữ cảnh chương trình giúp mô hình ngôn ngữ lớn lọc cảnh báo bảo mật đúng hơn đến đâu, và việc lọc đó có thay đổi cách lập trình viên xử lý cảnh báo trên pull request (PR) hay không.
 
@@ -28,7 +28,8 @@ Nhóm 7, đề tài 3TT, học phần IT5440 kỳ 2026.1. Bản nháp ngày 17/1
 
 - Chưa có mốc PR trước khi có bot, nên không kết luận được bot làm thay đổi hành vi.
 - Khoảng tin cậy của tỉ lệ loại cảnh báo sai còn rộng và số ca loại nhầm quá ít.
-- Mỗi cách chỉ chạy một lần trên mã công ty, trong khi trên mã nguồn mở nhãn thay đổi ở 12% (B) và 22% (C) số cảnh báo qua ba lần chạy.
+- So sánh B với C trên mã công ty chỉ có một lượt (13–14/12), với bản C còn lỗi hết thời gian. Khi chạy lại ba lượt (19–20/12), cách B đổi nhận định ở 16% số cảnh báo.
+- Bộ lọc v2 tăng kết luận đúng từ 108 lên 130 trên 200 cảnh báo nhưng không thu gọn thêm cảnh báo sai. Ý tưởng v2 đến từ chính tập này, nên cần một tập mới có nhãn người.
 - Đợt quét công ty và BenchmarkJava dùng mô hình và bộ luật khác nhau, nên chưa tách được ảnh hưởng của dữ liệu với ảnh hưởng của cấu hình.
 - Chỉ một công ty; nhãn chưa được kỹ sư công ty xác nhận.
 

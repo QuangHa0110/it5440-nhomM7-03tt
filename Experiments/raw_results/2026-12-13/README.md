@@ -14,7 +14,7 @@
 | `nhan_dinh_C` | Nhận định của cách C: giữ / loại / chưa rõ |
 | `ngu_canh_C` | Loại ngữ cảnh C thực nhận (`cap_ham`, `cap_ham,het_thoi_gian`, `cap_ham,khong_ap_dung_luong_du_lieu`, `du_phong_pm10_dong`) |
 
-Các nhận định là của mô hình, **chưa có nhãn người**, chỉ dùng đo mức nhất trí giữa B và C, không đo độ đúng.
+Các nhận định là của mô hình. Hai người đã gán nhãn cả 99 cảnh báo, nhưng **tệp này không kèm nhãn người** (số tổng hợp ở mục 6.2.3 của [báo cáo](../../../Report/Bao_cao_tieu_luan.pdf)). Tệp chỉ dùng đo mức nhất trí giữa B và C, không đo độ đúng.
 
 Đã bỏ: tên kho, đường dẫn và tên tệp, số dòng, mã nguồn, mọi giá trị bí mật. Bảng đối chiếu mã kho với tên thật chỉ giữ trên máy nhóm, không đưa vào repo.
 

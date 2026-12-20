@@ -17,8 +17,9 @@ Cột `loai_tep` ở tệp commit cuối xét cả nội dung tệp (dòng dài 
 
 ## Giới hạn
 
-- **Chưa có nhãn người.** Số ca có kết luận hay độ ổn định không phải là độ đúng.
-- Nhận định từng cảnh báo chưa công bố vì hai người gán nhãn chưa nộp phiếu; nhóm sẽ bổ sung sau đó, có thể đối chiếu bằng mã băm.
+- **Chưa có nhãn cuối.** Hai người đã gán 35 ca, kappa 0,29, còn 8 ca chưa phân xử ([chi tiết](../../protocols/pr-ma-nguon-mo.md#nhận-phiếu-gán-nhãn)). Số ca có kết luận hay độ ổn định không phải là độ đúng.
+- Nhận định từng cảnh báo chưa công bố vì nhãn chưa được phân xử xong; nhóm sẽ bổ sung sau đó, có thể đối chiếu bằng mã băm.
+- 94 cảnh báo ở commit đầu chỉ đến từ 23 PR (46 cảnh báo trong mã chạy đến từ 14 PR), nên khoảng tin cậy rộng.
 - Cảnh báo trong các tệp này là đầu ra của bộ quét, **chưa được xác minh**. Không được đọc là dự án đó có lỗ hổng.
 - Lượt 1 trên mẫu 40 cảnh báo không lưu đầu ra gốc, nên `luot-goi.tsv` chỉ có lượt 2 và 3 của mẫu này.
 - Bộ luật Semgrep `p/default` không được phân phối lại; mã băm của bản đã dùng ở [RUNS.md](../../protocols/RUNS.md).

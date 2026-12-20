@@ -1,6 +1,6 @@
 # Cấu hình các đợt chạy — bản tổng hợp
 
-Cập nhật 19/12/2026. Bảng này gom các giá trị đã ghi rải rác trong báo cáo, bài báo và `Code/configs/eval/`; ô “không có bản ghi” nghĩa là kho không có bằng chứng xác nhận, **không phải** giá trị mặc định. Cấu hình máy và kết quả chi tiết: [Experiments/README.md](../README.md), [báo cáo](../../Report/Bao_cao_tieu_luan.pdf) Chương 4.
+Cập nhật 20/12/2026. Bảng này gom các giá trị đã ghi rải rác trong báo cáo, bài báo và `Code/configs/eval/`; ô “không có bản ghi” nghĩa là kho không có bằng chứng xác nhận, **không phải** giá trị mặc định. Cấu hình máy và kết quả chi tiết: [Experiments/README.md](../README.md), [báo cáo](../../Report/Bao_cao_tieu_luan.pdf) Chương 4.
 
 | Đợt | Dữ liệu | Mô hình / prompt | Bộ luật | Cửa sổ B | Ghi chú |
 |---|---|---|---|---|---|
@@ -12,6 +12,7 @@ Cập nhật 19/12/2026. Bảng này gom các giá trị đã ghi rải rác tro
 | Lặp đo dao động (mã nguồn mở) | 90 cảnh báo, 3 lần | như trên, tắt cache | như trên | 40 dòng | B đổi nhãn 11/90, C đổi 20/90; kết quả gốc không còn |
 | PR mã nguồn mở 19/12 | 7 dự án Java, 368 PR; mẫu 40 cảnh báo; 3 lượt mỗi cách | `claude-sonnet-5-5` qua `claude -p`; prompt v1; không đặt được nhiệt độ, hạt giống | `p/default` tải ngày 15/12, SHA-256 `4a43258cf315397d8c8b676f206573a6083b4e72ec6caa9f9195985bc6c6445f` (khác bản khóa `9c76333a…`), và bộ quét secret | 10 dòng | 240 lượt gọi, 0 lỗi; chi phí, thời gian từ 160 lượt của lượt 2 và 3; [quy trình](pr-ma-nguon-mo.md) |
 | Mẫu có luồng dữ liệu 19/12 | Quét cả kho 7 dự án trên; mẫu 33 cảnh báo; 3 lượt mỗi cách | như trên | như trên | 10 dòng | 198 lượt gọi, 0 lỗi; bộ trích C đã sửa lỗi hết thời gian, thời hạn 5 giây |
+| So sánh bộ lọc v1 và v2, 19–20/12 | 200 cảnh báo có nhãn người của hai đợt 13/12 và 14/12, quét lại khớp 200/200 | `claude-sonnet-5-5` qua client `claude -p` trong kho; prompt v1 và v2; 3 lượt, 4 cấu hình | `p/default` tải ngày 15/12, SHA-256 `4a43258cf315397d8c8b676f206573a6083b4e72ec6caa9f9195985bc6c6445f` (khác bản khóa) | 10 dòng | 0 lượt gọi lỗi; mã v2 khóa trước khi chạy; [chi tiết](../raw_results/2026-12-20-v1-v2/README.md) |
 | Phỏng vấn lập trình viên 15/12 | 5 người D1–D5 | — | — | — | [Survey/README.md](../../Industrial_Evaluation/Survey/README.md); [mẫu phiếu trắng](../../Industrial_Evaluation/Survey/phieu-phong-van.md) |
 
 ## Các ghi chú còn thiếu
@@ -19,7 +20,7 @@ Cập nhật 19/12/2026. Bảng này gom các giá trị đã ghi rải rác tro
 - Ngày bắt đầu và kết thúc chính xác của hai tuần thử tại Z chưa được ghi.
 - Không có bản ghi đầy đủ cấu hình cho hai đợt quét ghép cặp 13–14/12 (mô hình, bán kính B, thời hạn trích của C, người chạy).
 - Không có nhật ký số lần gọi, số lần thử lại, thời gian và chi phí thực tế của đợt công ty.
-- Các đợt công ty gọi mô hình qua `claude -p`; client đó không có trong kho. Kho có một client `claude -p` viết ngày 19/12 cho đợt mã nguồn mở, không phải bản công ty đã dùng. Vì vậy không thể khẳng định chúng dùng các mặc định của mã hiện tại.
+- Các đợt công ty trước ngày 19/12 gọi mô hình qua `claude -p`; client đó không có trong kho. Kho có một client `claude -p` viết ngày 19/12 cho đợt mã nguồn mở, không phải bản công ty đã dùng. Vì vậy không thể khẳng định chúng dùng các mặc định của mã hiện tại.
 
 ## Mặc định của đường gọi mô hình trong mã hiện tại
 
