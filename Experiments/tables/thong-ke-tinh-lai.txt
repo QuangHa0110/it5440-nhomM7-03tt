@@ -12,3 +12,12 @@ Tỉ lệ (khoảng Wilson 95%)
 McNemar chính xác hai phía
   BenchmarkJava: B so với C: 8 so với 38, p = 9.25e-06
   Mã nguồn mở: B so với C: 9 so với 10, p = 1
+Cỡ mẫu để cận trên Wilson của tỉ lệ loại nhầm không quá 10%
+  Loại nhầm 0 ca: cần ít nhất 35 ca Thật
+  Loại nhầm 1 ca: cần ít nhất 53 ca Thật
+  Loại nhầm 2 ca: cần ít nhất 69 ca Thật
+  Loại nhầm 3 ca: cần ít nhất 84 ca Thật
+  Loại nhầm 4 ca: cần ít nhất 99 ca Thật
+  35 ca Thật, xác suất đạt theo tỉ lệ loại nhầm thật: 1%: 70%, 2%: 49%, 3%: 34%, 5%: 17%
+  53 ca Thật, xác suất đạt theo tỉ lệ loại nhầm thật: 1%: 90%, 2%: 71%, 3%: 53%, 5%: 25%
+  113 ca Thật, xác suất đạt theo tỉ lệ loại nhầm thật: 1%: 100%, 2%: 97%, 3%: 87%, 5%: 50%

@@ -10,7 +10,7 @@
 | Claude Code (Claude Sonnet 5.5) | Viết mã lưu và dùng lại nhận định (`--llm-cache`, `--llm-replay`) và 4 ca kiểm thử (17/12/2026) | Kiểm thử tự động (451 đạt, 1 bỏ qua), `ruff`, `mypy` |
 | Claude Code (các mô hình Claude) | Soạn slide bảo vệ (18–19/12/2026) | Kiểm cấu trúc tệp, xem lại từng trang, đối chiếu số với báo cáo; người trình bày đọc lại phần của mình |
 | Claude Code (các mô hình Claude) | Viết client `claude -p`, sửa lỗi chạy trên Windows, sửa lỗi hết thời gian của bộ trích C và các ca kiểm thử đi kèm (19/12/2026) | Kiểm thử tự động ngày 19/12 (462 đạt, 1 bỏ qua), `ruff`, `mypy`; so kết quả tra cứu trước và sau khi sửa trên 25 tên hàm của apollo |
-| Claude Code (các mô hình Claude) | Đợt PR mã nguồn mở 19/12/2026: soạn quy trình, quét, chọn mẫu, chạy B và C, tính số liệu, soạn phiếu gán nhãn | Tính lại bằng `python Experiments/evaluation_scripts/bang_pr_mo_19_12.py`. **AI không gán nhãn**: 35 ca do hai người gán, theo xác nhận của nhóm trưởng là không dùng AI; chưa phân xử xong |
+| Claude Code (các mô hình Claude) | Đợt PR mã nguồn mở 19/12/2026: soạn quy trình, quét, chọn mẫu, chạy B và C, tính số liệu, soạn phiếu gán nhãn | Tính lại bằng `python Experiments/evaluation_scripts/bang_pr_mo_19_12.py`. **Nhãn của 35 ca do hai người gán**, theo xác nhận của nhóm trưởng là không dùng AI. 8 ca lệch do nhóm trưởng phân xử ngày 20/12; AI trích đoạn mã, tra nơi gọi và tóm tắt lý do của hai người để nhóm trưởng xem, không đề xuất nhãn ([chi tiết](Experiments/protocols/pr-ma-nguon-mo.md#phân-xử-8-ca-lệch)). Có một lần AI gán thử riêng, không dùng làm nhãn (xem mục dưới) |
 | Claude Code (các mô hình Claude) | Thiết kế và viết bộ lọc v2, kiểm thử; chạy so sánh v1 và v2 trên 200 cảnh báo công ty, tính số liệu và soạn phần tương ứng trong báo cáo, bài báo, slide (19–20/12/2026) | Kiểm thử tự động (494 đạt, 1 bỏ qua), `ruff`, `mypy`; khóa mã bằng mã băm trước khi chạy. Nhãn của 200 cảnh báo do người gán từ trước |
 | Trợ lý AI (DeepSeek Harness) | Rà soát, tích hợp kết quả phỏng vấn và sửa đồng bộ tài liệu, báo cáo, bài báo (18/12/2026) | Thành viên phụ trách rà soát lại từng số liệu với phiếu phỏng vấn gốc trước khi nộp |
 
@@ -19,6 +19,7 @@
 - Claude Sonnet 5.5: nhận định cảnh báo ở công ty Z và trên cảnh báo của bảy dự án mã nguồn mở (19/12/2026).
 - DeepSeek: nhận định cảnh báo trên BenchmarkJava và mã nguồn mở.
 - Claude Opus, Claude Sonnet: gán nhãn tham chiếu cho 121 cảnh báo và 50 ca kiểm trên mã nguồn mở. Không có người kiểm định, nên kết quả này chỉ để tham khảo.
+- Hai tác tử AI gán thử 40 cảnh báo trên PR mã nguồn mở (O01–O40, ngày 19/12/2026), trước khi nhóm nhận phiếu của người gán. Kết quả lưu riêng trong kho phát triển, không dùng làm nhãn và không có trong số liệu nào của báo cáo hay bài báo. Theo xác nhận của nhóm trưởng ngày 20/12/2026, người gán không tham khảo kết quả này ([chi tiết](Experiments/protocols/pr-ma-nguon-mo.md#nhận-phiếu-gán-nhãn)).
 - Nhãn cho 200 cảnh báo của công ty do hai người gán độc lập, không xem nhận định của mô hình.
 
 ## Cách kiểm tra chung

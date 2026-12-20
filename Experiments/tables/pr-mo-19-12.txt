@@ -39,3 +39,20 @@
       trung vị 3.7 giây, p95 5.0 giây
    pr-40, C: 80 lượt, lỗi 0, 0.5628 USD (0.0070/lượt)
       trung vị 3.7 giây, p95 4.7 giây
+
+6. Đối chiếu với nhãn người trên 35 ca (thăm dò)
+   Hai người trùng 27/35 ca, kappa 0,29; phân xử 8 ca
+   Cảnh báo trên PR: 15 ca, 13 Sai, 2 Thật
+      B_v1: thu gọn 13/13 ca Sai (Wilson 77,2%–100,0%), loại nhầm 0/2 ca Thật; bỏ ca phân xử: 12/12
+      C_v1: thu gọn 13/13 ca Sai (Wilson 77,2%–100,0%), loại nhầm 0/2 ca Thật; bỏ ca phân xử: 12/12
+      v2: thu gọn 13/13 ca Sai (Wilson 77,2%–100,0%), loại nhầm 0/2 ca Thật; bỏ ca phân xử: 12/12
+      chỉ B_v1 đúng 0, chỉ C_v1 đúng 0 (McNemar chính xác p = 1,000)
+      chỉ B_v1 đúng 0, chỉ v2 đúng 0 (McNemar chính xác p = 1,000)
+      chỉ C_v1 đúng 0, chỉ v2 đúng 0 (McNemar chính xác p = 1,000)
+   Có luồng dữ liệu: 20 ca, 20 Sai, 0 Thật
+      B_v1: thu gọn 4/20 ca Sai (Wilson 8,1%–41,6%), loại nhầm 0/0 ca Thật; bỏ ca phân xử: 4/13
+      C_v1: thu gọn 10/20 ca Sai (Wilson 29,9%–70,1%), loại nhầm 0/0 ca Thật; bỏ ca phân xử: 10/13
+      v2: thu gọn 11/20 ca Sai (Wilson 34,2%–74,2%), loại nhầm 0/0 ca Thật; bỏ ca phân xử: 10/13
+      chỉ B_v1 đúng 0, chỉ C_v1 đúng 6 (McNemar chính xác p = 0,031)
+      chỉ B_v1 đúng 0, chỉ v2 đúng 7 (McNemar chính xác p = 0,016)
+      chỉ C_v1 đúng 1, chỉ v2 đúng 2 (McNemar chính xác p = 1,000)

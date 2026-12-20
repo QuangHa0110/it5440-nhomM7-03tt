@@ -79,17 +79,17 @@ Mỗi cấu hình chạy ít nhất ba lần. Tỉ lệ được báo cáo kèm 
 
 ## 7. Thành viên đăng ký tiếp tục, nhiệm vụ và tiến độ
 
-Cột "Nhiệm vụ đề xuất" lấy theo vai trò hiện tại của mỗi người và chỉ là đề xuất; thành viên xác nhận đăng ký và nhiệm vụ ở cột giữa trước khi nộp bản cuối.
+Cột "Nhiệm vụ đề xuất" lấy theo vai trò hiện tại của mỗi người và chỉ là đề xuất; từng người có thể điều chỉnh sau. Cột "Đăng ký tiếp tục" do nhóm trưởng ghi lại ngày 20/12/2026: cả bảy thành viên đồng ý tham gia.
 
 | Thành viên | Đăng ký tiếp tục | Nhiệm vụ đề xuất |
 |---|---|---|
-| Đặng Văn Quang Hà | Chờ xác nhận | Điều phối, xin chấp thuận dữ liệu, khóa cấu hình, thống kê và gói tái lập |
-| Trần Đức Tuấn Kiên | Chờ xác nhận | NQ2: bộ trích ngữ cảnh có kiểu hoặc luồng dữ liệu liên thủ tục |
-| Nguyễn Quang Tri | Chờ xác nhận | Ghi cấu hình mỗi lượt chạy, đưa client đợt quét vào mã nguồn, lặp lần chạy |
-| Nguyễn Hoàng Giang Anh | Chờ xác nhận | NQ1: gán thêm nhãn, phân loại nguyên nhân thất bại |
-| Vũ Đình Minh | Chờ xác nhận | NQ1: phân tích ca bỏ sót, chi phí; viết bài hội nghị |
-| Lê Quỳnh Lan | Chờ xác nhận | NQ3: khảo sát và phỏng vấn lập trình viên, quan hệ với công ty |
-| Nguyễn Hoàng Sơn | Chờ xác nhận | Chế độ chạy ngầm, `--llm-replay` trên dữ liệu mới; biên tập LaTeX |
+| Đặng Văn Quang Hà | Đăng ký | Điều phối, xin chấp thuận dữ liệu, khóa cấu hình, thống kê và gói tái lập |
+| Trần Đức Tuấn Kiên | Đăng ký | NQ2: bộ trích ngữ cảnh có kiểu hoặc luồng dữ liệu liên thủ tục |
+| Nguyễn Quang Tri | Đăng ký | Ghi cấu hình mỗi lượt chạy, đưa client đợt quét vào mã nguồn, lặp lần chạy |
+| Nguyễn Hoàng Giang Anh | Đăng ký | NQ1: gán thêm nhãn, phân loại nguyên nhân thất bại |
+| Vũ Đình Minh | Đăng ký | NQ1: phân tích ca bỏ sót, chi phí; viết bài hội nghị |
+| Lê Quỳnh Lan | Đăng ký | NQ3: khảo sát và phỏng vấn lập trình viên, quan hệ với công ty |
+| Nguyễn Hoàng Sơn | Đăng ký | Chế độ chạy ngầm, `--llm-replay` trên dữ liệu mới; biên tập LaTeX |
 
 **Tiến độ đề xuất**
 

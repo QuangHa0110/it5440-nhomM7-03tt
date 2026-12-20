@@ -82,7 +82,7 @@ Trên OWASP BenchmarkJava, C phân loại đúng 152/163 và B 122/163; trên m�
 Đợt bổ sung ngày 19/12/2026 trên PR của bảy dự án mã nguồn mở, cùng mô hình Claude Sonnet 5.5 ([dữ liệu](Experiments/raw_results/2026-12-19-pr-mo/README.md), tính lại được):
 
 - Qua ba lượt chạy, nhận định giữ nguyên ở 88–95% cảnh báo. Chi phí 0,007–0,023 USD cho mỗi cảnh báo trong một lượt chạy.
-- Trên 33 cảnh báo có luồng dữ liệu, C có kết luận ở 17 ca, B ở 8 ca. Chưa có nhãn cuối nên **chưa biết kết luận nào đúng**: hai người đã gán 35 ca nhưng kappa mới 0,29, còn 8 ca lệch chưa phân xử ([chi tiết](Experiments/protocols/pr-ma-nguon-mo.md#nhận-phiếu-gán-nhãn)).
+- Trên 33 cảnh báo có luồng dữ liệu, C có kết luận ở 17 ca, B ở 8 ca. Trong 20 ca đã có nhãn người (đều là cảnh báo sai), C thu gọn đúng 10, B 4. Trên 15 cảnh báo của PR có nhãn, B và C như nhau: thu gọn 13/13 cảnh báo sai, không loại nhầm 2 cảnh báo thật. Kết quả này là **thăm dò**: kappa giữa hai người gán chỉ 0,29, 8 ca lệch do nhóm trưởng phân xử không mù, và mẫu có quá ít cảnh báo thật để đo tỉ lệ loại nhầm ([chi tiết](Experiments/protocols/pr-ma-nguon-mo.md#phân-xử-8-ca-lệch)).
 - Không có bot, 28/94 cảnh báo (30%, KTC 95%: 15–49%) tự biến mất trước khi merge; 94 cảnh báo này chỉ đến từ 23 PR. Đây là mốc tham khảo từ dự án khác, không đủ để kết luận tác động của bot ở công ty Z.
 
 ## Hướng phát triển

@@ -1,8 +1,8 @@
 """Tính lại các số của đợt mã nguồn mở ngày 19/12/2026 từ dữ liệu trong kho.
 
-Nhận định từng cảnh báo chưa công bố vì hai người gán nhãn chưa nộp phiếu, nên phần nhận định
-chỉ đọc lại từ tệp tổng hợp. Mốc không có bot, trích ngữ cảnh, thời gian và chi phí tính từ
-từng dòng dữ liệu.
+Nhận định từng cảnh báo chỉ công bố cho 35 ca có nhãn người, nên phần nhận định trên cả hai mẫu
+đọc lại từ tệp tổng hợp. Mốc không có bot, trích ngữ cảnh, thời gian, chi phí và phần đối chiếu
+với nhãn người tính từ từng dòng dữ liệu.
 Chạy: python Experiments/evaluation_scripts/bang_pr_mo_19_12.py
 """
 
@@ -11,6 +11,7 @@ import json
 import random
 import sys
 from collections import Counter
+from math import comb, sqrt
 from pathlib import Path
 from statistics import median
 
@@ -38,6 +39,67 @@ def bootstrap_theo_pr(dong: list[dict]) -> tuple[int, int, float, float, int]:
 
 def phan_tram(x: float) -> str:
     return f"{100 * x:.1f}%".replace(".", ",")
+
+
+def wilson(k: int, n: int) -> str:
+    z, p = 1.959964, k / n
+    giua, nua = p + z * z / (2 * n), z * sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    mau = 1 + z * z / n
+    return f"{phan_tram(max(0, (giua - nua) / mau))}–{phan_tram(min(1, (giua + nua) / mau))}"
+
+
+def mcnemar(a: int, b: int) -> float:
+    n = a + b
+    return min(1.0, 2 * sum(comb(n, i) for i in range(min(a, b) + 1)) / 2**n) if n else 1.0
+
+
+def da_so(v: list[str]) -> str:
+    x, n = Counter(v).most_common(1)[0]
+    return x if 2 * n > len(v) else "unknown"
+
+
+def doi_chieu_nhan_nguoi() -> None:
+    nhan = doc("nhan-35-ca.tsv")
+    print(f"\n6. Đối chiếu với nhãn người trên {len(nhan)} ca (thăm dò)")
+    ten_nhan = ("Thật", "Sai", "Không xác định")
+    n1, n2 = ([r[c] for r in nhan] for c in ("nhan_nguoi_1", "nhan_nguoi_2"))
+    po = sum(a == b for a, b in zip(n1, n2, strict=True)) / len(nhan)
+    pe = sum(n1.count(x) * n2.count(x) for x in ten_nhan) / len(nhan) ** 2
+    kappa = f"{(po - pe) / (1 - pe):.2f}".replace(".", ",")
+    trung = round(po * len(nhan))
+    print(
+        f"   Hai người trùng {trung}/{len(nhan)} ca, kappa {kappa}; phân xử {len(nhan) - trung} ca"
+    )
+    cach = ("B_v1", "C_v1", "v2")
+    for chu, ten in (("O", "Cảnh báo trên PR"), ("D", "Có luồng dữ liệu")):
+        ca = [r for r in nhan if r["ma_ca"].startswith(chu)]
+        sai, that = ([r for r in ca if r["nhan_cuoi"] == x] for x in ("Sai", "Thật"))
+        loai = {
+            c: {
+                r["ma_ca"]
+                for r in ca
+                if da_so([r[f"{c}_luot_{i}"] for i in (1, 2, 3)]) == "likely_false"
+            }
+            for c in cach
+        }
+        print(f"   {ten}: {len(ca)} ca, {len(sai)} Sai, {len(that)} Thật")
+        for c in cach:
+            k = sum(r["ma_ca"] in loai[c] for r in sai)
+            nham = sum(r["ma_ca"] in loai[c] for r in that)
+            chua_lech = [r for r in sai if r["phan_xu"] == "0"]
+            k0 = sum(r["ma_ca"] in loai[c] for r in chua_lech)
+            print(
+                f"      {c}: thu gọn {k}/{len(sai)} ca Sai (Wilson {wilson(k, len(sai))}), "
+                f"loại nhầm {nham}/{len(that)} ca Thật; bỏ ca phân xử: {k0}/{len(chua_lech)}"
+            )
+        dung = {
+            c: {r["ma_ca"] for r in ca if (r["ma_ca"] in loai[c]) == (r["nhan_cuoi"] == "Sai")}
+            for c in cach
+        }
+        for a, b in (("B_v1", "C_v1"), ("B_v1", "v2"), ("C_v1", "v2")):
+            x, y = len(dung[a] - dung[b]), len(dung[b] - dung[a])
+            p = f"{mcnemar(x, y):.3f}".replace(".", ",")
+            print(f"      chỉ {a} đúng {x}, chỉ {b} đúng {y} (McNemar chính xác p = {p})")
 
 
 def main() -> None:
@@ -97,6 +159,8 @@ def main() -> None:
                 f"   {ten}, {c}: {len(g)} lượt, lỗi {loi}, {usd:.4f} USD ({usd / len(g):.4f}/lượt)"
             )
             print(f"      trung vị {median(ms) / 1000:.1f} giây, p95 {p95 / 1000:.1f} giây")
+
+    doi_chieu_nhan_nguoi()
 
 
 if __name__ == "__main__":

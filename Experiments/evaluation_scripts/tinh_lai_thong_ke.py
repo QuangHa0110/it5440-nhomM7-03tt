@@ -43,6 +43,20 @@ def mcnemar_exact(b: int, c: int) -> float:
     return min(1.0, 2 * tail)
 
 
+def so_ca_that_can(nham: int, nguong: float = 0.1) -> int:
+    """Số ca Thật ít nhất để cận trên Wilson không quá ngưỡng khi loại nhầm `nham` ca."""
+    n = nham + 1
+    while wilson(nham, n)[1] > nguong:
+        n += 1
+    return n
+
+
+def xac_suat_dat(n: int, ti_le: float, nguong: float = 0.1) -> float:
+    """Xác suất cận trên Wilson không quá ngưỡng nếu tỉ lệ loại nhầm thật là `ti_le`."""
+    dat = [k for k in range(n + 1) if wilson(k, n)[1] <= nguong]
+    return sum(comb(n, k) * ti_le**k * (1 - ti_le) ** (n - k) for k in dat)
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     print("Tỉ lệ (khoảng Wilson 95%)")
@@ -52,6 +66,12 @@ def main() -> None:
     print("McNemar chính xác hai phía")
     for name, b, c in PAIRS:
         print(f"  {name}: {b} so với {c}, p = {mcnemar_exact(b, c):.3g}")
+    print("Cỡ mẫu để cận trên Wilson của tỉ lệ loại nhầm không quá 10%")
+    for k in range(5):
+        print(f"  Loại nhầm {k} ca: cần ít nhất {so_ca_that_can(k)} ca Thật")
+    for n in (35, 53, 113):
+        x = ", ".join(f"{p:.0%}: {xac_suat_dat(n, p):.0%}" for p in (0.01, 0.02, 0.03, 0.05))
+        print(f"  {n} ca Thật, xác suất đạt theo tỉ lệ loại nhầm thật: {x}")
 
 
 if __name__ == "__main__":

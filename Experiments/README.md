@@ -36,7 +36,8 @@ Trạng thái:
 | Không có bot, 28/94 cảnh báo (30%, 15–49%) biến mất trước merge ở bảy dự án mở | Đoạn RQ3 | [canh-bao-commit-dau.tsv](raw_results/2026-12-19-pr-mo/canh-bao-commit-dau.tsv) | `python Experiments/evaluation_scripts/bang_pr_mo_19_12.py` | Kiểm chứng được; chỉ là mốc tham khảo |
 | Claude Sonnet 5.5: 0,007 USD mỗi lượt gọi (một cảnh báo, một lượt chạy) trên PR, 0,012 (B) và 0,023 (C) khi có luồng dữ liệu | Bảng đợt bổ sung | [luot-goi.tsv](raw_results/2026-12-19-pr-mo/luot-goi.tsv) | cùng lệnh trên | Kiểm chứng được |
 | Ba lượt giữ nguyên nhận định: 38/40 và 38/40 trên PR; B 31/33, C 29/33 khi có luồng dữ liệu | Bảng đợt bổ sung | [tong-hop-nhan-dinh.json](raw_results/2026-12-19-pr-mo/tong-hop-nhan-dinh.json) | cùng lệnh trên | Một phần: chỉ có số tổng hợp |
-| Khi có luồng dữ liệu, C có kết luận 17/33, B 8/33 (chưa có nhãn cuối, không phải độ đúng) | Bảng đợt bổ sung | như trên | cùng lệnh trên | Một phần: chỉ có số tổng hợp |
+| Khi có luồng dữ liệu, C có kết luận 17/33, B 8/33 (không phải độ đúng) | Bảng đợt bổ sung | như trên | cùng lệnh trên | Một phần: chỉ có số tổng hợp |
+| Trên 35 ca có nhãn người: 15 ca PR, B và C đều thu gọn 13/13 Sai, 0/2 Thật; 20 ca luồng dữ liệu (đều Sai), B 4, C 10 (p = 0,031) | Mục kết quả đợt bổ sung | `nhan-35-ca.tsv` | cùng lệnh trên, phần 6 | Thăm dò; tính lại được từ kho |
 | Bộ trích C hết thời gian ở 51/54 ca trước khi sửa, 0/54 sau khi sửa | Đoạn "An extraction defect" | [ung-vien-luong-du-lieu.tsv](raw_results/2026-12-19-pr-mo/ung-vien-luong-du-lieu.tsv) | cùng lệnh trên | Kiểm chứng được từ kết quả đã lưu |
 | Chạy ba lần: B đổi nhãn 11/90, C 20/90 | Đoạn mã nguồn mở | Như trên | Không có | Chưa tái lập được, thăm dò |
 | Đợt thử khảo sát ban đầu: 22 PR, 17 cảnh báo mới, 14 biến mất trước merge, 18% cảnh báo sai hiệu dụng (suy từ phản ứng tác giả PR, chưa có nhãn người) | Bảng hành vi | Ghi chép đếm tay | Không có (dữ liệu gốc không còn) | Thăm dò |

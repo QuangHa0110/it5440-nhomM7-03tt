@@ -92,4 +92,26 @@ Ghi ngày 20/12/2026, **sau khi nhận phiếu, trước khi phân xử**.
 - Người 2 nộp hai bản. Bản đầu trùng cả 35 nhãn với Người 1, và phần căn cứ giống hệt ở 26 ca. Bản sau viết lại toàn bộ lý do và căn cứ: 33 Sai, 2 Thật.
 - Tính theo bản sau, hai người trùng nhãn 27/35 ca, kappa 0,29, dưới ngưỡng 0,6. Cả 8 ca lệch (D05, D10, D11, D14, D15, D16, D20, O06) đều là "Không xác định" ở Người 1 và "Sai" ở Người 2.
 - Theo nhóm trưởng, việc gán không dùng AI. Nhóm chưa kiểm chứng được mức độc lập giữa hai phiếu.
-- Nhãn chưa được phân xử nên chưa dùng để so B với C hay v1 với v2. Khi có nhãn cuối, kết quả được báo dù nghiêng về cách nào, kèm kappa của lần gán đầu và thông tin về hai bản phiếu.
+- Ngày 19/12/2026, trước khi nhận phiếu, hai tác tử AI đã gán thử riêng 40 ca trên PR (O01–O40). Kết quả đó không dùng làm nhãn; theo nhóm trưởng, người gán không tham khảo. Đối chiếu ngày 20/12 trên 15 ca chung (O01–O15) với bản của tác tử thứ hai: Người 1 trùng nhãn 14 ca, bản sau của Người 2 trùng 15 ca, không có câu lý do nào giống hệt. Phép đối chiếu này không chứng minh hay loại trừ việc tham khảo.
+- Lúc ghi mục này, nhãn chưa được phân xử nên chưa dùng để so B với C hay v1 với v2 (xem mục sau). Khi có nhãn cuối, kết quả được báo dù nghiêng về cách nào, kèm kappa của lần gán đầu và thông tin về hai bản phiếu.
+
+## Phân xử 8 ca lệch
+
+Ghi ngày 20/12/2026, sau khi phân xử.
+
+- **Người phân xử:** nhóm trưởng, không phải một trong hai người gán. Đây **không phải phân xử mù**: nhóm trưởng đã biết hai người lệch nhau thế nào, và xem nhãn cùng lý do của cả hai trước khi chọn. Quy trình ban đầu dự kiến hai người gán cùng đọc lại mã.
+- **Cách làm:** lần lượt từng ca, trả lời Thật, Sai hoặc Không xác định. Claude Code trích đoạn mã, tra nơi gọi ở đúng commit và tóm tắt lý do của hai người; nó không đề xuất nhãn. Việc chọn đoạn mã để trình bày vẫn có thể ảnh hưởng tới quyết định.
+- **Kết quả:** cả 8 ca được chọn là Sai, theo lý do của Người 2. Nhãn cuối của 35 ca: 33 Sai, 2 Thật (O08, O15), trùng hoàn toàn với bản sau của Người 2. Kappa của lần gán đầu vẫn là 0,29.
+- **Ca cần xem lại:** D14. Khi tra mã, Claude Code nêu thêm rằng kết quả của một biểu thức được đưa lại vào chuỗi mẫu rồi tìm tiếp `${...}` (`GeneratorFactory.java:95-108`), điều hai người gán không nhắc. Nhóm trưởng giữ nhãn Sai; chưa ai chạy thử để kiểm. B và C đều trả "chưa rõ" ở ca này.
+- **Dữ liệu:** [nhan-35-ca.tsv](../raw_results/2026-12-19-pr-mo/nhan-35-ca.tsv) có nhãn và nhận định từng lượt; [phan-xu-8-ca.tsv](../raw_results/2026-12-19-pr-mo/phan-xu-8-ca.tsv) có lý do được chấp nhận.
+
+Kết quả theo cách chấm đã ghi ở trên (đa số ba lượt, "chưa rõ" tính là giữ):
+
+| Mẫu | Cách | Thu gọn ca Sai | Loại nhầm ca Thật |
+|---|---|---|---|
+| 15 ca trên PR (13 Sai, 2 Thật) | B, C và v2 như nhau | 13/13 (77,2–100%) | 0/2 |
+| 20 ca có luồng dữ liệu (20 Sai) | B | 4/20 (8,1–41,6%) | không đo được |
+| | C | 10/20 (29,9–70,1%) | không đo được |
+| | v2 | 11/20 (34,2–74,2%) | không đo được |
+
+Trên 20 ca có luồng dữ liệu, C đúng và B chưa rõ ở 6 ca, không có ca ngược lại (McNemar chính xác p = 0,031). Cả 6 ca này hai người gán đã trùng nhãn từ đầu, nên việc phân xử không tạo ra chênh lệch giữa B và C. Kết quả là **thăm dò**: mẫu nhỏ, chọn theo điều kiện C thêm được ngữ cảnh, nhiều ca cùng dự án, không hiệu chỉnh cho nhiều phép so sánh. Mẫu này không có ca Thật nào, nên cách nào thu gọn nhiều hơn cũng được điểm cao hơn và không biết được C có loại nhầm nhiều hơn B hay không. Với 2 ca Thật trên PR, 0/2 cũng chưa nói được gì về tỉ lệ loại nhầm.

@@ -5,7 +5,7 @@
 | Cột | Ý nghĩa |
 |---|---|
 | `ma_kho` | Mã kho đã ẩn danh (R01–R10; R05 và R07 không có cảnh báo trong tệp) |
-| `pr_tong_hop` | Số thứ tự PR tổng hợp trong kho (mỗi tệp có cảnh báo một PR; không phải PR thật) |
+| `pr_tong_hop` | Số thứ tự PR tổng hợp trong kho (mỗi tệp có cảnh báo một PR; không phải PR thật của lập trình viên). Theo nhóm trưởng (ghi lại ngày 20/12/2026), các PR này được tạo trên kho thật của công ty Z, có sự cho phép của công ty |
 | `luat` | Tên luật Semgrep |
 | `muc_do` | Mức nghiêm trọng do Semgrep gán |
 | `cwe` | CWE của luật |

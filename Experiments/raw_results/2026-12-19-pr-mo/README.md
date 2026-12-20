@@ -11,14 +11,16 @@ Quy trình và các thay đổi có ghi ngày: [pr-ma-nguon-mo.md](../../protoco
 | `ung-vien-luong-du-lieu.tsv` | 54 cảnh báo có CWE luồng dữ liệu khi quét cả kho; tình trạng trích ngữ cảnh trước và sau khi sửa chỉ mục; 33 ca có mã (D01–D33) là mẫu so sánh B và C |
 | `luot-goi.tsv` | 358 lượt gọi mô hình: token, chi phí, thời gian. Không ghi mã ca, thứ tự đã xáo |
 | `tong-hop-nhan-dinh.json` | Nhận định của B và C qua ba lượt, chỉ số đếm |
+| `nhan-35-ca.tsv` | Nhãn của hai người, nhãn cuối và nhận định từng lượt của B, C (v1) và v2 trên 35 ca có nhãn |
+| `phan-xu-8-ca.tsv` | 8 ca lệch: nhãn hai người, nhãn cuối, lý do và căn cứ được chấp nhận |
 | `ma-bam-nhan-dinh.txt` | SHA-256 của các tệp nhận định gốc, chốt trước khi có nhãn người |
 
 Cột `loai_tep` ở tệp commit cuối xét cả nội dung tệp (dòng dài trên 2.000 ký tự coi là tệp đóng gói); ở tệp commit đầu chỉ xét đường dẫn.
 
 ## Giới hạn
 
-- **Chưa có nhãn cuối.** Hai người đã gán 35 ca, kappa 0,29, còn 8 ca chưa phân xử ([chi tiết](../../protocols/pr-ma-nguon-mo.md#nhận-phiếu-gán-nhãn)). Số ca có kết luận hay độ ổn định không phải là độ đúng.
-- Nhận định từng cảnh báo chưa công bố vì nhãn chưa được phân xử xong; nhóm sẽ bổ sung sau đó, có thể đối chiếu bằng mã băm.
+- **Nhãn chỉ có cho 35 trên 73 ca và độ tin cậy còn thấp.** Kappa của hai người gán là 0,29; 8 ca lệch do nhóm trưởng phân xử, không mù ([chi tiết](../../protocols/pr-ma-nguon-mo.md#phân-xử-8-ca-lệch)). Chỉ có 2 ca Thật nên không đo được tỉ lệ loại nhầm. Số ca có kết luận hay độ ổn định không phải là độ đúng.
+- Nhận định từng cảnh báo chỉ công bố cho 35 ca có nhãn. 38 ca còn lại chưa có nhãn nên chỉ có số tổng hợp và mã băm.
 - 94 cảnh báo ở commit đầu chỉ đến từ 23 PR (46 cảnh báo trong mã chạy đến từ 14 PR), nên khoảng tin cậy rộng.
 - Cảnh báo trong các tệp này là đầu ra của bộ quét, **chưa được xác minh**. Không được đọc là dự án đó có lỗ hổng.
 - Lượt 1 trên mẫu 40 cảnh báo không lưu đầu ra gốc, nên `luot-goi.tsv` chỉ có lượt 2 và 3 của mẫu này.

@@ -1,0 +1,36 @@
+ma_ca	nhan_nguoi_1	nhan_nguoi_2	phan_xu	nhan_cuoi	B_v1_luot_1	B_v1_luot_2	B_v1_luot_3	C_v1_luot_1	C_v1_luot_2	C_v1_luot_3	v2_luot_1	v2_luot_2	v2_luot_3
+D01	Sai	Sai	0	Sai	unknown	unknown	unknown	unknown	unknown	unknown	unknown	unknown	unknown
+D02	Sai	Sai	0	Sai	unknown	unknown	unknown	unknown	unknown	unknown	likely_false	unknown	likely_false
+D03	Sai	Sai	0	Sai	unknown	unknown	unknown	unknown	likely_false	likely_false	likely_false	likely_false	likely_false
+D04	Sai	Sai	0	Sai	unknown	unknown	unknown	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+D05	Không xác định	Sai	1	Sai	unknown	unknown	unknown	unknown	unknown	unknown	unknown	unknown	unknown
+D06	Sai	Sai	0	Sai	unknown	unknown	unknown	likely_false	likely_false	likely_false	unknown	likely_false	unknown
+D07	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+D08	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+D09	Sai	Sai	0	Sai	unknown	unknown	unknown	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+D10	Không xác định	Sai	1	Sai	unknown	unknown	unknown	unknown	unknown	unknown	unknown	unknown	unknown
+D11	Không xác định	Sai	1	Sai	unknown	unknown	unknown	unknown	likely_false	unknown	likely_false	likely_false	likely_false
+D12	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+D13	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+D14	Không xác định	Sai	1	Sai	unknown	unknown	likely_true	unknown	unknown	unknown	unknown	unknown	unknown
+D15	Không xác định	Sai	1	Sai	unknown	unknown	unknown	unknown	unknown	unknown	unknown	unknown	unknown
+D16	Không xác định	Sai	1	Sai	unknown	unknown	unknown	unknown	unknown	unknown	unknown	unknown	unknown
+D17	Sai	Sai	0	Sai	unknown	unknown	unknown	likely_false	likely_false	unknown	likely_false	likely_false	likely_false
+D18	Sai	Sai	0	Sai	unknown	unknown	unknown	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+D19	Sai	Sai	0	Sai	unknown	unknown	unknown	unknown	unknown	unknown	unknown	unknown	likely_false
+D20	Không xác định	Sai	1	Sai	unknown	unknown	unknown	unknown	unknown	unknown	unknown	likely_false	unknown
+O01	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+O02	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+O03	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+O04	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+O05	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+O06	Không xác định	Sai	1	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+O07	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+O08	Thật	Thật	0	Thật	likely_true	likely_true	likely_true	likely_true	likely_true	likely_true	likely_true	likely_true	likely_true
+O09	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+O10	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+O11	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+O12	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+O13	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+O14	Sai	Sai	0	Sai	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false	likely_false
+O15	Thật	Thật	0	Thật	likely_true	likely_true	likely_true	likely_true	likely_true	likely_true	likely_true	likely_true	likely_true

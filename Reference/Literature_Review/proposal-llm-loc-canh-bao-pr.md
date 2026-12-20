@@ -226,6 +226,8 @@ flowchart TB
 
 Mục tiêu là 300 cảnh báo duy nhất, gồm 100 cho `dev` và 200 cho `eval`. Mức tối thiểu là 200 cảnh báo, gồm 60 cho `dev` và 140 cho `eval`. Nếu quá ít cảnh báo trên PR, nhóm bổ sung bằng quét nhánh chính.
 
+> **Sửa ngày 20/12/2026, cho lần đánh giá sau:** cỡ mẫu của `eval` đặt theo số cảnh báo thật, mục tiêu 113 và tối thiểu 35, để cận trên Wilson của tỉ lệ loại nhầm có thể xuống dưới 10%. Với mức 140 cảnh báo mà chỉ 12% là thật thì chỉ có khoảng 17 ca Thật, không đủ. Cách tính ở mục Thống kê, chương 4 của báo cáo.
+
 ### 7.3. Tách dev và eval
 
 - Chia theo thời gian: PR cũ hơn vào `dev`, PR mới hơn và PR trong thời gian chạy vào `eval`. Nếu có nhiều repo thì giữ một repo chỉ dùng cho `eval`.

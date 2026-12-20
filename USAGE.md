@@ -39,11 +39,12 @@ Cả ba cho đúng số cảnh báo trên ngày 17/12/2026. Công cụ hoạt đ
 Công cụ chạy trên bất kỳ repo Git cục bộ nào có hai nhánh (đích và đầu PR), không cần máy chủ git:
 
 ```bash
-uv run pr-triage run --repo <đường dẫn repo của bạn> --base <nhánh đích> --head <nhánh PR> --pr <số PR> --variants none --out out/moi
+uv run pr-triage run --repo <đường dẫn repo của bạn> --base <nhánh đích> --head <nhánh PR> --pr <số PR> --variants none --out out/moi --rules configs/semgrep/java-injection.yml
 ```
 
 - `--variants none` chỉ quét, không cần mô hình. Thêm `--variants B` hoặc `C` (kèm cấu hình trong [INSTALL.md](INSTALL.md)) để có nhận định; C chỉ dựng ngữ cảnh luồng dữ liệu cho Java.
-- Không có `--rules`, công cụ dùng bộ `p/default` (xem lưu ý trong INSTALL). Muốn nhanh và chạy ngay, dùng `--rules configs/semgrep/java-injection.yml`.
+- `configs/semgrep/java-injection.yml` có sẵn trong kho nên lệnh trên chạy được ngay, nhưng chỉ gồm ba luật SQL injection cho Java (CWE-89). Bộ quét secret của công cụ vẫn chạy kèm. Vì vậy 0 cảnh báo không có nghĩa là mã không có loại lỗi khác, ví dụ command injection.
+- Muốn quét rộng hơn, tải bộ `p/default` trước theo [INSTALL.md](INSTALL.md) rồi bỏ `--rules`. Chưa tải mà bỏ `--rules`, công cụ dừng với lỗi `thiếu bộ luật default`.
 - Cảnh báo **mới** là cảnh báo có ở `--head` mà không có ở `--base` (so bằng dấu vân tay). Cảnh báo đã có sẵn ở nhánh đích không được báo.
 - Kết quả đọc như phần dưới: `status` là `ok`, `errors` là 0 thì lượt chạy hợp lệ. Mã nguồn của người dùng không bị sửa.
 
