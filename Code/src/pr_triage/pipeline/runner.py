@@ -30,7 +30,7 @@ from pr_triage.core.models import (
 from pr_triage.core.ports import ContextPort, LlmPort, ScannerPort, StorePort
 from pr_triage.normalize import deduplicate, new_findings, to_findings
 from pr_triage.pipeline.gitrepo import Checkouts, checkouts, commit_time
-from pr_triage.pipeline.policy import DisplayPolicy
+from pr_triage.pipeline.policy import DisplayPolicy, unresolved
 
 log = logging.getLogger("pr_triage.pipeline")
 
@@ -58,6 +58,15 @@ def formal_verdict_a(f: Finding) -> Verdict:
     )
 
 
+def adds_code(wider: ContextBundle, base: ContextBundle) -> bool:
+    """`wider` có dòng mã mà `base` chưa có, nên hỏi thêm mới có ích."""
+
+    def lines(b: ContextBundle) -> set[tuple[str, int]]:
+        return {(s.file, n) for s in b.slices for n in range(s.start, s.end + 1)}
+
+    return bool(lines(wider) - lines(base))
+
+
 class PrPipeline:
     def __init__(
         self,
@@ -72,6 +81,7 @@ class PrPipeline:
         workers: int = 4,
         symbols: SymbolFactory = _default_symbols,
         finding_filter: Callable[[Finding], bool] | None = None,
+        cascade: bool = False,
     ) -> None:
         self.scanners = list(scanners)
         self.contexts = contexts
@@ -84,6 +94,7 @@ class PrPipeline:
         self.workers = workers
         self.symbols = symbols
         self.finding_filter = finding_filter
+        self.cascade = cascade  # chỉ gọi C khi B trả "chưa rõ"
 
     def _scan(self, root: Path) -> list[Finding]:
         raws: list[RawFinding] = []
@@ -171,7 +182,9 @@ class PrPipeline:
             )
         notes: list[str] = []
         verdicts = [formal_verdict_a(f) for f in merged]
-        jobs = [(f, v) for f in merged for v in (Variant.B, Variant.C) if v in self.contexts]
+        order = [v for v in (Variant.B, Variant.C) if v in self.contexts]
+        first = order[:1] if self.cascade else order
+        jobs = [(f, v) for f in merged for v in first]
 
         def work(job: tuple[Finding, Variant]) -> tuple[ContextBundle | None, Verdict, list[str]]:
             f, variant = job
@@ -194,9 +207,25 @@ class PrPipeline:
             return bundle, self.llm.triage(f, bundle), local
 
         with ThreadPoolExecutor(max_workers=max(self.workers, 1)) as ex:
-            for _, verdict, local in ex.map(work, jobs):
-                verdicts.append(verdict)
-                notes.extend(local)
+            done = list(ex.map(work, jobs))
+            if self.cascade and len(order) > 1:
+                open_b = {v.finding_id: b for b, v, _ in done if b is not None and unresolved(v)}
+
+                def follow(f: Finding) -> tuple[ContextBundle | None, Verdict, list[str]] | None:
+                    try:
+                        c = self.contexts[Variant.C].extract(f, co.head_dir)
+                    except ContextError:
+                        return None
+                    if not adds_code(c, open_b[f.finding_id]):
+                        return None
+                    self.store.save_bundle(c)
+                    return c, self.llm.triage(f, c), []
+
+                todo = [f for f in merged if f.finding_id in open_b]
+                done += [r for r in ex.map(follow, todo) if r is not None]
+        for _, verdict, local in done:
+            verdicts.append(verdict)
+            notes.extend(local)
         for v in verdicts:
             self.store.save_verdict(run.run_id, v)
         shown, hidden = self.policy.select(merged)

@@ -33,6 +33,21 @@ def test_run_requires_args() -> None:
         parser().parse_args(["run"])
 
 
+def test_unknown_branch_is_reported_without_traceback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import subprocess
+
+    monkeypatch.setenv("PR_TRIAGE_NO_DOTENV", "1")
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    rules = tmp_path / "r.yml"
+    rules.write_text("rules: []\n")
+    argv = ["run", "--repo", str(tmp_path), "--base", "main", "--head", "khong-co", "--pr", "1"]
+    argv += ["--variants", "none", "--out", str(tmp_path / "out"), "--rules", str(rules)]
+    assert main(argv) == 2
+    assert "LỖI: git rev-parse" in capsys.readouterr().err
+
+
 def test_main_skips_dotenv_when_disabled(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     import os
 
