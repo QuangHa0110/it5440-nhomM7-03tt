@@ -5,9 +5,11 @@ from __future__ import annotations
 import hashlib
 
 from pr_triage.core.models import ContextBundle, Finding, Variant
+from pr_triage.llm.prompt_v3 import SYSTEM_V3
 
 PROMPT_VERSION = "v1"
 PROMPT_V2 = "v2"
+PROMPT_V3 = "v3"
 
 SYSTEM = """You are a security code reviewer triaging ONE static-analysis alert.
 Decide whether the alert is a real vulnerability using ONLY the code given in the DATA block.
@@ -67,13 +69,16 @@ def build_messages(
         parts.append(f"sensitive sink: {bundle.sink or 'not identified'}")
         parts.append(f"sanitizer candidates: {', '.join(bundle.sanitizers) or 'none found'}")
         parts.append(f"known gaps: {'; '.join(bundle.missing) or 'none'}")
-    parts += [f"hidden value: {x}" for x in bundle.facts]
+    # v2 gọi mọi dữ kiện là "hidden value" vì khi đó chúng chỉ mô tả giá trị bị che.
+    label = "fact" if version == PROMPT_V3 else "hidden value"
+    parts += [f"{label}: {x}" for x in bundle.facts]
     for s in bundle.slices:
         parts.append(f"--- {s.file} lines {s.start}-{s.end} (role: {s.role}) ---")
         parts.append(_numbered(s.text, s.start))
     parts.append(close_tag)
+    system = {PROMPT_V2: SYSTEM_V2, PROMPT_V3: SYSTEM_V3}.get(version, SYSTEM)
     return [
-        {"role": "system", "content": SYSTEM_V2 if version == PROMPT_V2 else SYSTEM},
+        {"role": "system", "content": system},
         {"role": "user", "content": "\n".join(parts)},
     ]
 

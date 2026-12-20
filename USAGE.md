@@ -132,6 +132,30 @@ Hai điểm yếu khác: v2 xếp mã Java trong thư mục tên `lang` hoặc `
 
  Kết quả đo: [so sánh v1 và v2](Experiments/raw_results/2026-12-20-v1-v2/README.md).
 
+### Bộ lọc v3 (thử nghiệm, chưa đo độ chính xác)
+
+Thêm `--filter v3`, giữ `--variants B,C --display B` như v2. Cách B nhận thêm ngữ cảnh tra từ kho; mỗi cách vẫn chỉ gọi mô hình một lần cho mỗi cảnh báo.
+
+- Java: số nơi gọi hàm chứa dòng báo (khớp theo tên và số tham số, xếp nơi gọi đúng kiểu lên trước), mức truy cập, chú thích điểm vào của framework, việc hàm có ghi đè hoặc cài đặt hàm của kiểu cha; kèm đoạn mã quanh tối đa ba nơi gọi.
+- Tệp cấu hình: khóa, profile, khóa trùng ở tệp khác. Cảnh báo actuator, CSRF, CORS: có phụ thuộc Spring Security và lớp cấu hình bảo mật hay không.
+- Secret: JWT (thuật toán, tên claim, nhóm thời hạn), bcrypt (chi phí), khóa riêng PEM (loại, có mã hóa không). Gói không chứa giá trị của secret hay của thuộc tính cấu hình.
+- Sửa các điểm yếu của v2 nêu ở trên: mã trong thư mục `lang` và `messages` là mã chạy; `example`, `sample`, `demo` thành vai trò riêng, không lẫn với tài liệu; so khớp với tên khóa có tính chữ số. Tệp `.txt` cũng không còn mặc nhiên là tài liệu. Chưa kiểm lại trên kho demo.
+- Mỗi cảnh báo thêm tối đa 6000 ký tự. **Đoạn mã người gọi là mã gửi thêm ra ngoài**: với mã của Z cần văn bản duyệt theo [ADR 0020](Code/docs/adr/0020-gui-ma-cua-z-len-llm-cloud.md). Lý do, phương án khác và rủi ro: [ADR 0022](Code/docs/adr/0022-bo-loc-v3-them-ngu-canh-tu-kho.md).
+
+```bash
+uv run pr-triage run --repo ../../pr-triage-demo --base main --head demo/04-hardcoded-secret --pr 4 --filter v3 --out out/v3 --rules configs/semgrep/java-injection.yml
+```
+
+Bảng so sánh với nhãn người, tính từ các thư mục kết quả `<dự án>/pr-NNN.json`. Mỗi `--run` nhận một hoặc nhiều thư mục (nhiều lượt chạy; nhận định là nhãn chiếm quá nửa số lượt). Tệp nhãn có ba cột `project`, `finding_id`, `nhan_cuoi` (`Thật` hoặc `Sai`):
+
+```bash
+uv run python -m pr_triage.pipeline.filter_table --labels nhan.tsv --run v1=out/v1a,out/v1b,out/v1c --run v3=out/v3a,out/v3b,out/v3c --fallback C --target 0.75
+```
+
+Chỉ số chính là kết luận đúng, trong đó "chưa rõ" không tính là đúng. Chỉ số phụ "hiển thị đúng nếu chưa rõ vẫn hiển thị" được in riêng và không dùng để so với mục tiêu.
+
+**Chưa có số đo cho v3.** Độ phủ ngữ cảnh đã đo trên dữ liệu đã lưu, chưa gọi mô hình. Rủi ro chính cần đo: mô hình hiểu "không thấy nơi gọi" thành "không dùng" và thu gọn nhầm cảnh báo thật.
+
 ## Trường hợp công cụ không xử lý được
 
 - Lỗi mà bộ luật Semgrep không định nghĩa thì không được báo (kể cả backdoor có chủ đích).

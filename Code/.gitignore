@@ -16,6 +16,7 @@ gitleaks-report*.json
 # Bí mật và cấu hình cục bộ
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 secrets/
@@ -54,7 +55,28 @@ uv.lock.bak
 # Dữ liệu: chỉ README trong data/
 data/*
 !data/README.md
-!.env.example
 
 # Kết quả chạy và nhận định đã lưu: có thể chứa mã, đường dẫn nội bộ
 /out/
+
+# Local runtime state and generated run outputs
+*.db
+*.sqlite
+*.sqlite3
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/__pycache__/
+**/.venv/
+**/venv/
+**/runs/
+**/run-output/
+**/outputs/
+**/results/
+**/llm-cache/
+
+# Local drafts / scratch files
+*.draft
+*.draft.*
+*.tmp
+*.temp

@@ -8,7 +8,13 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from pr_triage.context import DataflowProvider, SecretFacts, SnippetProvider, load_catalog
+from pr_triage.context import (
+    DataflowProvider,
+    RepoContext,
+    SecretFacts,
+    SnippetProvider,
+    load_catalog,
+)
 from pr_triage.core.models import ContextBundle, Finding, RunMode, Variant, Verdict
 from pr_triage.core.ports import ContextPort, LlmPort, ScannerPort
 from pr_triage.llm.budget import BudgetGuard
@@ -17,7 +23,7 @@ from pr_triage.llm.claude_cli import ClaudeCliClient
 from pr_triage.llm.client import OpenAICompatClient, ReplayClient
 from pr_triage.llm.config import CLAUDE_CLI_PREFIX, LlmConfig
 from pr_triage.llm.engine import ChatClient, PlainTriageEngine, TriageEngine
-from pr_triage.llm.prompt import PROMPT_V2, PROMPT_VERSION
+from pr_triage.llm.prompt import PROMPT_V2, PROMPT_V3, PROMPT_VERSION
 from pr_triage.pipeline.pathglob import make_path_filter
 from pr_triage.pipeline.policy import DisplayPolicy
 from pr_triage.pipeline.runner import PrPipeline
@@ -58,7 +64,9 @@ class BuildOptions:
     budget_pr_tokens: int = 200_000  # trần token mỗi lượt chạy (ADR 0008)
     llm_cache: str | None = None  # thư mục lưu nhận định để chạy lại
     llm_replay: bool = False  # chỉ dùng nhận định đã lưu, không gọi mô hình
-    filter_version: str = "v1"  # v2: dữ kiện secret, prompt v2, B rồi mới tới C
+    # v2: dữ kiện secret, prompt v2, B rồi mới tới C.
+    # v3: như v2, thêm nơi gọi, nơi dùng và dữ kiện cấu hình vào B, prompt v3 theo họ cảnh báo.
+    filter_version: str = "v1"
 
 
 def manifest_hash(opts: BuildOptions, cfg: LlmConfig) -> str:
@@ -124,7 +132,7 @@ def _engine(opts: BuildOptions, cfg: LlmConfig) -> LlmPort:
     cache = VerdictCache(Path(opts.llm_cache)) if opts.llm_cache else None
     per_day = max(2_000_000, opts.budget_pr_tokens)
     budget = BudgetGuard(per_pr_tokens=opts.budget_pr_tokens, per_day_tokens=per_day)
-    prompt = PROMPT_V2 if opts.filter_version == "v2" else PROMPT_VERSION
+    prompt = {"v2": PROMPT_V2, "v3": PROMPT_V3}.get(opts.filter_version, PROMPT_VERSION)
     if opts.engine == "graph":
         return TriageEngine(client, cache, budget, prompt)
     return PlainTriageEngine(client, cache, budget, prompt)
@@ -133,9 +141,9 @@ def _engine(opts: BuildOptions, cfg: LlmConfig) -> LlmPort:
 def build_pipeline(
     opts: BuildOptions, llm: LlmPort | None = None, store: SqlStore | None = None
 ) -> tuple[PrPipeline, SqlStore]:
-    v2 = opts.filter_version == "v2"
-    if v2 and (opts.variants != (Variant.B, Variant.C) or opts.display is not Variant.B):
-        raise LlmCacheError("--filter v2 cần --variants B,C và --display B")
+    cascade = opts.filter_version in ("v2", "v3")  # B trước, chỉ gọi C khi B chưa rõ
+    if cascade and (opts.variants != (Variant.B, Variant.C) or opts.display is not Variant.B):
+        raise LlmCacheError(f"--filter {opts.filter_version} cần --variants B,C và --display B")
     verify_rules(opts.rules, Path(opts.rules_lock))
     cfg = LlmConfig.from_env()
     if opts.variants:
@@ -143,13 +151,18 @@ def build_pipeline(
     store = store or SqlStore(opts.db)
     if llm is None:
         llm = _ScanOnlyLlm() if not opts.variants else _engine(opts, cfg)
+    catalog = load_catalog(Path(opts.catalog)) if Variant.C in opts.variants else None
     contexts: dict[Variant, ContextPort] = {}
     if Variant.B in opts.variants:
         contexts[Variant.B] = SnippetProvider(radius=opts.snippet_radius)
-    if Variant.C in opts.variants:
-        contexts[Variant.C] = DataflowProvider(load_catalog(Path(opts.catalog)))
-    if v2:
+    if catalog is not None:
+        contexts[Variant.C] = DataflowProvider(catalog)
+    if opts.filter_version == "v2":
         contexts = {v: SecretFacts(p) for v, p in contexts.items()}
+    elif opts.filter_version == "v3":  # đã kiểm tra ở trên: có cả B và C
+        contexts = {v: SecretFacts(p, version="v3") for v, p in contexts.items()}
+        entry = catalog.entry_points if catalog is not None else frozenset[str]()
+        contexts[Variant.B] = RepoContext(contexts[Variant.B], entry_points=entry)
     scanners: list[ScannerPort] = [SemgrepAdapter(opts.rules, timeout_s=opts.semgrep_timeout_s)]
     if opts.secrets:
         scanners.append(SecretScanner())
@@ -163,13 +176,13 @@ def build_pipeline(
             True,
             opts.min_severity,
             opts.max_findings,
-            fallback=Variant.C if v2 else None,
+            fallback=Variant.C if cascade else None,
         ),
         repo_alias=opts.repo_alias,
         mode=opts.mode,
         manifest_hash=manifest_hash(opts, cfg),
         workers=opts.workers,
         finding_filter=_finding_filter(opts),
-        cascade=v2,
+        cascade=cascade,
     )
     return pipeline, store

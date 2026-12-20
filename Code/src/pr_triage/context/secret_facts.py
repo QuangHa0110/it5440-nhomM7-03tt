@@ -17,6 +17,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from pathlib import Path, PurePosixPath
 
+from pr_triage.context.token_facts import BCRYPT, bcrypt_facts, jwt_facts, pem_facts
 from pr_triage.core.models import ContextBundle, Finding, Variant
 from pr_triage.core.ports import ContextPort
 from pr_triage.core.secrets import PATTERNS, is_reference
@@ -35,6 +36,8 @@ _PLACEHOLDER = re.compile(
 _TEST = re.compile(r"(?i)(^|/)(tests?|__tests__|testdata|fixtures?|mocks?|e2e|it)(/|$)")
 _TEST_FILE = re.compile(r"(Tests?|IT|ITCase|TestCase)\.\w+$|(^|[._-])(test|spec)s?\.\w+$|^test_")
 _DOC = re.compile(r"(?i)(^|/)(docs?|examples?|samples?|demo)(/|$)|\.(md|adoc|rst|txt)$")
+_DOC_STRICT = re.compile(r"(?i)(^|/)docs?(/|$)|\.(md|adoc|rst)$")
+_EXAMPLE_DIR = re.compile(r"(?i)(^|/)(examples?|samples?|demo)(/|$)")
 _I18N = re.compile(r"(?i)(^|/)(i18n|locales?|lang|messages[^/]*)(/|$|\.)")
 _COMMENT = ("//", "#", "*", "/*", "<!--", "--")
 
@@ -68,16 +71,26 @@ def _values(line: str, code: bool) -> list[_Value]:
     return out
 
 
-def file_role(rel: str) -> str:
+def file_role(rel: str, strict: bool = False) -> str:
+    """Vai trò của tệp. `strict` (v3) sửa ba chỗ đoán sai của v2:
+
+    - tệp `.txt` không mặc nhiên là tài liệu (nhiều tệp mật khẩu là `.txt`);
+    - mã Java trong thư mục `lang` hay `messages` vẫn là mã chạy, không phải chuỗi giao diện;
+    - thư mục `examples`, `samples`, `demo` được tách riêng, không coi là tài liệu.
+    """
+    code = PurePosixPath(rel).suffix.lower() in _CODE
     if _TEST.search(rel) or _TEST_FILE.search(PurePosixPath(rel).name):
         return "test code"
-    if _I18N.search(rel):
+    if _I18N.search(rel) and not (strict and code):
         return "user-interface messages"
-    if _DOC.search(rel):
+    if strict:
+        if _DOC_STRICT.search(rel):
+            return "documentation or example"
+        if _EXAMPLE_DIR.search(rel):
+            return "example or sample code"
+    elif _DOC.search(rel):
         return "documentation or example"
-    if PurePosixPath(rel).suffix.lower() in _CODE:
-        return "application source"
-    return "configuration or other"
+    return "application source" if code else "configuration or other"
 
 
 def _length(n: int) -> str:
@@ -96,7 +109,7 @@ def _randomness(v: str) -> str:
     return "medium" if len(v) >= 10 and h >= 3.0 and classes >= 2 else "low"
 
 
-def _describe(v: _Value) -> list[str]:
+def _describe(v: _Value, strict: bool = False) -> list[str]:
     if not v.literal:
         what = "a method call or expression" if v.trailing.startswith(("(", ")")) else "code"
         if re.search(r"[(\[]", v.text):
@@ -113,7 +126,8 @@ def _describe(v: _Value) -> list[str]:
         facts.append("contains placeholder wording")
     if re.fullmatch(r"[A-Z][A-Z0-9]*(_[A-Z0-9]+)+", v.text):
         facts.append("looks like the name of an environment variable or constant")
-    norm = re.compile(r"[^a-z]")
+    # v2 bỏ cả chữ số nên `Password123` bị coi là trùng tên khóa `password`; v3 giữ chữ số.
+    norm = re.compile(r"[^a-z0-9]" if strict else r"[^a-z]")
     if v.key and norm.sub("", v.text.lower()) == norm.sub("", v.key.lower()):
         facts.append("identical to the key name")
     if any(ord(c) > 127 and c.isalpha() for c in v.text) or re.match(
@@ -142,12 +156,33 @@ def _digest(value: str) -> str:
     return hashlib.sha256(value.encode()).hexdigest()
 
 
-class SecretFacts:
-    """Thêm dữ kiện vào ngữ cảnh của cảnh báo CWE-798; các cảnh báo khác giữ nguyên."""
+def _is_comment(line: str, strict: bool) -> bool:
+    s = line.lstrip()
+    if strict and s.startswith("-----"):  # dòng PEM, không phải chú thích SQL
+        return False
+    return s.startswith(_COMMENT)
 
-    def __init__(self, inner: ContextPort) -> None:
+
+def _token_facts(v: _Value, lines: list[str], no: int, rel: str) -> list[str]:
+    if v.kind == "jwt":
+        return jwt_facts(v.text)
+    if BCRYPT.fullmatch(v.text):
+        return bcrypt_facts(v.text, lines[max(no - 3, 0) : no + 1], rel)
+    return []
+
+
+class SecretFacts:
+    """Thêm dữ kiện vào ngữ cảnh của cảnh báo CWE-798; các cảnh báo khác giữ nguyên.
+
+    `version="v3"` còn xử lý CWE-321 (JWT ghi trong mã), mã băm bcrypt và khóa riêng PEM, đồng thời
+    sửa các chỗ đoán sai của v2 (xem `file_role`). Mặc định là v2 để các lượt chạy cũ tái lập.
+    """
+
+    def __init__(self, inner: ContextPort, version: str = "v2") -> None:
         self._inner = inner
         self.variant: Variant = inner.variant
+        self._strict = version != "v2"
+        self._cwes = {"CWE-798", "CWE-321"} if self._strict else {"CWE-798"}
         self._seen: dict[Path, dict[str, set[str]]] = {}
         self._lock = threading.Lock()
 
@@ -165,32 +200,48 @@ class SecretFacts:
                 self._seen[root] = found
             return self._seen[root]
 
+    def _describe_value(
+        self, v: _Value, f: Finding, root: Path, lines: list[str], no: int
+    ) -> list[str]:
+        pem = self._strict and v.kind == "private-key"
+        if pem:
+            desc = pem_facts(lines[no - 1 : no + 79]) or ["the hidden text is a private key"]
+        else:
+            desc = _describe(v, self._strict)
+            if self._strict:
+                desc += _token_facts(v, lines, no, f.file)
+        if _is_comment(lines[no - 1], self._strict):
+            desc.append("the line is commented out")
+        if v.literal and not pem:  # đầu khối PEM giống nhau ở mọi khóa nên không đem so sánh
+            others = self._index(root).get(_digest(v.text), set()) - {f.file}
+            live = sum(file_role(o, self._strict) != "test code" for o in others)
+            desc.append(f"same value found in {len(others)} other files, {live} of them not tests")
+        return desc
+
     def facts(self, f: Finding, root: Path) -> tuple[str, ...]:
-        if f.cwe != "CWE-798":
+        if f.cwe not in self._cwes:
             return ()
         try:
             lines = (root / f.file).read_text("utf-8", errors="replace").splitlines()
         except OSError:
             return ()
         code = PurePosixPath(f.file).suffix.lower() in _CODE
-        out = [f"file role: {file_role(f.file)}"]
+        out = [f"file role: {file_role(f.file, self._strict)}"]
         n = 0
         for no in range(f.line_start, min(f.line_end, len(lines)) + 1):
             line = lines[no - 1]
-            for v in _values(line, code):
+            values = _values(line, code)
+            for v in values:
                 n += 1
                 if n > _MAX_VALUES:
                     break
-                desc = _describe(v)
-                if line.lstrip().startswith(_COMMENT):
-                    desc.append("the line is commented out")
-                if v.literal:
-                    others = self._index(root).get(_digest(v.text), set()) - {f.file}
-                    live = sum(file_role(o) != "test code" for o in others)
-                    desc.append(
-                        f"same value found in {len(others)} other files, {live} of them not tests"
-                    )
-                out.append(f"line {no}: " + "; ".join(desc))
+                out.append(f"line {no}: " + "; ".join(self._describe_value(v, f, root, lines, no)))
+            if self._strict:  # mã băm bcrypt không có mẫu riêng trong core.secrets
+                for m in BCRYPT.finditer(line):
+                    if n < _MAX_VALUES and all(m.group(0) != v.text for v in values):
+                        n += 1
+                        desc = bcrypt_facts(m.group(0), lines[max(no - 3, 0) : no + 1], f.file)
+                        out.append(f"line {no}: " + "; ".join(desc))
         return tuple(out) if n else ()
 
     def extract(self, finding: Finding, checkout: Path) -> ContextBundle:
