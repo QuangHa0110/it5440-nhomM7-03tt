@@ -6,6 +6,7 @@ Không sao chép mã.
 
 from __future__ import annotations
 
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -119,6 +120,7 @@ class SymbolIndex:
     def __init__(self, root: Path) -> None:
         self._root = root
         self._cache: dict[str, JavaFile | None] = {}
+        self._lock = threading.Lock()
         self._ready = False
         self._methods: dict[str, list[tuple[JavaFile, Node]]] = {}
         self._calls: dict[str, list[tuple[JavaFile, Node]]] = {}
@@ -146,10 +148,18 @@ class SymbolIndex:
         return out
 
     def warm(self) -> None:
-        """Duyệt cả repo một lần để lập bảng tên hàm; các lần tra sau không đọc lại mã."""
-        if self._ready:
-            return
-        self._ready = True
+        """Duyệt cả repo một lần để lập bảng tên hàm; các lần tra sau không đọc lại mã.
+
+        Có khóa: luồng đến sau phải chờ luồng đang dựng xong. Trước đây cờ `_ready` bật ngay từ đầu,
+        nên luồng thứ hai thấy bảng còn rỗng và báo "không thấy nơi gọi" dù có.
+        """
+        with self._lock:
+            if self._ready:
+                return
+            self._build()
+            self._ready = True
+
+    def _build(self) -> None:
         for rel in self.files():
             jf = self.file(rel)
             if jf is None:

@@ -25,3 +25,4 @@ Mỗi file là một quyết định đáng tranh luận. Tên file: `NNNN-tieu-
 | [0019](0019-bo-luat-semgrep-p-default-khoa-bang-ma-bam.md) | Bộ luật Semgrep `p/default`, tải trong hạ tầng chạy bot, khóa bằng mã băm, không commit luật | accepted |
 | [0020](0020-gui-ma-cua-z-len-llm-cloud.md) | Dùng LLM cloud cho mã của Z, cần văn bản, che secret, gửi tối thiểu, có trần chi phí | accepted |
 | [0021](0021-ho-tro-bon-may-chu-git-mot-lop-nha-cung-cap.md) | Hỗ trợ GitHub, GitLab, Gitea, Bitbucket Server qua một lớp nhà cung cấp SCM | accepted |
+| [0022](0022-bo-loc-v3-them-ngu-canh-tu-kho.md) | Bộ lọc v3 thêm dữ kiện và đoạn mã người gọi từ kho, có trần kích thước, chưa là mặc định | proposed |

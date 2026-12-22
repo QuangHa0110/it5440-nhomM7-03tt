@@ -22,6 +22,7 @@ Có mã và có kiểm thử tự động.
 | Chức năng | Lý do |
 |---|---|
 | Bộ lọc v2 (`--filter v2`), thêm ngày 19/12: gọi B trước, chỉ gọi C khi B chưa rõ; mô tả giá trị bị che; prompt v2 cho CWE-798 | Mới đo trên 200 cảnh báo đã biết số tổng hợp; thu gọn nhầm một mật khẩu ở kho demo; mô tả giá trị bị che có thể giúp đoán ra giá trị, chưa nên dùng trên mã thật; mặc định vẫn là v1 |
+| Bộ lọc v3 (`--filter v3`), thêm ngày 20/12: cách B nhận thêm dữ kiện tra từ kho (nơi gọi, cấu hình, JWT, bcrypt, PEM) và đoạn mã người gọi; prompt v3; sửa các điểm yếu đã biết của v2 | Có kiểm thử tự động và đo độ phủ trên kết quả đã lưu (153/159 ca B chưa rõ ở đợt 13–14/12 nhận thêm ngữ cảnh). **Chưa gọi mô hình, chưa đo độ chính xác.** Gửi thêm mã người gọi nên cần Z duyệt trước khi chạy trên mã của Z ([ADR 0022](adr/0022-bo-loc-v3-them-ngu-canh-tu-kho.md)); mặc định vẫn là v1 |
 | GitHub App | Dùng cho minh họa công khai, không dùng ở công ty |
 | Bitbucket Server | Mới chạy với máy chủ giả viết theo tài liệu API |
 | Chương trình đánh giá trong `pr_triage.evaluation` | Công cụ nghiên cứu, không phải chức năng cho người dùng |
