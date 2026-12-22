@@ -1,0 +1,9 @@
+35 cảnh báo mã nguồn mở: 33 Sai, 2 Thật
+cấu hình                  đúng   Sai thu gọn   Thật giữ   chưa rõ
+v1, chỉ B                19/35         17/33        2/2        16
+v1, chỉ C                25/35         23/33        2/2        10
+v2                       26/35         24/33        2/2         9
+v3                       34/35         32/33        2/2         0
+v4                       34/35         32/33        2/2         0
+thu gọn tất cả           33/35         33/33        0/2         0
+v3 và v4 khác nhận định: 0 ca

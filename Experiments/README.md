@@ -7,6 +7,7 @@ Bảng truy xuất từng bảng/hình của bài báo tới dữ liệu nguồn
 | Dữ liệu thô đã ẩn danh (công ty Z) | [raw_results/2026-12-13/](raw_results/2026-12-13/) |
 | Đợt mã nguồn mở 19/12 | [raw_results/2026-12-19-pr-mo/](raw_results/2026-12-19-pr-mo/) |
 | So sánh bộ lọc v1 và v2, 20/12 (chỉ số tổng hợp) | [raw_results/2026-12-20-v1-v2/](raw_results/2026-12-20-v1-v2/) |
+| Bộ lọc v3 và v4 trên 35 ca mã nguồn mở có nhãn, 22/12 | [raw_results/2026-12-22-v3-v4-ma-nguon-mo/](raw_results/2026-12-22-v3-v4-ma-nguon-mo/) |
 | Giao thức và cấu hình | Chương 4 [báo cáo](../Report/Bao_cao_tieu_luan.pdf), `Code/configs/eval/` |
 | Chương trình đánh giá | `Code/src/pr_triage/evaluation/` |
 | Dựng lại bảng đợt 13/12 và 19/12 | [evaluation_scripts/](evaluation_scripts/) |
@@ -38,6 +39,7 @@ Trạng thái:
 | Ba lượt giữ nguyên nhận định: 38/40 và 38/40 trên PR; B 31/33, C 29/33 khi có luồng dữ liệu | Bảng đợt bổ sung | [tong-hop-nhan-dinh.json](raw_results/2026-12-19-pr-mo/tong-hop-nhan-dinh.json) | cùng lệnh trên | Một phần: số tổng hợp, từng lượt chỉ cho 35 ca có nhãn |
 | Khi có luồng dữ liệu, C có kết luận 17/33, B 8/33 (không phải độ đúng) | Bảng đợt bổ sung | như trên | cùng lệnh trên | Một phần: như trên |
 | Trên 35 ca có nhãn người: 15 ca PR, B và C đều thu gọn 13/13 Sai, 0/2 Thật; 20 ca luồng dữ liệu (đều Sai), B 4, C 10 (p = 0,031) | Mục kết quả đợt bổ sung | `nhan-35-ca.tsv` | cùng lệnh trên, phần 6 | Thăm dò; tính lại được từ kho |
+| Trên cùng 35 ca, v3 và v4 thu gọn 32/33 cảnh báo sai (v1 cách B: 17/33), vẫn giữ 2/2 cảnh báo thật; mốc thu gọn tất cả đúng 33/35 | — | `nhan-35-ca.tsv`, [nhan-dinh-v3-v4.tsv](raw_results/2026-12-22-v3-v4-ma-nguon-mo/nhan-dinh-v3-v4.tsv) | `python Experiments/evaluation_scripts/bang_pr_mo_v3_v4.py` | Thăm dò; tính lại được từ kho |
 | Bộ trích C hết thời gian ở 51/54 ca trước khi sửa, 0/54 sau khi sửa | Đoạn "An extraction defect" | [ung-vien-luong-du-lieu.tsv](raw_results/2026-12-19-pr-mo/ung-vien-luong-du-lieu.tsv) | cùng lệnh trên | Kiểm chứng được từ kết quả đã lưu |
 | Chạy ba lần: B đổi nhãn 11/90, C 20/90 | Đoạn mã nguồn mở | Như trên | Không có | Chưa tái lập được, thăm dò |
 | Đợt thử khảo sát ban đầu: 22 PR, 17 cảnh báo mới, 14 biến mất trước merge, 18% cảnh báo sai hiệu dụng (suy từ phản ứng tác giả PR, chưa có nhãn người) | Bảng hành vi | Ghi chép đếm tay | Không có (dữ liệu gốc không còn) | Thăm dò |

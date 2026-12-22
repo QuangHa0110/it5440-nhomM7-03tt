@@ -1,3 +1,14 @@
 .env
 .env.*
 !.env.example
+
+# Giấy xác nhận của công ty (tài liệu mật), dữ liệu công ty và phiếu gán nhãn: không đưa lên kho công khai
+Report/Xac_nhan_cong_ty/
+/dot-*.zip
+/nhan-*.zip
+/nhan-cuoi*.tsv
+/Khảo sát*.xlsx
+/Phieu*.xlsx
+/Phiếu*.xlsx
+/Ket-qua*.xlsx
+~$*
