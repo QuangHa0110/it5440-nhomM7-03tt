@@ -33,4 +33,4 @@ Kết luận đúng là giữ cảnh báo Thật hoặc thu gọn cảnh báo Sa
 - Hai người gán nhãn mới đạt kappa 0,29 và 8 ca lệch do nhóm trưởng phân xử không mù ([xem đợt 19/12](../2026-12-19-pr-mo/README.md)). Điều kiện chạy của v3, v4 cũng khác v1, v2 (bộ luật, cách dựng PR, số lượt).
 - v3 và v4 mới chạy một lượt, chưa đo độ ổn định.
 - 37 cảnh báo còn lại đang chờ gán nhãn mù, nên nhận định của chúng không được đưa vào kho.
-- Số đo của v3 và v4 trên mã của công ty Z không có ở đây vì chưa nằm trong phạm vi công ty cho công bố.
+- Số tổng hợp của v3 và v4 trên cảnh báo của công ty Z ở [đợt công ty](../2026-12-22-v3-v4-cong-ty/README.md), không gộp với số ở đây.
