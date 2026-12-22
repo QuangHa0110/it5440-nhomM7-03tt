@@ -1,6 +1,11 @@
+import threading
+import time
 from pathlib import Path
 
+import pytest
+
 from pr_triage.context import SymbolIndex
+from pr_triage.context.symbols import JavaFile
 from tests.helpers import FIXTURE
 
 
@@ -28,6 +33,35 @@ def test_nested_class_names(tmp_path: Path) -> None:
         "class A {\n  class B {\n    void m() {\n      int x;\n    }\n  }\n}\n"
     )
     assert SymbolIndex(tmp_path).enclosing_symbol("A.java", 4) == "A.B.m"
+
+
+def test_warm_is_safe_when_two_threads_look_up_at_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Luồng thứ hai phải chờ chỉ mục dựng xong, không được đọc bảng còn rỗng."""
+    (tmp_path / "A.java").write_text("class A { void g() { f(1); } void f(int x) {} }")
+    (tmp_path / "B.java").write_text("class B { void h() { f(2); } }")
+    idx = SymbolIndex(tmp_path)
+    inside, release = threading.Event(), threading.Event()
+    real_file = idx.file
+
+    def slow_file(rel: str) -> JavaFile | None:
+        inside.set()
+        release.wait(5)
+        return real_file(rel)
+
+    monkeypatch.setattr(idx, "file", slow_file)
+    first = threading.Thread(target=idx.warm)
+    first.start()
+    assert inside.wait(5)
+    got: list[int] = []
+    second = threading.Thread(target=lambda: got.append(len(idx.calls_of("f"))))
+    second.start()
+    time.sleep(0.2)  # luồng hai đã vào tra cứu khi luồng một còn đang dựng
+    release.set()
+    first.join(5)
+    second.join(5)
+    assert got == [2]
 
 
 def test_lookup_reads_repo_once_and_keeps_order(tmp_path: Path) -> None:
