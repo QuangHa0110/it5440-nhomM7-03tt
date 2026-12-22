@@ -10,6 +10,7 @@ from pathlib import Path
 
 from pr_triage.context import (
     DataflowProvider,
+    OpaqueMask,
     RepoContext,
     SecretFacts,
     SnippetProvider,
@@ -23,7 +24,7 @@ from pr_triage.llm.claude_cli import ClaudeCliClient
 from pr_triage.llm.client import OpenAICompatClient, ReplayClient
 from pr_triage.llm.config import CLAUDE_CLI_PREFIX, LlmConfig
 from pr_triage.llm.engine import ChatClient, PlainTriageEngine, TriageEngine
-from pr_triage.llm.prompt import PROMPT_V2, PROMPT_V3, PROMPT_VERSION
+from pr_triage.llm.prompt import PROMPT_V2, PROMPT_V3, PROMPT_V4, PROMPT_VERSION
 from pr_triage.pipeline.pathglob import make_path_filter
 from pr_triage.pipeline.policy import DisplayPolicy
 from pr_triage.pipeline.runner import PrPipeline
@@ -66,6 +67,7 @@ class BuildOptions:
     llm_replay: bool = False  # chỉ dùng nhận định đã lưu, không gọi mô hình
     # v2: dữ kiện secret, prompt v2, B rồi mới tới C.
     # v3: như v2, thêm nơi gọi, nơi dùng và dữ kiện cấu hình vào B, prompt v3 theo họ cảnh báo.
+    # v4: như v3, thêm dữ kiện "không ai chạy được", che chuỗi giống khóa, prompt v4 (ADR 0023).
     filter_version: str = "v1"
 
 
@@ -132,7 +134,9 @@ def _engine(opts: BuildOptions, cfg: LlmConfig) -> LlmPort:
     cache = VerdictCache(Path(opts.llm_cache)) if opts.llm_cache else None
     per_day = max(2_000_000, opts.budget_pr_tokens)
     budget = BudgetGuard(per_pr_tokens=opts.budget_pr_tokens, per_day_tokens=per_day)
-    prompt = {"v2": PROMPT_V2, "v3": PROMPT_V3}.get(opts.filter_version, PROMPT_VERSION)
+    prompt = {"v2": PROMPT_V2, "v3": PROMPT_V3, "v4": PROMPT_V4}.get(
+        opts.filter_version, PROMPT_VERSION
+    )
     if opts.engine == "graph":
         return TriageEngine(client, cache, budget, prompt)
     return PlainTriageEngine(client, cache, budget, prompt)
@@ -141,7 +145,7 @@ def _engine(opts: BuildOptions, cfg: LlmConfig) -> LlmPort:
 def build_pipeline(
     opts: BuildOptions, llm: LlmPort | None = None, store: SqlStore | None = None
 ) -> tuple[PrPipeline, SqlStore]:
-    cascade = opts.filter_version in ("v2", "v3")  # B trước, chỉ gọi C khi B chưa rõ
+    cascade = opts.filter_version in ("v2", "v3", "v4")  # B trước, chỉ gọi C khi B chưa rõ
     if cascade and (opts.variants != (Variant.B, Variant.C) or opts.display is not Variant.B):
         raise LlmCacheError(f"--filter {opts.filter_version} cần --variants B,C và --display B")
     verify_rules(opts.rules, Path(opts.rules_lock))
@@ -159,10 +163,13 @@ def build_pipeline(
         contexts[Variant.C] = DataflowProvider(catalog)
     if opts.filter_version == "v2":
         contexts = {v: SecretFacts(p) for v, p in contexts.items()}
-    elif opts.filter_version == "v3":  # đã kiểm tra ở trên: có cả B và C
+    elif opts.filter_version in ("v3", "v4"):  # đã kiểm tra ở trên: có cả B và C
+        v4 = opts.filter_version == "v4"
         contexts = {v: SecretFacts(p, version="v3") for v, p in contexts.items()}
         entry = catalog.entry_points if catalog is not None else frozenset[str]()
-        contexts[Variant.B] = RepoContext(contexts[Variant.B], entry_points=entry)
+        contexts[Variant.B] = RepoContext(contexts[Variant.B], entry_points=entry, reachability=v4)
+        if v4:  # che sau cùng, để cả đoạn mã do RepoContext thêm vào cũng được che
+            contexts = {v: OpaqueMask(p) for v, p in contexts.items()}
     scanners: list[ScannerPort] = [SemgrepAdapter(opts.rules, timeout_s=opts.semgrep_timeout_s)]
     if opts.secrets:
         scanners.append(SecretScanner())

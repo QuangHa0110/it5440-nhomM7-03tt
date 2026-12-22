@@ -37,6 +37,21 @@ _ENTRY_ANNOTATIONS = frozenset(
         "AfterAll", "Before", "After",
     }
 )  # fmt: skip
+# v4: hàm do bộ chứa phụ thuộc (DI) hay bộ nhận tin gọi, không có lời gọi nào trong mã.
+_DI_ANNOTATIONS = frozenset(
+    {"Autowired", "Inject", "Resource", "Provides", "Subscribe", "OnMessage", "WebMethod"}
+)
+# v4: chú thích ở đầu lớp cho biết framework tạo lớp mà không cần `new` trong mã.
+_CLASS_ENTRY_ANNOTATIONS = frozenset(
+    {
+        "Component", "Service", "Repository", "Controller", "RestController", "Configuration",
+        "ControllerAdvice", "RestControllerAdvice", "SpringBootApplication",
+        "ConfigurationProperties", "Entity", "Embeddable", "MappedSuperclass", "WebServlet",
+        "WebFilter", "WebListener", "Path", "Provider", "ManagedBean", "Named", "Singleton",
+        "Stateless", "Stateful", "MessageDriven", "Mapper", "FeignClient",
+    }
+)  # fmt: skip
+_CLASS_KINDS = ("class_declaration", "enum_declaration", "record_declaration")
 _MAX_MATCHES = 400
 _MAX_CLASSIFY = 300
 _CALLER_WINDOW = (5, 3)  # số dòng lấy trước và sau lời gọi
@@ -49,6 +64,7 @@ class Site:
     line: int
     test: bool
     rank: int = 1  # 0: đúng lớp hoặc kiểu cha của nó, 1: chưa biết kiểu người nhận, 2: kiểu khác
+    in_main: bool = False  # v4: lời gọi nằm trong `static ... main(String[])`
 
 
 @dataclass(frozen=True)
@@ -63,8 +79,8 @@ def _plural(n: int, one: str, many: str) -> str:
     return f"{n} {one if n == 1 else many}"
 
 
-def _site(rel: str, line: int, rank: int = 1) -> Site:
-    return Site(rel, line, file_role(rel) == "test code", rank)
+def _site(rel: str, line: int, rank: int = 1, in_main: bool = False) -> Site:
+    return Site(rel, line, file_role(rel) == "test code", rank, in_main)
 
 
 def _argc(call: Node) -> int:
@@ -88,6 +104,18 @@ def _modifiers(jf: JavaFile, method: Node) -> tuple[list[str], str, bool]:
             elif m.type == "static":
                 static = True
     return annotations, visibility, static
+
+
+def _in_main(jf: JavaFile, call: Node) -> bool:
+    """Lời gọi nằm trong `static ... main(...)`: chạy tay hoặc dòng lệnh, không phải mã ứng dụng."""
+    node = call.parent
+    while node is not None and node.type not in ("method_declaration", "constructor_declaration"):
+        node = node.parent
+    if node is None or node.type != "method_declaration":
+        return False
+    if jf.text(node.child_by_field_name("name")) != "main":
+        return False
+    return _modifiers(jf, node)[2] and _param_count(node) == 1
 
 
 def _supertype_note(method: Node) -> str | None:
@@ -154,6 +182,7 @@ def _callers(
     method: Node,
     entry_points: frozenset[str],
     max_sites: int,
+    reachability: bool = False,
 ) -> Usage:
     info = jf.method_info(method)
     argc = _param_count(method)
@@ -167,7 +196,8 @@ def _callers(
             continue
         # tên chung như `get`, `run` có hàng nghìn lời gọi: chỉ xếp loại số đầu, còn lại "chưa biết"
         rank = receiver_rank(cjf, c, target) if len(sites) < _MAX_CLASSIFY else UNRESOLVED
-        sites.append(_site(cjf.rel_path, c.start_point[0] + 1, rank))
+        in_main = reachability and _in_main(cjf, c)
+        sites.append(_site(cjf.rel_path, c.start_point[0] + 1, rank, in_main))
     annotations, visibility, static = _modifiers(jf, method)
     facts = [
         _summary(f"callers of {info.qualified}", sites, "call site")
@@ -177,8 +207,19 @@ def _callers(
     ]
     if sites:
         facts.append(_by_receiver(sites, target.own))
+        if reachability and not [s for s in sites if not s.test and not s.in_main]:
+            facts.append(
+                f"no call site of {info.qualified} is application code: "
+                f"{sum(s.test for s in sites)} in test code, "
+                f"{sum(s.in_main and not s.test for s in sites)} inside main() methods "
+                "(manual demos or command-line tools)"
+            )
     facts.append(f"{info.qualified} is {visibility}")
-    entries = [f"@{a}" for a in annotations if a in _ENTRY_ANNOTATIONS]
+    entries = [
+        f"@{a}"
+        for a in annotations
+        if a in _ENTRY_ANNOTATIONS or (reachability and a in _DI_ANNOTATIONS)
+    ]
     if info.name in entry_points:
         entries.append(info.name)
     if entries:
@@ -197,6 +238,17 @@ def _callers(
         facts.append(
             f"{info.qualified} is declared in {supertype}; if it implements a supertype method, "
             "a framework or library may call it through the supertype"
+        )
+    if (
+        reachability
+        and not sites
+        and not entries
+        and "Override" not in annotations
+        and (supertype is None)
+    ):
+        facts.append(
+            f"{info.qualified} is unreachable from the repository: no call site, not a framework "
+            "entry point, and no supertype method that it could implement"
         )
     shared = len(index.methods_named(info.name))
     if shared > 1:
@@ -218,6 +270,89 @@ def _callers(
             )
         ),
     )
+
+
+def _initializer_of(jf: JavaFile, line: int) -> tuple[Node, str] | None:
+    """Khối `static { }` hoặc khối khởi tạo của lớp chứa dòng `line`; hàm hay lớp con thì không."""
+    text = jf.source.decode("utf-8", "replace").splitlines()
+    row = max(min(line, len(text)) - 1, 0)
+    col = len(text[row]) - len(text[row].lstrip()) if text else 0
+    node: Node | None = jf.tree.root_node.descendant_for_point_range((row, col), (row, col))
+    while node is not None:
+        if node.type == "static_initializer":
+            return node, "static initializer"
+        if node.type == "block" and node.parent is not None and node.parent.type == "class_body":
+            return node, "initializer block"
+        if node.type in ("method_declaration", "constructor_declaration", *_CLASS_KINDS):
+            return None
+        node = node.parent
+    return None
+
+
+def _class_usage(index: SymbolIndex, jf: JavaFile, node: Node, kind: str) -> Usage | None:
+    """Lớp chứa khối khởi tạo hay hàm tạo bị báo có ai tạo, nạp hay nêu tên nó không (bộ lọc v4).
+
+    Khối `static { }` chạy khi lớp được nạp, hàm tạo chạy khi có `new`. Lớp mà cả mã Java lẫn tệp
+    cấu hình đều không nhắc tới thì không bao giờ được nạp, trừ khi framework tìm lớp theo chú
+    thích hay kiểu cha, hoặc nạp bằng reflection từ một chuỗi tên lớp (chuỗi đó cũng được đếm).
+    """
+    cls: Node | None = node.parent
+    while cls is not None and cls.type not in _CLASS_KINDS:
+        cls = cls.parent
+    if cls is None:
+        return None
+    name = jf.text(cls.child_by_field_name("name"))
+    if not name:
+        return None
+    index.warm()
+    word = re.compile(rb"(?<![\w$])" + re.escape(name.encode()) + rb"(?![\w$])")
+    java_files = index.files()
+    in_java = 0
+    for rel in java_files:
+        other = index.file(rel)
+        if other is None:
+            continue
+        source = other.source
+        if other is jf:  # chính thân lớp không tính là có người dùng nó
+            source = source[: cls.start_byte] + source[cls.end_byte :]
+        if word.search(source):
+            in_java += 1
+    config_files = index.config_files()
+    in_config = sum(bool(word.search(index.read_config(rel))) for rel in config_files)
+    searched = f"{len(java_files)} Java files and {len(config_files)} configuration files"
+    annotations = [a for a in _modifiers(jf, cls)[0] if a in _CLASS_ENTRY_ANNOTATIONS]
+    has_super = bool(cls.child_by_field_name("superclass") or cls.child_by_field_name("interfaces"))
+    body = jf.source[cls.start_byte : cls.end_byte]
+    has_main = bool(re.search(rb"static\s+void\s+main\s*\(", body))
+    facts: list[str] = []
+    framework = bool(annotations) or has_super or has_main
+    if in_java + in_config:
+        facts.append(
+            f"class {name} is named in {in_java} other Java files and {in_config} configuration "
+            f"files ({searched} searched)"
+        )
+    elif framework:
+        facts.append(
+            f"class {name} is not named anywhere else in the repository ({searched} searched)"
+        )
+    else:
+        facts.append(
+            f"class {name} is not named anywhere else in the repository ({searched} searched): "
+            f"nothing creates or loads it, so its {kind} does not run "
+            "(loading through reflection from a computed name is not detected)"
+        )
+    if annotations:
+        facts.append(
+            f"class {name} is managed by a framework ({', '.join('@' + a for a in annotations)})"
+        )
+    if has_super:
+        facts.append(
+            f"class {name} extends or implements another type, so a framework or library may "
+            "create it through the supertype"
+        )
+    if has_main:
+        facts.append(f"class {name} has a main() method, so it is a program entry point")
+    return Usage("class", name, tuple(facts), ())
 
 
 def _by_receiver(sites: list[Site], own: str) -> str:
@@ -288,8 +423,12 @@ def find_usage(
     finding: Finding,
     entry_points: frozenset[str] = frozenset(),
     max_sites: int = 3,
+    reachability: bool = False,
 ) -> Usage | None:
     """Nơi gọi của hàm chứa dòng báo, hoặc nơi dùng của biến khai báo ở dòng báo.
+
+    `reachability` (bộ lọc v4) thêm: lời gọi chỉ nằm trong test hay `main()`, hàm không ai chạy
+    được, và lớp chứa khối khởi tạo hoặc hàm tạo mà không ai nhắc tới.
 
     Trả None khi tệp không phải Java hoặc không có gì để dò.
     """
@@ -301,8 +440,12 @@ def find_usage(
     method = jf.enclosing_method_node(finding.line_start)
     if method is not None:
         if method.type == "constructor_declaration":
-            return None
+            return _class_usage(index, jf, method, "constructor") if reachability else None
         index.warm()
-        return _callers(index, jf, method, entry_points, max_sites)
+        return _callers(index, jf, method, entry_points, max_sites, reachability)
+    if reachability:
+        init = _initializer_of(jf, finding.line_start)
+        if init is not None:
+            return _class_usage(index, jf, init[0], init[1])
     name = _declared_name(jf, finding.line_start)
     return _usages(index, jf, name, finding.line_start, max_sites) if name else None
