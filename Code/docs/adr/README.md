@@ -26,3 +26,4 @@ Mỗi file là một quyết định đáng tranh luận. Tên file: `NNNN-tieu-
 | [0020](0020-gui-ma-cua-z-len-llm-cloud.md) | Dùng LLM cloud cho mã của Z, cần văn bản, che secret, gửi tối thiểu, có trần chi phí | accepted |
 | [0021](0021-ho-tro-bon-may-chu-git-mot-lop-nha-cung-cap.md) | Hỗ trợ GitHub, GitLab, Gitea, Bitbucket Server qua một lớp nhà cung cấp SCM | accepted |
 | [0022](0022-bo-loc-v3-them-ngu-canh-tu-kho.md) | Bộ lọc v3 thêm dữ kiện và đoạn mã người gọi từ kho, có trần kích thước, chưa là mặc định | proposed |
+| [0023](0023-bo-loc-v4-ma-khong-ai-chay-duoc-va-che-chuoi-giong-khoa.md) | Bộ lọc v4 thêm dữ kiện mã không ai chạy được, che chuỗi giống khóa và sửa prompt, chưa là mặc định | proposed |

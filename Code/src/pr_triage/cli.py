@@ -67,12 +67,14 @@ def _common(p: argparse.ArgumentParser) -> None:
     )
     p.add_argument(
         "--filter",
-        choices=["v1", "v2", "v3"],
+        choices=["v1", "v2", "v3", "v4"],
         default="v1",
         dest="filter_version",
         help="v2 (thử nghiệm): mô tả secret bị che, gọi B trước và chỉ gọi C khi B chưa rõ. "
         "v3 (thử nghiệm): như v2, B có thêm nơi gọi, nơi dùng, dữ kiện cấu hình, "
-        "prompt theo họ cảnh báo",
+        "prompt theo họ cảnh báo. "
+        "v4 (thử nghiệm): như v3, thêm dữ kiện hàm hoặc lớp không ai chạy được, "
+        "che chuỗi giống khóa, prompt v4",
     )
     p.add_argument("--llm-cache", help="thư mục lưu nhận định của mô hình để chạy lại")
     p.add_argument(
