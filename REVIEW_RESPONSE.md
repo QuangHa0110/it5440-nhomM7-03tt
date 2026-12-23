@@ -8,7 +8,7 @@ Cập nhật ngày 23/12/2026.
 |---|---|---|---|
 | Các tệp `pr-NNN.json` của đợt 13–14/12 còn hay mất | Đã bỏ khẳng định "không được lưu", "không còn" ở ba chỗ, thay bằng "chưa đối chiếu". Chưa tìm lại được tệp có nhận định của mô hình. Mô hình (Claude Sonnet 5.5) và prompt v1 của đợt 13/12 ghi theo lượt chạy khô ngày 12/12 | Mục 6.2.3 báo cáo; phần Missed cases của bài báo | Một phần |
 | Nhà cung cấp LLM và gói dịch vụ không dùng dữ liệu để huấn luyện | Giấy 22/12 nêu đúng nhà cung cấp. Nhóm dùng gói cá nhân; thiết lập huấn luyện đang tắt khi kiểm tra ngày 23/12/2026, thời gian lưu 30 ngày. Không có ghi nhận về thiết lập tại thời điểm chạy | Mục 3.6, 5.5; `AI_USAGE.md` | Một phần |
-| Bàn giao secret cho công ty; 45 PR tổng hợp đã đóng chưa | Kết quả quét, gồm cảnh báo mức cao và secret, đã bàn giao cho công ty ngày 22/12/2026 theo giấy xác nhận cùng ngày; giấy không nêu số lượng. 45 PR đã đóng, theo ghi nhận của nhóm ngày 23/12/2026; chưa có ngày đóng | Mục 5.5, Bảng 5.4 báo cáo | Một phần |
+| Bàn giao secret cho công ty; 45 PR tổng hợp đã đóng chưa | Kết quả quét, gồm cảnh báo mức cao và secret, đã bàn giao cho công ty ngày 22/12/2026 theo giấy xác nhận cùng ngày; giấy không nêu số lượng. 45 PR đã đóng, theo ghi nhận của nhóm ngày 23/12/2026; chưa có ngày đóng | Bàn giao: Mục 5.5, Bảng 5.4 báo cáo. Việc đóng 45 PR: chưa có minh chứng trong kho | Một phần |
 | `CONTRIBUTIONS.md` chưa khớp ADR; bảng tài khoản GitHub; quyền xem kho gốc | Từng thành viên cần tự sửa và xác nhận | — | Chưa xử lý |
 | Thiếu SAST-Genius | Bài này có trong lần tìm ngày 20/12 nhưng bị loại sau khi đọc tóm tắt. Đã đưa lại vào tổng quan và nêu ba điểm khác | Mục 2.2.1, Bảng 2.3, [35]; Related Work của bài báo | Đã xử lý |
 | Chưa có tóm tắt; trang cam kết thiếu ngày và chữ ký | Thêm trang tóm tắt. Ngày và chữ ký do nhóm trưởng điền | Trang ii báo cáo | Một phần |
@@ -20,7 +20,7 @@ Cập nhật ngày 23/12/2026.
 | `INSTALL.md` thiếu Linux; `USAGE.md` thiếu mã thoát | Đã thêm cả hai | `INSTALL.md`, `USAGE.md` | Đã xử lý |
 | ADR dẫn tới mã nợ kỹ thuật không còn trong gói | Đưa lại sổ nợ kỹ thuật | `Code/docs/so-no-ky-thuat.md` | Đã xử lý |
 | Bộ che bỏ qua mật khẩu trong chuỗi kết nối | Đã thử lại, đúng là không che; chưa sửa mã, ghi là lỗi đã biết và việc cần làm | Mục 6.6, 7.2 | Chưa xử lý |
-| Không gộp bộ lọc v3 vào bản cuối, vì chưa đo độ đúng | Bản nộp không có mã, dữ liệu hay số đo của v3; v3 và v4 chỉ được nhắc ở hướng phát triển. Nhóm đã đo thăm dò v3 trên chính tập dùng để phân tích, nên không đưa số vào bản nộp; cần đo trên một tập cảnh báo mới có nhãn | Mục 7.2 báo cáo; kết luận bài báo | Đã xử lý |
+| Không gộp bộ lọc v3 vào bản cuối, vì chưa đo độ đúng | Bản nộp không có mã, dữ liệu hay số đo của v3 và v4; hai bản này chỉ được nhắc ở hướng phát triển. Nhóm đã đo thăm dò hai bản này trên chính tập dùng để phân tích, nên không đưa số vào bản nộp; cần đo trên một tập cảnh báo mới có nhãn | Mục 7.2 báo cáo; kết luận bài báo | Đã xử lý |
 
 ## Góp ý lần 1 và lần 2
 
@@ -56,7 +56,7 @@ Nguồn: bản "Đánh giá lần 2" của giảng viên ngày 15/12/2026 (gồm
 | Giấy xác nhận 26/11 ký trước khi có số liệu, không có trong kho | Có giấy mới ngày 22/12/2026; văn bản mật không đưa lên kho công khai | `Industrial_Evaluation/Confirmation/` | Đã xử lý |
 | Không nhắc riêng ca demo 06 (mô hình giữ cảnh báo sai) | Thêm đoạn về mô hình nhỏ và ca ép kiểu số nguyên | Chương 6, phần nguy cơ | Đã xử lý |
 | 45 PR tổng hợp được tạo ở đâu, công ty có cho phép không | Giấy xác nhận ngày 22/12/2026 ghi công ty cho phép các hoạt động thử nghiệm, trong đó có tạo 45 PR tổng hợp để quét. Việc PR được tạo trên kho thật và đã đóng là ghi nhận của nhóm; giấy không nêu | `Experiments/raw_results/2026-12-13/README.md` | Một phần |
-| Secret và cảnh báo mức cao đã bàn giao cho công ty chưa | Đã bàn giao ngày 22/12/2026 theo giấy xác nhận cùng ngày | Mục 5.5, Bảng 5.4 báo cáo | Đã xử lý |
+| Secret và cảnh báo mức cao đã bàn giao cho công ty chưa | Đã bàn giao ngày 22/12/2026 theo giấy xác nhận cùng ngày; số lượng chưa được ghi | Mục 5.5, Bảng 5.4 báo cáo | Một phần |
 | Che secret có thể làm tăng tỉ lệ “chưa rõ” | Đối chiếu nhóm secret với nhóm khác (B 27/38 và 31/61); sửa câu khẳng định quá; chưa đọc được trường `missing`. Bản v2 mô tả giá trị bị che: trên 28 cảnh báo CWE-798, kết luận đúng tăng từ 16 lên 25 (thăm dò); chưa xử lý riêng cảnh báo JWT | Chương 6, đoạn nhãn “chưa rõ” và mục 6.2.7; bài báo | Một phần |
 | Bài báo ghi `likely_true`, tiểu luận ghi "giữ mở theo nhận định" cho cùng số 14 và 15 | Thống nhất ghi `likely_true` ở cả hai nơi: 17 cảnh báo không có ca nào bị thu gọn, phần còn lại là chưa rõ hoặc lỗi | Mục 6.2.1 báo cáo; phần kết quả bài báo | Đã xử lý |
 | Ba tên luật còn thiếu; chưa đối chiếu 14 bản sửa | Giữ chữ “biến mất” và nêu chưa đối chiếu | Chương 6 | Chưa xử lý |
