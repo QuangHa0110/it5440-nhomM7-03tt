@@ -282,7 +282,7 @@ Before a model call, the bot looks up a cache keyed by the warning fingerprint, 
 \caption{Bot comment from the end-to-end test on a demonstration Gitea repository, cropped to the first of two warnings. The bot writes its headings in Vietnamese: the title reads ``Security check: 2 warnings to review''. The warning shows the severity, the Semgrep rule message and CWE, the file and line, the LLM explanation, and a short identifier (\emph{Mã}, ``code'') that developers quote in an \texttt{fp} or \texttt{tp} reply.}\label{fig:comment}
 \end{figure*}
 
-\textbf{Safety limits.} PR code is treated as untrusted input, including text that could attempt to influence the classifier. A built-in secret detector masks private keys, access tokens and password assignments before code is sent, and only the snippet and extracted context leave the company. Secrets outside these patterns, such as passwords inside connection strings, may not be masked. The design separates read access for scanning from permission to comment; separating them inside the Jenkins job is pending review before wider rollout. In a letter dated 22 December 2026, company~Z agreed to redacted snippets being sent to Anthropic's model service for the trial. Each run records elapsed time and token usage. When the model times out, the token budget is exhausted or the output is invalid, the warning has no valid assessment and stays visible.
+\textbf{Safety limits.} PR code is treated as untrusted input, including text that could attempt to influence the classifier. A built-in secret detector masks private keys, access tokens and password assignments before code is sent, and only the snippet and extracted context leave the company. Secrets outside these patterns, such as passwords inside connection strings, may not be masked. The design separates read access for scanning from permission to comment; separating them inside the Jenkins job is pending review before wider rollout. In a letter dated 22 December 2026, company~Z agreed to redacted snippets being sent to Anthropic's model service for the trial. The letter was issued after the runs; we had no earlier document naming the provider, which departs from our own design rule requiring written approval first. The model was called through a personal Claude subscription. Its model-training setting was off when checked on 23 December 2026, but its state during the runs was not recorded. Each run records elapsed time and token usage. When the model times out, the token budget is exhausted or the output is invalid, the warning has no valid assessment and stays visible.
 
 \section{Study Design}
 % Case-study design (empirical standards \cite{acm2020standards}).
@@ -644,6 +644,6 @@ The repository contains the source, frozen configurations and build instructions
 We thank company~Z for access to its repositories and CI. The authors used AI tools to help search the literature, write code and draft this paper, and are responsible for its content.
 
 \bibliographystyle{IEEEtran}
-\bibliography{references}
+{\let\oldfn\footnotesize\renewcommand{\footnotesize}{\oldfn\linespread{0.90}\selectfont}\bibliography{references}}
 
 \end{document}
