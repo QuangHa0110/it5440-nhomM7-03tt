@@ -9,7 +9,7 @@ Bảng truy xuất từng bảng/hình của bài báo tới dữ liệu nguồn
 | So sánh bộ lọc v1 và v2, 20/12 (chỉ số tổng hợp) | [raw_results/2026-12-20-v1-v2/](raw_results/2026-12-20-v1-v2/) |
 | Giao thức và cấu hình | Chương 4 [báo cáo](../Report/Bao_cao_tieu_luan.pdf), `Code/configs/eval/` |
 | Chương trình đánh giá | `Code/src/pr_triage/evaluation/` |
-| Dựng lại bảng đợt 13/12 và 19/12 | [evaluation_scripts/](evaluation_scripts/) |
+| Dựng lại bảng đợt 13/12, 19/12 | [evaluation_scripts/](evaluation_scripts/) |
 | Hồ sơ kiểm thử | `Code/docs/test-records/` |
 
 ## Đối chiếu kết luận với minh chứng
@@ -40,7 +40,7 @@ Trạng thái:
 | Trên 35 ca có nhãn người: 15 ca PR, B và C đều thu gọn 13/13 Sai, 0/2 Thật; 20 ca luồng dữ liệu (đều Sai), B 4, C 10 (p = 0,031) | Mục kết quả đợt bổ sung | `nhan-35-ca.tsv` | cùng lệnh trên, phần 6 | Thăm dò; tính lại được từ kho |
 | Bộ trích C hết thời gian ở 51/54 ca trước khi sửa, 0/54 sau khi sửa | Đoạn "An extraction defect" | [ung-vien-luong-du-lieu.tsv](raw_results/2026-12-19-pr-mo/ung-vien-luong-du-lieu.tsv) | cùng lệnh trên | Kiểm chứng được từ kết quả đã lưu |
 | Chạy ba lần: B đổi nhãn 11/90, C 20/90 | Đoạn mã nguồn mở | Như trên | Không có | Chưa tái lập được, thăm dò |
-| Đợt thử khảo sát ban đầu: 22 PR, 17 cảnh báo mới, 14 biến mất trước merge, 18% cảnh báo sai hiệu dụng (suy từ phản ứng tác giả PR, chưa có nhãn người) | Bảng hành vi | Ghi chép đếm tay | Không có (dữ liệu gốc không còn) | Thăm dò |
+| Đợt thử khảo sát ban đầu: 22 PR, 17 cảnh báo mới, 14 biến mất trước merge, 18% cảnh báo sai hiệu dụng (suy từ phản ứng tác giả PR, chưa có nhãn người) | Bảng hành vi | Ghi chép đếm tay | Không có (nhóm hiện không có dữ liệu gốc) | Thăm dò |
 | Jenkins tối đa 14 phút, 10.000–20.000 token mỗi PR | Bảng hành vi | Ghi chép của nhóm | Không có | Thăm dò |
 | Công cụ hữu ích với lập trình viên ở công ty | — | 5 cuộc phỏng vấn ngày 15/12/2026: 4/5 muốn tiếp tục dùng bot; mẫu nhỏ, thăm dò | [Survey/README.md](../Industrial_Evaluation/Survey/README.md) | Thăm dò |
 | Hiệu chuẩn bằng cặp phiên bản CVE (RQ4) | — | — | — | Dự kiến |

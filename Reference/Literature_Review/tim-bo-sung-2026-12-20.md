@@ -24,3 +24,5 @@ Lần tìm này làm **sau khi đã có kết quả thực nghiệm**, để b�
 Quyết định cho từng bài: [tim-bo-sung-2026-12-20.tsv](tim-bo-sung-2026-12-20.tsv). Chín bài giữ lại được trích ở Chương 2 của [báo cáo](../../Report/Bao_cao_tieu_luan.pdf). Bài báo tiếng Anh không trích các bài này.
 
 Kang và cộng sự ghi 47% ở một chỗ và 660 ca (49%) ở chỗ khác cho cùng tỉ lệ cảnh báo đã đóng được người đọc coi là đáng xử lý, nên báo cáo viết "khoảng một nửa".
+
+**Bổ sung ngày 23/12/2026.** SAST-Genius (arXiv:2509.15433) bị loại ở bước đọc tóm tắt. Theo góp ý lần 3 của giảng viên, nhóm đưa bài này vào danh mục ([35] của báo cáo). Các số đếm ở trên giữ nguyên như lần tìm ngày 20/12.

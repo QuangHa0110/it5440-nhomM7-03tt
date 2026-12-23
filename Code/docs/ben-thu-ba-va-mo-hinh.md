@@ -25,7 +25,7 @@ Bộ luật `p/default` của Semgrep Registry tải về khi cài, không phân
 | Lượt chạy | Mô hình | Phiên bản prompt |
 |---|---|---|
 | Đợt thử trên PR ở công ty Z | Claude Sonnet 5.5 | v1 |
-| Quét ghép cặp ở công ty Z (13/12, 14/12) | Claude; không có bản ghi phiên bản | v1 ở đợt 13/12; đợt 14/12 không có bản ghi |
+| Quét ghép cặp ở công ty Z (13/12, 14/12) | Đợt 13/12: `claude-sonnet-5-5` theo lượt chạy khô 12/12; đợt 14/12 không có bản ghi phiên bản | v1 ở đợt 13/12; đợt 14/12 không có bản ghi |
 | PR mã nguồn mở (19/12) | `claude-sonnet-5-5` qua `claude -p` | v1 |
 | So sánh bộ lọc v1 và v2 (19–20/12) | `claude-sonnet-5-5` qua `claude -p` | v1 và v2 |
 | BenchmarkJava, mã nguồn mở | `deepseek-v4.1-flash-1017` | v1 |

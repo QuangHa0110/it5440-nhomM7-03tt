@@ -87,6 +87,8 @@ uv run pr-triage run --repo ../../pr-triage-demo --base main --head demo/01-sql-
 
 Nhận định hợp lệ được lấy lại đúng như lượt live, `tokens_in` và `tokens_out` bằng 0. Câu trả lời bị lỗi hoặc sai cấu trúc không được lưu, nên khi replay cảnh báo đó là `unknown` với lỗi `replay` (ghi ở trường `error` của nhận định). Cảnh báo chưa từng lưu (mã, ngữ cảnh hoặc prompt đã đổi) cũng vậy. Một thư mục lưu chỉ dùng cho một cấu hình mô hình.
 
+**Mã thoát.** Khi replay thiếu bản lưu, lượt chạy có trạng thái `degraded` nhưng lệnh vẫn trả mã thoát 0; trạng thái `failed` trả 1, còn thư mục lưu chưa được ghi ở chế độ live thì lệnh dừng và trả 2. CI chỉ nhìn mã thoát sẽ không nhận ra lượt chạy thiếu nhận định, nên cần đọc thêm trạng thái trong tệp kết quả.
+
 ### Replay ngay với nhận định có sẵn trong kho
 
 Kho kèm nhận định đã ghi ngày 19/12/2026 trên sáu nhánh demo (`Code/demo/llm-cache`, mô hình `claude-sonnet-5-5`). Sau bước "Dựng dữ liệu mẫu", không cần khóa hay mạng tới mô hình:

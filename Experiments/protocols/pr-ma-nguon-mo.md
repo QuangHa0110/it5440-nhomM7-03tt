@@ -91,8 +91,8 @@ Ghi ngày 20/12/2026, **sau khi nhận phiếu, trước khi phân xử**.
 - Người 1 nộp một phiếu đủ 35 ca: 25 Sai, 2 Thật, 8 Không xác định.
 - Người 2 nộp hai bản. Bản đầu trùng cả 35 nhãn với Người 1, và phần căn cứ giống hệt ở 26 ca. Bản sau viết lại toàn bộ lý do và căn cứ: 33 Sai, 2 Thật.
 - Tính theo bản sau, hai người trùng nhãn 27/35 ca, kappa 0,29, dưới ngưỡng 0,6. Cả 8 ca lệch (D05, D10, D11, D14, D15, D16, D20, O06) đều là "Không xác định" ở Người 1 và "Sai" ở Người 2.
-- Theo nhóm trưởng, việc gán không dùng AI. Nhóm chưa kiểm chứng được mức độc lập giữa hai phiếu.
-- Ngày 19/12/2026, trước khi nhận phiếu, hai tác tử AI đã gán thử riêng 40 ca trên PR (O01–O40). Kết quả đó không dùng làm nhãn; theo nhóm trưởng, người gán không tham khảo. Đối chiếu ngày 20/12 trên 15 ca chung (O01–O15) với bản của tác tử thứ hai: Người 1 trùng nhãn 14 ca, bản sau của Người 2 trùng 15 ca, không có câu lý do nào giống hệt. Phép đối chiếu này không chứng minh hay loại trừ việc tham khảo.
+- Nhóm xác nhận việc gán không dùng AI. Nhóm chưa kiểm chứng được mức độc lập giữa hai phiếu.
+- Ngày 19/12/2026, trước khi nhận phiếu, hai tác tử AI đã gán thử riêng 40 ca trên PR (O01–O40). Kết quả đó không dùng làm nhãn; nhóm xác nhận người gán không tham khảo. Đối chiếu ngày 20/12 trên 15 ca chung (O01–O15) với bản của tác tử thứ hai: Người 1 trùng nhãn 14 ca, bản sau của Người 2 trùng 15 ca, không có câu lý do nào giống hệt. Phép đối chiếu này không chứng minh hay loại trừ việc tham khảo.
 - Lúc ghi mục này, nhãn chưa được phân xử nên chưa dùng để so B với C hay v1 với v2 (xem mục sau). Khi có nhãn cuối, kết quả được báo dù nghiêng về cách nào, kèm kappa của lần gán đầu và thông tin về hai bản phiếu.
 
 ## Phân xử 8 ca lệch

@@ -62,9 +62,9 @@ Trên 361 cảnh báo (ước lượng gộp hai đợt quét, nhãn do hai ngư
 
 Đây là kết quả của một lượt chạy, với bản C còn lỗi hết thời gian, nên chưa đủ để kết luận B tốt hơn C nói chung.
 
-Đợt thử khảo sát ban đầu hai tuần trên pull request: 22 PR, 17 cảnh báo mới, 14 cảnh báo biến mất khi quét lại trước khi merge. Dữ liệu gốc của đợt này không còn nên 17 cảnh báo chưa có nhãn người, và công ty chưa có mốc so sánh trước khi dùng bot; độ chính xác của bộ lọc dựa vào 200 cảnh báo có nhãn người ở trên.
+Đợt thử khảo sát ban đầu hai tuần trên pull request: 22 PR, 17 cảnh báo mới, 14 cảnh báo biến mất khi quét lại trước khi merge. Cả B và C không thu gọn cảnh báo nào trong 17 cảnh báo này, nên con số phản ánh tác dụng của việc quét, chưa phải của bộ lọc LLM. Nhóm hiện không có dữ liệu gốc của đợt này nên 17 cảnh báo chưa có nhãn người, và công ty chưa có mốc so sánh trước khi dùng bot; độ chính xác của bộ lọc dựa vào 200 cảnh báo có nhãn người ở trên.
 
-**Bản cải tiến v2 (thăm dò).** v1 trả "chưa rõ" quá nhiều, nên nhóm viết bản v2: gọi B trước, chỉ gọi C khi B chưa rõ, và mô tả secret bị che mà không lộ giá trị. Trên cùng 200 cảnh báo có nhãn người, đa số ba lượt ([chi tiết](Experiments/raw_results/2026-12-20-v1-v2/README.md)):
+**Bản cải tiến v2 (thăm dò).** v1 trả "chưa rõ" quá nhiều, nên nhóm viết bản v2: gọi B trước, chỉ gọi C khi B chưa rõ, và mô tả secret bị che mà không gửi giá trị gốc. Trên cùng 200 cảnh báo có nhãn người, đa số ba lượt ([chi tiết](Experiments/raw_results/2026-12-20-v1-v2/README.md)):
 
 | Chỉ số | v1 (cách B chạy lại) | v2 |
 |---|---|---|
@@ -75,6 +75,8 @@ Trên 361 cảnh báo (ước lượng gộp hai đợt quét, nhãn do hai ngư
 | Cảnh báo thật bị thu gọn nhầm | 2/107 | 0/107 |
 
 v2 xác nhận được nhiều lỗi thật hơn nhưng cũng có thêm kết luận sai và chưa lọc thêm cảnh báo sai. Ý tưởng v2 đến từ số tổng hợp của chính tập này, nên cần một tập mới để xác nhận. Trên kho demo, v2 thu gọn nhầm một mật khẩu vì tệp nằm trong thư mục tên `demo` ([chi tiết](USAGE.md#bộ-lọc-v2-thử-nghiệm)).
+
+Mặc định của công cụ vẫn là v1. Hai bản tiếp theo, v3 và v4, đang được phát triển ở nhánh riêng, không có trong bản nộp (Mục 7.2 của báo cáo).
 
 Phỏng vấn 5 lập trình viên đã dùng bot ngày 15/12/2026: 4/5 muốn tiếp tục dùng bot và 3/5 không thấy bot làm chậm công việc; mẫu nhỏ, chỉ thăm dò ([chi tiết](Industrial_Evaluation/Survey/README.md)).
 
@@ -111,7 +113,7 @@ Trên OWASP BenchmarkJava, C phân loại đúng 152/163 và B 122/163; trên m�
 
 ## Trạng thái và giới hạn
 
-Công cụ chạy được từ đầu đến cuối. Còn thiếu: khảo sát trên mẫu lớn hơn, mốc lịch sử cho RQ3, thí nghiệm CVE (RQ4), văn bản xác nhận cập nhật của công ty.
+Công cụ chạy được từ đầu đến cuối. Còn thiếu: khảo sát trên mẫu lớn hơn, mốc lịch sử cho RQ3, thí nghiệm CVE (RQ4), nhãn được công ty rà lại.
 
 ## Bảo mật dữ liệu
 

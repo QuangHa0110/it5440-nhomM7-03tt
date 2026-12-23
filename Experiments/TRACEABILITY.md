@@ -1,6 +1,6 @@
 # Truy xuất bảng, hình trong bài báo
 
-Cập nhật 20/12/2026. Bảng dưới đây nối từng bảng/hình của [Manuscript.pdf](../Paper/Manuscript.pdf) với dữ liệu nguồn, tệp hoặc lệnh kiểm chứng. Trạng thái dùng theo [README.md](README.md): **Kiểm chứng được** là chạy lại được từ kho này; **Chỉ nhóm kiểm được** là cần dữ liệu công ty không công khai; **Chưa tái lập được** là đầu ra gốc không còn; **Thăm dò** là đếm tay hoặc nhãn do AI gán; **Trình bày** là nội dung thiết kế/tổng quan, không phải kết quả thực nghiệm.
+Cập nhật 23/12/2026. Bảng dưới đây nối từng bảng/hình của [Manuscript.pdf](../Paper/Manuscript.pdf) với dữ liệu nguồn, tệp hoặc lệnh kiểm chứng. Trạng thái dùng theo [README.md](README.md): **Kiểm chứng được** là chạy lại được từ kho này; **Chỉ nhóm kiểm được** là cần dữ liệu công ty không công khai; **Chưa tái lập được** là đầu ra gốc không còn; **Thăm dò** là đếm tay hoặc nhãn do AI gán; **Trình bày** là nội dung thiết kế/tổng quan, không phải kết quả thực nghiệm.
 
 | Bảng/hình | Nội dung | Dữ liệu nguồn | Tệp hoặc lệnh kiểm chứng | Trạng thái |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ Cập nhật 20/12/2026. Bảng dưới đây nối từng bảng/hình của [M
 | Bảng XII | Phân loại trên OWASP BenchmarkJava | Đầu ra gốc đã mất; cấu hình còn [manifest.json](../Code/configs/eval/manifest.json), [eval-freeze-1-context-java.yml](protocols/eval-freeze-1-context-java.yml) | Không có bộ cảnh báo/đầu ra gốc | Chưa tái lập được |
 | Bảng XIII | Đánh giá trên mã nguồn mở (nhãn AI) | Đầu ra gốc và nhãn AI không còn; cấu hình như trên | Không có dữ liệu gốc | Chưa tái lập được, thăm dò |
 | Bảng XIV | Đợt bổ sung 19/12: độ ổn định, tỉ lệ có kết luận, chi phí, thời gian | [2026-12-19-pr-mo/](raw_results/2026-12-19-pr-mo/README.md) | `python Experiments/evaluation_scripts/bang_pr_mo_19_12.py` | Chi phí, thời gian: kiểm chứng được. Nhận định từng lượt: có cho 35 ca có nhãn người, còn lại chỉ có số tổng hợp |
-| Bảng XV | Bộ lọc v1 và v2 trên 200 cảnh báo có nhãn người | Số tổng hợp ở [2026-12-20-v1-v2/](raw_results/2026-12-20-v1-v2/README.md); nhận định từng ca và nhãn không công khai | Mã bộ lọc: [secret_facts.py](../Code/src/pr_triage/context/secret_facts.py), [runner.py](../Code/src/pr_triage/pipeline/runner.py); `uv run pytest tests/pipeline/test_filter_v2.py` kiểm hành vi, không kiểm số | Chỉ nhóm kiểm được, thăm dò |
+| Bảng XV | Bộ lọc v1 và v2 trên 200 cảnh báo có nhãn người | Số tổng hợp ở [2026-12-20-v1-v2/](raw_results/2026-12-20-v1-v2/README.md); nhận định từng ca và nhãn không công khai | Mã bộ lọc v2: [secret_facts.py](../Code/src/pr_triage/context/secret_facts.py), [runner.py](../Code/src/pr_triage/pipeline/runner.py); `uv run pytest tests/pipeline/test_filter_v2.py` kiểm hành vi, không kiểm số | Chỉ nhóm kiểm được, thăm dò |
 | Bảng XVI | Hành vi và vận hành trong đợt thử tại Z | Đếm tay từ PR, phản hồi và thời gian Jenkins; log công ty không công khai | Không có dữ liệu công khai | Thăm dò |
 | Bảng XVII | Tiêu chí “đáng dùng” và bằng chứng hiện có | Tổng hợp từ các Bảng VIII–XVI; [thresholds.yml](../Code/configs/eval/thresholds.yml) | — | Trình bày |
 | Bảng XVIII | Quy trình trước và sau khi có bot | [AS-IS](../Industrial_Evaluation/AS-IS/README.md), [TO-BE](../Industrial_Evaluation/TO-BE/README.md) | — | Trình bày |

@@ -10,9 +10,12 @@
 | Claude Code (Claude Sonnet 5.5) | Viết mã lưu và dùng lại nhận định (`--llm-cache`, `--llm-replay`) và 4 ca kiểm thử (17/12/2026) | Kiểm thử tự động (451 đạt, 1 bỏ qua), `ruff`, `mypy` |
 | Claude Code (các mô hình Claude) | Soạn slide bảo vệ (18–19/12/2026) | Kiểm cấu trúc tệp, xem lại từng trang, đối chiếu số với báo cáo; người trình bày đọc lại phần của mình |
 | Claude Code (các mô hình Claude) | Viết client `claude -p`, sửa lỗi chạy trên Windows, sửa lỗi hết thời gian của bộ trích C và các ca kiểm thử đi kèm (19/12/2026) | Kiểm thử tự động ngày 19/12 (462 đạt, 1 bỏ qua), `ruff`, `mypy`; so kết quả tra cứu trước và sau khi sửa trên 25 tên hàm của apollo |
-| Claude Code (các mô hình Claude) | Đợt PR mã nguồn mở 19/12/2026: soạn quy trình, quét, chọn mẫu, chạy B và C, tính số liệu, soạn phiếu gán nhãn | Tính lại bằng `python Experiments/evaluation_scripts/bang_pr_mo_19_12.py`. **Nhãn của 35 ca do hai người gán**, theo xác nhận của nhóm trưởng là không dùng AI. 8 ca lệch do nhóm trưởng phân xử ngày 20/12; AI trích đoạn mã, tra nơi gọi và tóm tắt lý do của hai người để nhóm trưởng xem, không đề xuất nhãn ([chi tiết](Experiments/protocols/pr-ma-nguon-mo.md#phân-xử-8-ca-lệch)). Có một lần AI gán thử riêng, không dùng làm nhãn (xem mục dưới) |
+| Claude Code (các mô hình Claude) | Đợt PR mã nguồn mở 19/12/2026: soạn quy trình, quét, chọn mẫu, chạy B và C, tính số liệu, soạn phiếu gán nhãn | Tính lại bằng `python Experiments/evaluation_scripts/bang_pr_mo_19_12.py`. **Nhãn của 35 ca do hai người gán**, nhóm xác nhận là không dùng AI. 8 ca lệch do nhóm trưởng phân xử ngày 20/12; AI trích đoạn mã, tra nơi gọi và tóm tắt lý do của hai người để nhóm trưởng xem, không đề xuất nhãn ([chi tiết](Experiments/protocols/pr-ma-nguon-mo.md#phân-xử-8-ca-lệch)). Có một lần AI gán thử riêng, không dùng làm nhãn (xem mục dưới) |
 | Claude Code (các mô hình Claude) | Thiết kế và viết bộ lọc v2, kiểm thử; chạy so sánh v1 và v2 trên 200 cảnh báo công ty, tính số liệu và soạn phần tương ứng trong báo cáo, bài báo, slide (19–20/12/2026) | Kiểm thử tự động (494 đạt, 1 bỏ qua), `ruff`, `mypy`; khóa mã bằng mã băm trước khi chạy. Nhãn của 200 cảnh báo do người gán từ trước |
+| Claude Code (Claude Sonnet 5.5) | Truy vết nguyên nhân kết luận "chưa rõ" và sai của v2 trên kết quả đã lưu; thiết kế và viết bộ lọc v3, kiểm thử (20/12/2026). Mã v3 ở nhánh riêng, không có trong bản nộp | Theo khai báo trên nhánh của v3: kiểm thử tự động (592 đạt, 1 bỏ qua), `ruff`, `mypy`. Thành viên đã xác nhận phần này (ghi nhận ngày 23/12/2026) |
+| Claude Code (các mô hình Claude) | Chạy v3 và đối chiếu với nhãn người trên 35 cảnh báo mã nguồn mở, soạn tài liệu kết quả (21–22/12/2026). Kết quả không đưa vào bản nộp | Nhãn do người gán, AI không đề xuất nhãn. Thành viên đã xác nhận phần này (ghi nhận ngày 23/12/2026) |
 | Claude Code (Claude Opus 5.5) | Viết phần phát biểu bài toán, tách RQ4 thành câu hỏi mở rộng, mô hình hóa bộ trích C và tính chất an toàn trong báo cáo (20/12/2026) | Đối chiếu với mã nguồn; chạy `Experiments/evaluation_scripts/kiem_sai_lech_c.py` trên năm hàm Java nhỏ. Hai tài liệu [31], [32] của báo cáo chỉ kiểm thông tin thư mục, chưa đọc lại toàn văn; nhóm cần đọc lại phần này |
+| Claude Code (Claude Opus 5.6) | Sửa báo cáo, bài báo, slide và tài liệu kèm theo góp ý lần 3 của giảng viên (23/12/2026): viết trang tóm tắt, thêm SAST-Genius, phần giấy xác nhận 22/12 và đoạn hướng phát triển v3, v4; bỏ số đo v3 khỏi bản nộp; đối chiếu lượt chạy khô 12/12 với 99 cảnh báo đợt 13/12 để bổ sung cấu hình | Đối chiếu số liệu SAST-Genius với toàn văn trên arXiv; dựng lại PDF và so số giữa ba tài liệu. Thành viên đã xác nhận phần này (ghi nhận ngày 23/12/2026) |
 | Trợ lý AI (DeepSeek Harness) | Rà soát, tích hợp kết quả phỏng vấn và sửa đồng bộ tài liệu, báo cáo, bài báo (18/12/2026) | Thành viên phụ trách rà soát lại từng số liệu với phiếu phỏng vấn gốc trước khi nộp |
 
 ## AI là đối tượng nghiên cứu (không phải công cụ soạn thảo)
@@ -20,8 +23,12 @@
 - Claude Sonnet 5.5: nhận định cảnh báo ở công ty Z và trên cảnh báo của bảy dự án mã nguồn mở (19/12/2026).
 - DeepSeek: nhận định cảnh báo trên BenchmarkJava và mã nguồn mở.
 - Claude Opus, Claude Sonnet: gán nhãn tham chiếu cho 121 cảnh báo và 50 ca kiểm trên mã nguồn mở. Không có người kiểm định, nên kết quả này chỉ để tham khảo.
-- Hai tác tử AI gán thử 40 cảnh báo trên PR mã nguồn mở (O01–O40, ngày 19/12/2026), trước khi nhóm nhận phiếu của người gán. Kết quả lưu riêng trong kho phát triển, không dùng làm nhãn và không có trong số liệu nào của báo cáo hay bài báo. Theo xác nhận của nhóm trưởng ngày 20/12/2026, người gán không tham khảo kết quả này ([chi tiết](Experiments/protocols/pr-ma-nguon-mo.md#nhận-phiếu-gán-nhãn)).
+- Hai tác tử AI gán thử 40 cảnh báo trên PR mã nguồn mở (O01–O40, ngày 19/12/2026), trước khi nhóm nhận phiếu của người gán. Kết quả lưu riêng trong kho phát triển, không dùng làm nhãn và không có trong số liệu nào của báo cáo hay bài báo. Nhóm xác nhận ngày 20/12/2026 rằng người gán không tham khảo kết quả này ([chi tiết](Experiments/protocols/pr-ma-nguon-mo.md#nhận-phiếu-gán-nhãn)).
 - Nhãn cho 200 cảnh báo của công ty do hai người gán độc lập, không xem nhận định của mô hình.
+
+## Tài khoản và thiết lập dữ liệu khi gửi mã của công ty Z
+
+Mã được gửi tới dịch vụ mô hình của Anthropic qua `claude -p`, sau khi che các giá trị bí mật khớp mẫu định sẵn; một số dạng, như mật khẩu trong chuỗi kết nối, có thể không được che. Theo [tài liệu của Claude Code](https://code.claude.com/docs/en/data-usage) (xem ngày 23/12/2026), tài khoản cá nhân có thể bị dùng dữ liệu để huấn luyện khi thiết lập này bật; gói Team, Enterprise và API mặc định không bị dùng. Nhóm dùng gói cá nhân. Khi kiểm tra ngày 23/12/2026, thiết lập "Help Improve our AI models" đang tắt; thời gian lưu tương ứng theo tài liệu là 30 ngày. Nhóm không có ghi nhận về trạng thái này tại thời điểm chạy các đợt ở công ty.
 
 ## Cách kiểm tra chung
 
@@ -32,7 +39,7 @@
 
 ## Xác nhận của thành viên
 
-Mỗi thành viên đã đọc, hiểu và chịu trách nhiệm phần việc ghi ở [CONTRIBUTIONS.md](CONTRIBUTIONS.md), kể cả phần có AI hỗ trợ. Cả bảy thành viên đã xác nhận phần của mình với nhóm trưởng; nhóm trưởng ghi lại ngày 20/12/2026.
+Mỗi thành viên đã đọc, hiểu và chịu trách nhiệm phần việc ghi ở [CONTRIBUTIONS.md](CONTRIBUTIONS.md), kể cả phần có AI hỗ trợ. Cả bảy thành viên đã xác nhận phần của mình (ghi nhận ngày 20/12/2026).
 
 | Thành viên | Phần tự kiểm tra | Ngày ghi nhận xác nhận |
 |---|---|---|

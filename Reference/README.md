@@ -58,17 +58,18 @@ Số `[n]` ở trên theo proposal. Báo cáo tiểu luận và bài báo đánh
 | Xiong, Zhang, Sifting the Noise | [5] | [8] | [3] |
 | Du et al., giảm cảnh báo sai trong công nghiệp | [6] | [3] | [4] |
 | Charoenwet et al., ISSTA 2024 | [12] | [17] | [5] |
-| Li, Dutta, Naik, IRIS | [7] | [9] | [9] |
-| Iranmanesh et al., ZeroFalse | [8] | [10] | [10] |
-| Chen et al., ngữ cảnh chính xác và đầy đủ | [9] | [11] | [11] |
-| Charoenwet et al., AgenticSCR | [10] | [18] | [12] |
-| Tantithamthavorn et al., RovoDev | [11] | [19] | [13] |
-| Idan et al., phân tích bảo mật vệ tinh | [1] | [4] | [14] |
-| Wang et al., QLCoder | [2] | [5] | [15] |
-| Fleischer et al., Contextualizing Sink Knowledge | [3] | [6] | [16] |
-| Iranmanesh et al., P2Patch | [4] | [7] | [17] |
-| ACM SIGSOFT, Empirical Standards (Case Study) | [15] | [33] | [18] |
-| Bui et al., Vul4J | [16] | [34] | [19] |
+| Agrawal, Ahi, SAST-Genius ([arXiv:2509.15433](https://arxiv.org/abs/2509.15433)) | — | [35] | [9] |
+| Li, Dutta, Naik, IRIS | [7] | [9] | [10] |
+| Iranmanesh et al., ZeroFalse | [8] | [10] | [11] |
+| Chen et al., ngữ cảnh chính xác và đầy đủ | [9] | [11] | [12] |
+| Charoenwet et al., AgenticSCR | [10] | [18] | [13] |
+| Tantithamthavorn et al., RovoDev | [11] | [19] | [14] |
+| Idan et al., phân tích bảo mật vệ tinh | [1] | [4] | [15] |
+| Wang et al., QLCoder | [2] | [5] | [16] |
+| Fleischer et al., Contextualizing Sink Knowledge | [3] | [6] | [17] |
+| Iranmanesh et al., P2Patch | [4] | [7] | [18] |
+| ACM SIGSOFT, Empirical Standards (Case Study) | [15] | [33] | [19] |
+| Bui et al., Vul4J | [16] | [34] | [20] |
 | Rice, 1953 | — | [28] | [6] |
 | Livshits et al., Soundiness | — | [29] | [7] |
 | Semgrep, Dataflow Analysis Engine | — | [30] | [8] |
