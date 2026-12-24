@@ -39,9 +39,9 @@ Mã được gửi tới dịch vụ mô hình của Anthropic qua `claude -p`, 
 
 ## Xác nhận của thành viên
 
-Mỗi thành viên đã đọc, hiểu và chịu trách nhiệm phần việc ghi ở [CONTRIBUTIONS.md](CONTRIBUTIONS.md), kể cả phần có AI hỗ trợ. Cả bảy thành viên đã xác nhận phần của mình (ghi nhận ngày 20/12/2026).
+Mỗi thành viên đã đọc, hiểu và chịu trách nhiệm phần việc ghi ở [CONTRIBUTIONS.md](CONTRIBUTIONS.md), kể cả phần có AI hỗ trợ. Phân công được cập nhật ngày 24/12/2026. Trạng thái xác nhận của từng người ghi trong CONTRIBUTIONS.md.
 
-| Thành viên | Phần tự kiểm tra | Ngày ghi nhận xác nhận |
+| Thành viên | Phần tự kiểm tra | Ngày ghi nhận lần đầu |
 |---|---|---|
 | Đặng Văn Quang Hà | Bộ luật Semgrep, Jenkins, đối chiếu nhãn người, bảng số liệu, hướng dẫn tái lập, hồ sơ nộp | 20/12/2026 |
 | Trần Đức Tuấn Kiên | Bộ lỗi gieo, hồ sơ chạy A, B, C, nhãn, chương 3 | 20/12/2026 |
