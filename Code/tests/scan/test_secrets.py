@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from pr_triage.context import SnippetProvider
 from pr_triage.core.models import Variant
 from pr_triage.core.secrets import find_kinds, is_reference, mask
@@ -58,3 +60,34 @@ def test_findings_and_bundles_carry_no_secret(tmp_path: Path) -> None:
     store = SqlStore(":memory:")
     store.save_bundle(b)
     assert AWS not in json.dumps(store.get_bundle(b.bundle_hash), default=str)
+
+
+@pytest.mark.parametrize(
+    ("line", "password"),
+    [
+        ("postgres://shop:mk@db", "mk"),
+        ('String url = "mongodb+srv://app:S3cr3t-pw@cluster0.example.net/shop";', "S3cr3t-pw"),
+        ("REDIS_URL=redis://:p@ss@cache:6379/0", "p@ss"),
+        ("jdbc:postgresql://admin:hunter2@localhost:5432/shop", "hunter2"),
+    ],
+)
+def test_password_inside_a_connection_string_is_masked(line: str, password: str) -> None:
+    masked, n = mask(line)
+    assert n == 1 and password not in masked and "[REDACTED]@" in masked
+    assert find_kinds(line) == ["connection-string"]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "jdbc:postgresql://db.internal:5432/shop",
+        "https://github.com:443/org/repo?mail=a@b.com",
+        "git@github.com:org/repo.git",
+        "amqp://guest@broker:5672",
+        "postgres://app:${DB_PASSWORD}@db/shop",
+        'f"postgres://{user}:{password}@{host}/shop"',
+    ],
+)
+def test_urls_without_a_literal_password_are_left_alone(line: str) -> None:
+    assert mask(line) == (line, 0)
+    assert find_kinds(line) == []

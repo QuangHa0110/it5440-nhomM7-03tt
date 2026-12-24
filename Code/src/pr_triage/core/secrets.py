@@ -38,6 +38,17 @@ PATTERNS: tuple[SecretPattern, ...] = (
         ),
         value_group=2,
     ),
+    # Mật khẩu trong chuỗi kết nối `scheme://user:mật-khẩu@host`. Chỗ giữ chỗ như `${VAR}`, `$VAR`,
+    # `{password}`, `%s` hay `***` không phải secret.
+    SecretPattern(
+        "connection-string",
+        re.compile(
+            r"(\b[A-Za-z][A-Za-z0-9+.\-]*://[^\s/:@'\"]*:)"
+            r"(?!(?:\$\{[^}]*\}|\$[A-Z_][A-Z0-9_]*|\{[\w.\-]*\}|%[sdv]|\*+)@)"
+            r"([^\s/'\"]+)(?=@)"
+        ),
+        value_group=2,
+    ),
 )
 
 _TEMPLATE = re.compile(r"^(\$\{|\$\(|\{\{|<|%\()|^(os\.|System\.|process\.env|getenv)")
