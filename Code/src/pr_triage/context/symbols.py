@@ -21,6 +21,10 @@ _TYPE_KINDS = {
     "enum_declaration",
     "record_declaration",
 }
+_CONFIG_EXT = frozenset(
+    {".xml", ".properties", ".yml", ".yaml", ".factories", ".json", ".conf", ".imports"}
+)
+_MAX_CONFIG_BYTES = 1_000_000
 
 
 @dataclass(frozen=True)
@@ -124,6 +128,7 @@ class SymbolIndex:
         self._ready = False
         self._methods: dict[str, list[tuple[JavaFile, Node]]] = {}
         self._calls: dict[str, list[tuple[JavaFile, Node]]] = {}
+        self._config: list[str] | None = None
 
     def file(self, rel_path: str) -> JavaFile | None:
         if rel_path not in self._cache:
@@ -179,6 +184,35 @@ class SymbolIndex:
                 stack.extend(reversed(n.children))
         for found in self._calls.values():
             found.sort(key=lambda t: (t[0].rel_path, t[1].start_byte))
+
+    def config_files(self, limit: int = 20000) -> list[str]:
+        """Tệp cấu hình có thể nêu tên lớp: bean XML, web.xml, properties, YAML, META-INF/services.
+
+        Dùng để biết một lớp có được nạp hoặc tạo bằng cấu hình không (bộ lọc v4).
+        """
+        if self._config is None:
+            skip = {".git", "target", "build", "node_modules", ".gradle", "dist", "vendor"}
+            out: list[str] = []
+            for p in sorted(self._root.rglob("*")):
+                rel = p.relative_to(self._root)
+                if skip.intersection(rel.parts) or not p.is_file():
+                    continue
+                if p.suffix.lower() in _CONFIG_EXT or "services" in rel.parts[:-1]:
+                    out.append(rel.as_posix())
+                    if len(out) >= limit:
+                        break
+            self._config = out
+        return list(self._config)
+
+    def read_config(self, rel_path: str) -> bytes:
+        """Nội dung tệp cấu hình; rỗng khi không đọc được hoặc quá lớn."""
+        path = self._root / rel_path
+        try:
+            if path.stat().st_size > _MAX_CONFIG_BYTES:
+                return b""
+            return path.read_bytes()
+        except OSError:
+            return b""
 
     def methods_named(self, name: str) -> list[tuple[JavaFile, Node]]:
         self.warm()

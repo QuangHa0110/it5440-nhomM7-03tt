@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import math
 import re
+from collections import Counter
 from dataclasses import dataclass
 
 MASK = "[REDACTED]"
@@ -64,6 +66,68 @@ def mask(text: str) -> tuple[str, int]:
             text, n = p.regex.subn(MASK, text)
             total += n
     return text, total
+
+
+_RUN = re.compile(r"[A-Za-z0-9+/=_\-]{20,}")
+_SEGMENT = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+")
+_IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+_VALUE_CONTEXT = re.compile(r"""["'=:]\s*$""")
+# Tên thuật toán chuẩn của Java (JCA) dài trên 20 ký tự, hay nằm trong nháy: không phải secret.
+_ALGORITHM_NAME = re.compile(r"(?:PBKDF2|PBE)With\w+")
+
+
+def _entropy(token: str) -> float:
+    counts = Counter(token)
+    return -sum(n / len(token) * math.log2(n / len(token)) for n in counts.values())
+
+
+def _word_like(token: str) -> bool:
+    """Tên lớp hay hàm dài kiểu `OAuth2AuthorizedClientManager`: đoạn chữ dài, ít chữ số."""
+    if not _IDENTIFIER.fullmatch(token):
+        return False
+    segments = _SEGMENT.findall(token)
+    words = [s for s in segments if s.isalpha()]
+    digits = [s for s in segments if s.isdigit()]
+    return (
+        bool(words)
+        and sum(len(w) for w in words) / len(words) >= 3.0
+        and len(digits) <= 3
+        and all(len(d) <= 4 for d in digits)
+    )
+
+
+def _is_opaque(part: str, before: str) -> bool:
+    if len(part) < 20 or "/" in part.strip("/") or _ALGORITHM_NAME.fullmatch(part):
+        return False
+    if not (any(c.isdigit() for c in part) and any(c.isalpha() for c in part)):
+        return False
+    if _entropy(part) < 3.8:
+        return False
+    return bool(_VALUE_CONTEXT.search(before)) or not _word_like(part)
+
+
+def mask_opaque(text: str) -> tuple[str, int]:
+    """Che chuỗi dài, lẫn chữ và số, entropy cao mà `mask` bỏ sót (bộ lọc v4).
+
+    Một chuỗi như thế sau dấu nháy, `=` hay `:` thường là khóa hay mã định danh không có tên nhạy
+    cảm. Che hết thì mô hình không mất thông tin nào cần để xét cảnh báo, và lớp chặn của cầu nối
+    không còn thấy dấu vết secret. Tên định danh dài của mã (không sau dấu giá trị) được giữ.
+    """
+    out: list[str] = []
+    last = total = 0
+    for m in _RUN.finditer(text):
+        core_end = m.start() + len(m.group(0).rstrip("="))  # `=` cuối chuỗi là đệm base64
+        pos = m.start()
+        for part in text[m.start() : core_end].split("="):
+            start, pos = pos, pos + len(part) + 1
+            line_start = text.rfind("\n", 0, start) + 1
+            if _is_opaque(part, text[line_start:start]):
+                out.append(text[last:start])
+                out.append(MASK)
+                last = start + len(part)
+                total += 1
+    out.append(text[last:])
+    return "".join(out), total
 
 
 def find_kinds(text: str) -> list[str]:
