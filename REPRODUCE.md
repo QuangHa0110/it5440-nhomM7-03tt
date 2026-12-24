@@ -36,7 +36,7 @@ python Experiments/evaluation_scripts/tinh_lai_thong_ke.py
 Kiểm các nguồn sai lệch của bộ trích C nêu ở Mục 2.4.5 của báo cáo (cần cài công cụ trước, không gọi mô hình):
 
 ```bash
-python Experiments/evaluation_scripts/kiem_sai_lech_c.py
+cd Code && uv run python ../Experiments/evaluation_scripts/kiem_sai_lech_c.py
 ```
 
 | Phần | Tính lại được từ kho? |
