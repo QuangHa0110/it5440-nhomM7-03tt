@@ -62,7 +62,7 @@ Trên 361 cảnh báo (ước lượng gộp hai đợt quét, nhãn do hai ngư
 
 Đây là kết quả của một lượt chạy, với bản C còn lỗi hết thời gian, nên chưa đủ để kết luận B tốt hơn C nói chung.
 
-Đợt thử khảo sát ban đầu hai tuần trên pull request: 22 PR, 17 cảnh báo mới, 14 cảnh báo biến mất khi quét lại trước khi merge. Dữ liệu gốc của đợt này không còn nên 17 cảnh báo chưa có nhãn người, và công ty chưa có mốc so sánh trước khi dùng bot; độ chính xác của bộ lọc dựa vào 200 cảnh báo có nhãn người ở trên.
+Đợt thử khảo sát ban đầu hai tuần trên pull request: 22 PR, 17 cảnh báo mới, 14 cảnh báo biến mất khi quét lại trước khi merge. Nhóm không giữ dữ liệu gốc của đợt này nên 17 cảnh báo chưa có nhãn người, và công ty chưa có mốc so sánh trước khi dùng bot; độ chính xác của bộ lọc dựa vào 200 cảnh báo có nhãn người ở trên.
 
 **Bản cải tiến v2 (thăm dò).** v1 trả "chưa rõ" quá nhiều, nên nhóm viết bản v2: gọi B trước, chỉ gọi C khi B chưa rõ, và mô tả secret bị che mà không lộ giá trị. Trên cùng 200 cảnh báo có nhãn người, đa số ba lượt ([chi tiết](Experiments/raw_results/2026-12-20-v1-v2/README.md)):
 
@@ -111,7 +111,7 @@ Trên OWASP BenchmarkJava, C phân loại đúng 152/163 và B 122/163; trên m�
 
 ## Trạng thái và giới hạn
 
-Công cụ chạy được từ đầu đến cuối. Còn thiếu: khảo sát trên mẫu lớn hơn, mốc lịch sử cho RQ3, thí nghiệm CVE (RQ4), văn bản xác nhận cập nhật của công ty.
+Công cụ chạy được từ đầu đến cuối. Công ty đã cấp giấy xác nhận cập nhật ngày 22/12/2026 (bản mật, gửi riêng giảng viên); kết quả v3, v4 trên mã công ty chưa nằm trong phạm vi giấy này. Còn thiếu: khảo sát trên mẫu lớn hơn, mốc lịch sử cho RQ3, thí nghiệm CVE (RQ4).
 
 ## Bảo mật dữ liệu
 

@@ -25,7 +25,7 @@ Kết quả mong đợi: 99 cảnh báo, B và C trùng nhãn 72, kappa 0,494, k
 python Experiments/evaluation_scripts/bang_pr_mo_19_12.py
 ```
 
-Kết quả mong đợi trùng với [pr-mo-19-12.txt](Experiments/tables/pr-mo-19-12.txt). Phần 6 đối chiếu với nhãn người, tính từ nhãn và nhận định từng lượt của 35 ca có nhãn. 38 ca chưa có nhãn chỉ có số tổng hợp và mã băm.
+Kết quả mong đợi trùng với [pr-mo-19-12.txt](Experiments/tables/pr-mo-19-12.txt). Phần 6 đối chiếu với nhãn người, tính từ nhãn và nhận định từng lượt của 35 ca có nhãn. 38 ca chưa có nhãn cuối chỉ có số tổng hợp và mã băm.
 
 Khoảng Wilson và McNemar của các số đếm trong báo cáo tính lại được bằng lệnh dưới, kết quả lưu ở [thong-ke-tinh-lai.txt](Experiments/tables/thong-ke-tinh-lai.txt). Lệnh này chỉ kiểm phép tính: số đếm được chép từ báo cáo, không tái tạo từ dữ liệu thô.
 

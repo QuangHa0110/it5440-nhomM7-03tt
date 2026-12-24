@@ -28,7 +28,7 @@ Cập nhật 20/12/2026. Bảng dưới đây nối từng bảng/hình của [M
 
 Mốc không có bot (28/94) và số ca C hết thời gian (51/54, 0/54) nằm trong phần chữ của bài báo, tính lại bằng cùng lệnh với Bảng XIV.
 
-Các bảng 6.x trong [báo cáo](../Report/Bao_cao_tieu_luan.pdf) dùng cùng nguồn với các bảng tương ứng ở trên. Bảng 6.9 ứng với Bảng XIV, Bảng 6.10 ứng với Bảng XV. Bảng 6.12 (trả lời phỏng vấn 5 lập trình viên ngày 15/12/2026) chưa có trong bài báo; số tổng hợp nằm ở [Survey/README.md](../Industrial_Evaluation/Survey/README.md), phiếu trắng ở [Survey/phieu-phong-van.md](../Industrial_Evaluation/Survey/phieu-phong-van.md); bản ghi từng người do nhóm giữ nội bộ. Mẫu n=5 nên chỉ là bằng chứng thăm dò.
+Các bảng 6.x trong [báo cáo](../Report/Bao_cao_tieu_luan.pdf) dùng cùng nguồn với các bảng tương ứng ở trên. Bảng 6.9 ứng với Bảng XIV, Bảng 6.10 ứng với Bảng XV (cột v3, v4 chỉ có trong báo cáo; số ở [2026-12-22-v3-v4-cong-ty](raw_results/2026-12-22-v3-v4-cong-ty/README.md)). Bảng 6.12 (trả lời phỏng vấn 5 lập trình viên ngày 15/12/2026) chưa có trong bài báo; số tổng hợp nằm ở [Survey/README.md](../Industrial_Evaluation/Survey/README.md), phiếu trắng ở [Survey/phieu-phong-van.md](../Industrial_Evaluation/Survey/phieu-phong-van.md); bản ghi từng người do nhóm giữ nội bộ. Mẫu n=5 nên chỉ là bằng chứng thăm dò.
 
 ## Lệnh tái tạo chính
 

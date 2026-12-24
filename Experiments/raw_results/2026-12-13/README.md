@@ -5,7 +5,7 @@
 | Cột | Ý nghĩa |
 |---|---|
 | `ma_kho` | Mã kho đã ẩn danh (R01–R10; R05 và R07 không có cảnh báo trong tệp) |
-| `pr_tong_hop` | Số thứ tự PR tổng hợp trong kho (mỗi tệp có cảnh báo một PR; không phải PR thật của lập trình viên). Theo nhóm trưởng (ghi lại ngày 20/12/2026), các PR này được tạo trên kho thật của công ty Z, có sự cho phép của công ty |
+| `pr_tong_hop` | Số thứ tự PR tổng hợp trong kho (mỗi tệp có cảnh báo một PR; không phải PR thật của lập trình viên). Chương trình chạy đợt quét dựng mỗi PR này thành một cặp commit trong kho git tạm trên máy và chạy ở chế độ `replay`, không gọi máy chủ git. Ghi nhận ngày 20/12/2026 theo nhóm trưởng là các PR được tạo trên kho thật của công ty Z và được công ty cho phép; chỗ khác nhau này cần nhóm trưởng xác nhận lại |
 | `luat` | Tên luật Semgrep |
 | `muc_do` | Mức nghiêm trọng do Semgrep gán |
 | `cwe` | CWE của luật |
@@ -18,4 +18,6 @@ Các nhận định là của mô hình. Hai người đã gán nhãn cả 99 c�
 
 Đã bỏ: tên kho, đường dẫn và tên tệp, số dòng, mã nguồn, mọi giá trị bí mật. Bảng đối chiếu mã kho với tên thật chỉ giữ trên máy nhóm, không đưa vào repo.
 
-Còn thiếu: cột trạng thái sau khi quét lại; nhật ký cấu hình đợt quét (mô hình, bán kính B, thời hạn trích của C, người chạy, R05 và R07 có được quét không).
+Cấu hình đợt quét, lấy lại từ tệp kết quả đã lưu (không đưa lên kho): `claude-sonnet-5-5` qua `claude -p`, prompt v1, cửa sổ B ±40 dòng, C giới hạn 5 giây. R05 và R07 đã được quét (291/299 và 84/86 tệp Java) và Semgrep không báo gì.
+
+Còn thiếu: cột trạng thái sau khi quét lại; tên người chạy.

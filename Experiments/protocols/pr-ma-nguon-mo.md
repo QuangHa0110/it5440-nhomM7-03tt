@@ -4,7 +4,7 @@ Viết ngày 19/12/2026, **trước khi quét**. Mọi thay đổi sau đó ghi 
 
 ## Mục đích
 
-Đo bộ lọc trên cảnh báo **mới xuất hiện trong pull request** và có nhãn người, điều đợt thử tại công ty Z không còn dữ liệu để làm. Đợt này không thay thế số liệu của công ty Z và không nói gì về hành vi của lập trình viên công ty Z.
+Đo bộ lọc trên cảnh báo **mới xuất hiện trong pull request** và có nhãn người, điều không làm được với đợt thử tại công ty Z vì nhóm không giữ dữ liệu. Đợt này không thay thế số liệu của công ty Z và không nói gì về hành vi của lập trình viên công ty Z.
 
 ## Chọn dự án
 

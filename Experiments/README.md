@@ -44,7 +44,7 @@ Trạng thái:
 | Trên 200 cảnh báo công ty, v3 đúng 160 và v4 đúng 183 (v4 là số trong mẫu) | — | Nhận định và nhãn 200 ca; số tổng hợp ở [README](raw_results/2026-12-22-v3-v4-cong-ty/README.md) | Không có lệnh công khai | Chỉ nhóm kiểm được, thăm dò |
 | Bộ trích C hết thời gian ở 51/54 ca trước khi sửa, 0/54 sau khi sửa | Đoạn "An extraction defect" | [ung-vien-luong-du-lieu.tsv](raw_results/2026-12-19-pr-mo/ung-vien-luong-du-lieu.tsv) | cùng lệnh trên | Kiểm chứng được từ kết quả đã lưu |
 | Chạy ba lần: B đổi nhãn 11/90, C 20/90 | Đoạn mã nguồn mở | Như trên | Không có | Chưa tái lập được, thăm dò |
-| Đợt thử khảo sát ban đầu: 22 PR, 17 cảnh báo mới, 14 biến mất trước merge, 18% cảnh báo sai hiệu dụng (suy từ phản ứng tác giả PR, chưa có nhãn người) | Bảng hành vi | Ghi chép đếm tay | Không có (dữ liệu gốc không còn) | Thăm dò |
+| Đợt thử khảo sát ban đầu: 22 PR, 17 cảnh báo mới, 14 biến mất trước merge, 18% cảnh báo sai hiệu dụng (suy từ phản ứng tác giả PR, chưa có nhãn người) | Bảng hành vi | Ghi chép đếm tay | Không có (nhóm không giữ dữ liệu gốc) | Thăm dò |
 | Jenkins tối đa 14 phút, 10.000–20.000 token mỗi PR | Bảng hành vi | Ghi chép của nhóm | Không có | Thăm dò |
 | Công cụ hữu ích với lập trình viên ở công ty | — | 5 cuộc phỏng vấn ngày 15/12/2026: 4/5 muốn tiếp tục dùng bot; mẫu nhỏ, thăm dò | [Survey/README.md](../Industrial_Evaluation/Survey/README.md) | Thăm dò |
 | Hiệu chuẩn bằng cặp phiên bản CVE (RQ4) | — | — | — | Dự kiến |

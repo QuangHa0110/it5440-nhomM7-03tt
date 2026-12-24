@@ -9,6 +9,7 @@
 | [demo.md](demo.md) | Kịch bản demo sáu PR |
 | [huong-dan-chon-repo-va-pr.md](huong-dan-chon-repo-va-pr.md) | Tiêu chí và quy trình để thành viên chọn repo, PR và chạy ba cách A, B, C |
 | [git-workflow.md](git-workflow.md) | Quy trình nhánh, PR, release, tag khóa cấu hình |
+| [so-no-ky-thuat.md](so-no-ky-thuat.md) | Nợ kỹ thuật (mã `TD-n`) và trạng thái |
 | [adr/](adr/) | Quyết định kiến trúc, chỉ thêm không sửa |
 | [test-records/](test-records/) | Hồ sơ kiểm thử thủ công theo ngày (kịch bản, kết quả, người test). Mã test tự động ở `tests/` |
 

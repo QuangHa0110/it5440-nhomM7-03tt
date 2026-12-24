@@ -25,11 +25,14 @@ Bộ luật `p/default` của Semgrep Registry tải về khi cài, không phân
 | Lượt chạy | Mô hình | Phiên bản prompt |
 |---|---|---|
 | Đợt thử trên PR ở công ty Z | Claude Sonnet 5.5 | v1 |
-| Quét ghép cặp ở công ty Z (13/12, 14/12) | Claude; không có bản ghi phiên bản | v1 ở đợt 13/12; đợt 14/12 không có bản ghi |
+| Quét ghép cặp ở công ty Z (13/12, 14/12) | `claude-sonnet-5-5` qua `claude -p` (theo tệp kết quả đã lưu) | v1 |
 | PR mã nguồn mở (19/12) | `claude-sonnet-5-5` qua `claude -p` | v1 |
 | So sánh bộ lọc v1 và v2 (19–20/12) | `claude-sonnet-5-5` qua `claude -p` | v1 và v2 |
+| So sánh bộ lọc v3 (20/12), v4 (22/12) | `claude-sonnet-5-5` qua `claude -p` | v3, v4 |
 | BenchmarkJava, mã nguồn mở | `deepseek-v4.1-flash-1017` | v1 |
 | Thử đầu cuối với Gitea, GitLab (23/11) | `qwen2.5-coder:3b` qua Ollama 0.17.0 | v1 |
+
+Các lượt trên mã công ty dùng gói thuê bao cá nhân Claude Pro (kiểm tra ngày 23/12/2026), không qua API. Thiết lập dùng dữ liệu để huấn luyện tại thời điểm chạy chưa được ghi lại; thời hạn lưu phụ thuộc thiết lập đó (30 ngày nếu tắt, 5 năm nếu bật). Chi tiết: [AI_USAGE.md](../../AI_USAGE.md).
 
 Cấu hình mặc định của đường gọi API trong kho (`llm/config.py`, `llm/client.py`, `llm/engine.py`):
 

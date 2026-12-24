@@ -1,6 +1,8 @@
 # Xác nhận của doanh nghiệp
 
-Trạng thái: **có một giấy xác nhận ngày 26/11/2026 (nhóm giữ bản gốc, gửi riêng cho giảng viên); chưa có xác nhận cập nhật**. Giấy có tên công ty nên là tài liệu mật, không đưa lên kho công khai.
+Trạng thái: **có hai giấy xác nhận, ngày 26/11/2026 và ngày 22/12/2026**; nhóm giữ bản gốc và gửi riêng cho giảng viên. Giấy có tên công ty nên là tài liệu mật, không đưa lên kho công khai.
+
+**Giấy ngày 22/12/2026** có chữ ký của người phụ trách kỹ thuật, của đại diện công ty và có đóng dấu; xác nhận bảy nội dung theo yêu cầu của giảng viên, trong đó có phạm vi thử nghiệm, số liệu tổng hợp và quyền sử dụng số liệu. Giấy cho phép công bố, ở dạng ẩn danh hoặc tổng hợp: số liệu tổng hợp của đợt thử và các đợt quét, so sánh bộ lọc v1 với v2 trên 200 cảnh báo có nhãn, nhãn do nhóm gán và tệp nhận định ẩn danh của đợt 13/12, mô tả hai ca bỏ sót và tóm tắt phỏng vấn. Kết quả v3 và v4 trên mã công ty chưa nằm trong danh sách này.
 
 **Đối chiếu giấy 26/11/2026 với mục 5.2 của thông báo (2 nội dung đạt, 3 đạt một phần, 2 chưa có):**
 
@@ -16,4 +18,4 @@ Trạng thái: **có một giấy xác nhận ngày 26/11/2026 (nhóm giữ bả
 
 Giấy ký trước khi đợt thử hai tuần kết thúc và trước hai đợt quét ngày 13–14/12, nên không xác nhận được kết quả các đợt đó. Giấy cũng ghi hiện công ty chủ yếu kiểm thử bảo mật thủ công ở giai đoạn UAT.
 
-Theo nhóm trưởng (18/12/2026), công ty Z đã đồng ý công bố số liệu nhãn người, tệp nhận định ẩn danh đợt 13/12 và mô tả hai ca bỏ sót. Nhóm trưởng cho biết thêm ngày 20/12/2026 rằng công ty đã đồng ý công bố số tổng hợp so sánh bộ lọc v1 và v2 (Bảng 6.10 của báo cáo). Kho không kèm minh chứng của các lần đồng ý này.
+Trước khi có giấy ngày 22/12/2026, các lần công ty đồng ý công bố (số liệu nhãn người, tệp nhận định ẩn danh đợt 13/12, mô tả hai ca bỏ sót ngày 18/12; số tổng hợp so sánh v1 và v2 trong Bảng 6.10 ngày 20/12) được ghi theo lời nhóm trưởng; kho không kèm minh chứng của các lần đó.
