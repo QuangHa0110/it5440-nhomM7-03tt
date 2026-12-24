@@ -43,10 +43,10 @@ Mỗi thành viên đã đọc, hiểu và chịu trách nhiệm phần việc g
 
 | Thành viên | Phần tự kiểm tra | Ngày ghi nhận xác nhận |
 |---|---|---|
-| Đặng Văn Quang Hà | Bảng số liệu, hướng dẫn tái lập, hồ sơ nộp | 20/12/2026 |
-| Trần Đức Tuấn Kiên | Kiến trúc và luồng xử lý, nhãn, chương 3 | 20/12/2026 |
-| Nguyễn Quang Tri | Mã ngữ cảnh (cách B và C), bộ kiểm thử, mô-đun gọi mô hình, chương 1–2 | 20/12/2026 |
+| Đặng Văn Quang Hà | Bộ luật Semgrep, Jenkins, đối chiếu nhãn người, bảng số liệu, hướng dẫn tái lập, hồ sơ nộp | 20/12/2026 |
+| Trần Đức Tuấn Kiên | Bộ lỗi gieo, hồ sơ chạy A, B, C, nhãn, chương 3 | 20/12/2026 |
+| Nguyễn Quang Tri | Kiến trúc, mã công cụ, bộ kiểm thử, chương 1–2 | 20/12/2026 |
 | Nguyễn Hoàng Giang Anh | Nhãn, chương 4, 6, 7, bản DOCX | 20/12/2026 |
-| Vũ Đình Minh | Ca bỏ sót, chi phí, phương pháp và kết quả trong bài báo | 20/12/2026 |
+| Vũ Đình Minh | Đánh giá mã nguồn mở 18/11, ca bỏ sót, chi phí, phương pháp và kết quả trong bài báo | 20/12/2026 |
 | Lê Quỳnh Lan | Xác nhận của công ty, phỏng vấn, AS-IS/TO-BE, chương 5 | 20/12/2026 |
-| Nguyễn Hoàng Sơn | Chế độ live/replay, nghiên cứu liên quan, LaTeX | 20/12/2026 |
+| Nguyễn Hoàng Sơn | Chế độ live/replay, chạy thực nghiệm, khảo sát tài liệu, nghiên cứu liên quan, LaTeX | 20/12/2026 |
