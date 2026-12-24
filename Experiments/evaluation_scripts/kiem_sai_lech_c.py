@@ -1,6 +1,6 @@
 """Chạy bộ trích của cách C trên năm hàm Java nhỏ để kiểm các nguồn sai lệch nêu ở Chương 2 của báo cáo.
 
-Chạy từ thư mục gốc của kho: python Experiments/evaluation_scripts/kiem_sai_lech_c.py
+Chạy từ thư mục gốc của kho: cd Code && uv run python ../Experiments/evaluation_scripts/kiem_sai_lech_c.py
 Cần cài công cụ trước (INSTALL.md). Không gọi mô hình ngôn ngữ.
 """
 
