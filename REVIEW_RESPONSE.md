@@ -11,7 +11,7 @@ Cập nhật ngày 23/12/2026.
 | Bàn giao secret cho công ty; 45 PR tổng hợp đã đóng chưa | Kết quả quét, gồm cảnh báo mức cao và secret, đã bàn giao cho công ty ngày 22/12/2026 theo giấy xác nhận cùng ngày; giấy không nêu số lượng. 45 PR đã đóng, theo ghi nhận của nhóm ngày 23/12/2026; chưa có ngày đóng | Bàn giao: Mục 5.5, Bảng 5.4 báo cáo. Việc đóng 45 PR: chưa có minh chứng trong kho | Một phần |
 | `CONTRIBUTIONS.md` chưa khớp ADR; bảng tài khoản GitHub; quyền xem kho gốc | Đã sửa phân công theo lịch sử commit, thêm bảng tài khoản GitHub và link kho phát triển. Cả bảy thành viên đã xác nhận, trong đó Kiên, Tri, Sơn, Minh xác nhận qua nhóm chat ngày 24/12 | `CONTRIBUTIONS.md`, `AI_USAGE.md`, Phụ lục F | Một phần |
 | Thiếu SAST-Genius | Bài này có trong lần tìm ngày 20/12 nhưng bị loại sau khi đọc tóm tắt. Đã đưa lại vào tổng quan và nêu ba điểm khác | Mục 2.2.1, Bảng 2.3, [35]; Related Work của bài báo | Đã xử lý |
-| Chưa có tóm tắt; trang cam kết thiếu ngày và chữ ký | Thêm trang tóm tắt. Ngày và chữ ký do nhóm trưởng điền | Trang ii báo cáo | Một phần |
+| Chưa có tóm tắt; trang cam kết thiếu ngày và chữ ký | Thêm trang tóm tắt. Trang cam kết đã có ngày và chữ ký của nhóm trưởng (24/12) | Trang i, ii báo cáo | Đã xử lý |
 | 14/17 cảnh báo biến mất không phải tác dụng của bộ lọc | Thêm câu làm rõ | Bảng 1.1, Mục 7.1; kết luận bài báo; slide 10, 12 | Đã xử lý |
 | Giấy 26/11 có trước hai đợt quét; các lần đồng ý sau cần văn bản | Công ty cấp giấy xác nhận ngày 22/12/2026 | Mục 5.5, Bảng 5.4, Phụ lục D | Đã xử lý |
 | κ 0,90 và 0,88 cần đặt cạnh κ 0,29 | Thêm đoạn so hai đợt; nêu công ty chưa rà lại nhãn | Mục 6.2.3; phần Human labels của bài báo | Đã xử lý |
